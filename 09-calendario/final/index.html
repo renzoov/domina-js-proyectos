@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartelera · Calendario con eventos</title>
+  <meta name="description" content="Un calendario que muestra la semana como el cartel de un festival: cada día con su evento principal y su foto. Los eventos se arrastran de un día a otro, se guardan en el navegador y se exportan a .ics." />
+  <meta name="theme-color" content="#1a0f2e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='2' width='18' height='17' rx='4' fill='%23ff8a1f'/%3E%3Cpath d='M1 8h18' stroke='%231a0f2e' stroke-width='1.6'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%231a0f2e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></symbol>
+    <symbol id="i-semana" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M15 4v16" /></symbol>
+    <symbol id="i-rueda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3" /></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-8 8" /></symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></symbol>
+    <symbol id="i-arrastrar" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4" /></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ── La barra lateral ── -->
+    <aside class="lateral">
+      <p class="marca"><span class="marca-icono"><svg class="icono" aria-hidden="true"><use href="#i-calendario" /></svg></span>Cartelera</p>
+
+      <section class="mes" aria-labelledby="mes-titulo">
+        <div class="mes-cabecera">
+          <h2 id="mes-titulo">Diciembre 2026</h2>
+          <div class="mes-flechas">
+            <button class="boton-icono chico" id="mes-anterior" type="button" aria-label="Mes anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq" /></svg></button>
+            <button class="boton-icono chico" id="mes-siguiente" type="button" aria-label="Mes siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der" /></svg></button>
+          </div>
+        </div>
+        <!-- La grilla del mes: un solo día se alcanza con Tab; los demás, con las flechas -->
+        <div class="mini" id="mini" role="grid" aria-labelledby="mes-titulo" aria-describedby="mini-ayuda"></div>
+        <p class="ayuda" id="mini-ayuda">Flechas: días · Re Pág / Av Pág: meses · Enter: nuevo evento</p>
+      </section>
+
+      <label class="campo-semana">La semana empieza el
+        <select id="inicio-semana">
+          <option value="auto">según tu idioma</option>
+          <option value="1">lunes</option>
+          <option value="7">domingo</option>
+        </select>
+      </label>
+
+      <section aria-labelledby="pulseras-titulo">
+        <h2 class="etiqueta" id="pulseras-titulo">Pulseras · filtrar</h2>
+        <div class="pulseras" id="pulseras">
+          <button class="pulsera" type="button" data-cat="personal" aria-pressed="true">Personal<small data-cuenta>0</small></button>
+          <button class="pulsera" type="button" data-cat="paseos" aria-pressed="true">Paseos<small data-cuenta>0</small></button>
+          <button class="pulsera" type="button" data-cat="estudio" aria-pressed="true">Estudio<small data-cuenta>0</small></button>
+          <button class="pulsera" type="button" data-cat="feriados" aria-pressed="true">Feriados<small data-cuenta>0</small></button>
+        </div>
+      </section>
+
+      <section class="hoy" id="hoy" aria-labelledby="hoy-titulo">
+        <h2 class="etiqueta" id="hoy-titulo">Hoy</h2>
+        <ul class="hoy-lista" id="hoy-lista"></ul>
+      </section>
+
+      <section class="luna" aria-labelledby="luna-titulo">
+        <div class="luna-cabecera">
+          <img src="fotos/luna.jpg" alt="" width="84" height="84" />
+          <div><h2 id="luna-titulo">Luna llena</h2><p id="luna-texto"></p></div>
+        </div>
+        <ol class="fases" id="fases" aria-label="Fases de la luna del mes"></ol>
+      </section>
+    </aside>
+
+    <!-- ── El cartel ── -->
+    <main class="principal">
+      <header class="barra">
+        <button class="boton-icono" id="anterior" type="button" aria-label="Semana anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq" /></svg></button>
+        <button class="boton-icono" id="siguiente" type="button" aria-label="Semana siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der" /></svg></button>
+        <button class="boton" id="ir-hoy" type="button">Hoy</button>
+        <p class="rango"><strong id="rango"></strong><em id="rango-detalle"></em></p>
+        <div class="vistas" role="group" aria-label="Vista">
+          <button type="button" data-vista="semana" aria-pressed="true"><svg class="icono" aria-hidden="true"><use href="#i-semana" /></svg>Semana</button>
+          <button type="button" data-vista="rueda" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-rueda" /></svg>Rueda</button>
+        </div>
+        <button class="boton" id="exportar" type="button"><svg class="icono" aria-hidden="true"><use href="#i-descargar" /></svg>Exportar .ics</button>
+        <button class="boton principal-boton" id="nuevo" type="button"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg>Nuevo evento</button>
+      </header>
+
+      <div class="cartel">
+        <h1 id="cartel-titulo">Diciembre <span>2026</span></h1>
+        <p id="cartel-bajada">Cada día, su cabeza de cartel. Arrastra un evento a otro día y el cartel se reordena solo.</p>
+        <div class="cintas" id="cintas"></div>
+      </div>
+
+      <!-- Vista semana: siete columnas, una por día -->
+      <section class="vista-semana" id="vista-semana" aria-label="Semana">
+        <div class="semana" id="semana"></div>
+        <section class="viene" aria-labelledby="viene-titulo">
+          <h2 class="etiqueta" id="viene-titulo">Lo que viene</h2>
+          <div class="viene-lista" id="viene"></div>
+        </section>
+      </section>
+
+      <!-- Vista rueda: el mes como un anillo que gira -->
+      <section class="vista-rueda" id="vista-rueda" aria-label="Rueda del mes" hidden>
+        <div class="rueda-marco">
+          <div class="rueda" id="rueda">
+            <div class="anillo" id="anillo"></div>
+            <div class="disco" id="disco"></div>
+          </div>
+        </div>
+        <section class="dia-panel" aria-labelledby="dia-titulo">
+          <h2 class="dia-titulo" id="dia-titulo"></h2>
+          <ul class="dia-lista" id="dia-lista"></ul>
+          <button class="boton ancho" id="agregar-dia" type="button"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg>Agregar a este día</button>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lo que se anuncia al lector de pantalla (por ejemplo, «Playa pasó al sábado 26») -->
+  <p class="solo-lector" id="anuncio" aria-live="polite"></p>
+
+  <!-- El formulario de un evento -->
+  <dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo" closedby="any">
+    <form method="dialog" id="formulario">
+      <header class="dialogo-cabecera">
+        <h2 id="dialogo-titulo">Nuevo evento</h2>
+        <button class="boton-icono chico" type="submit" value="cancelar" formnovalidate aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar" /></svg></button>
+      </header>
+
+      <label class="campo">Título
+        <input name="titulo" type="text" autofocus required maxlength="60" pattern=".*\S.*" title="Escribe un título" autocomplete="off" placeholder="Por ejemplo, Paseo a Lunahuaná" />
+      </label>
+
+      <div class="campos-fila">
+        <label class="campo">Desde
+          <span class="fecha-campo">
+            <input name="inicio" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required autocomplete="off" data-fecha />
+            <button class="boton-icono" type="button" data-calendario aria-label="Desde: elegir en un calendario"><svg class="icono" aria-hidden="true"><use href="#i-calendario" /></svg></button>
+            <input class="selector-fecha" type="date" tabindex="-1" aria-hidden="true" />
+          </span>
+        </label>
+        <label class="campo">Hasta
+          <span class="fecha-campo">
+            <input name="fin" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required autocomplete="off" data-fecha />
+            <button class="boton-icono" type="button" data-calendario aria-label="Hasta: elegir en un calendario"><svg class="icono" aria-hidden="true"><use href="#i-calendario" /></svg></button>
+            <input class="selector-fecha" type="date" tabindex="-1" aria-hidden="true" />
+          </span>
+        </label>
+      </div>
+
+      <div class="campos-fila">
+        <label class="campo">Hora
+          <input name="hora" type="time" value="09:00" />
+        </label>
+        <label class="casilla"><input name="todoElDia" type="checkbox" /> Todo el día</label>
+      </div>
+      <p class="nota" id="nota-varios" hidden>Los eventos de varios días son de día completo.</p>
+
+      <fieldset class="campo">
+        <legend>Pulsera</legend>
+        <div class="elegir-pulsera">
+          <label data-cat="personal"><input type="radio" name="categoria" value="personal" checked /><span>Personal</span></label>
+          <label data-cat="paseos"><input type="radio" name="categoria" value="paseos" /><span>Paseos</span></label>
+          <label data-cat="estudio"><input type="radio" name="categoria" value="estudio" /><span>Estudio</span></label>
+          <label data-cat="feriados"><input type="radio" name="categoria" value="feriados" /><span>Feriados</span></label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <span>Foto <small>(opcional)</small></span>
+        <div class="foto-campo">
+          <img id="foto-vista" alt="" hidden />
+          <label class="boton" id="foto-elegir"><svg class="icono" aria-hidden="true"><use href="#i-foto" /></svg><span id="foto-texto">Elegir foto</span>
+            <input class="solo-lector" name="foto" id="foto" type="file" accept="image/*" />
+          </label>
+          <button class="boton" id="foto-quitar" type="button" hidden>Quitar</button>
+        </div>
+      </div>
+
+      <footer class="dialogo-pie">
+        <button class="boton peligro" id="eliminar" type="submit" value="eliminar" formnovalidate hidden><svg class="icono" aria-hidden="true"><use href="#i-basura" /></svg>Eliminar</button>
+        <button class="boton" type="submit" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="boton principal-boton" type="submit" value="guardar">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Una columna del cartel -->
+  <template id="plantilla-dia">
+    <article class="dia" data-dia>
+      <header class="dia-cabecera"><b data-numero></b><span data-nombre></span></header>
+      <div class="cabeza" data-cabeza></div>
+      <ul class="lineup" data-lineup></ul>
+    </article>
+  </template>
+
+  <!-- La cabeza de cartel de un día -->
+  <template id="plantilla-cabeza">
+    <button class="cabeza-evento" type="button" draggable="true" data-evento>
+      <span class="cabeza-foto"><img alt="" data-foto /><i class="cinta" data-cinta></i></span>
+      <span class="cabeza-nombre"><b data-titulo></b><small data-cuando></small></span>
+    </button>
+  </template>
+
+  <!-- Un evento del line-up (debajo de la cabeza de cartel) -->
+  <template id="plantilla-acto">
+    <li><button class="acto" type="button" draggable="true" data-evento><b data-titulo></b><span data-cuando></span></button></li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
