@@ -111,6 +111,9 @@ const dialogoTitulo = $('#dialogo-titulo');
 const equivale = $('#equivale');
 const elegirCategoria = $('#elegir-categoria');
 const botonEliminar = $('#eliminar');
+const fotoVista = $('#foto-vista');
+const fotoArchivo = $('#foto-archivo');
+const fotoQuitar = $('#foto-quitar');
 const plantillaSello = $('#plantilla-sello');
 const plantillaFila = $('#plantilla-fila');
 
@@ -124,6 +127,9 @@ function crear(etiqueta, { dataset, ...propiedades } = {}, ...hijos) {
 }
 
 const plural = (n, palabra) => `${n} ${palabra}${n === 1 ? '' : 's'}`;
+
+/** La foto de un gasto: la suya o, si no tiene, la de su categoría */
+const fotoDe = (gasto) => gasto.foto ?? `fotos/categoria-${gasto.categoria}.jpg`;
 
 function anunciar(texto) {
   anuncio.textContent = texto;
@@ -549,14 +555,7 @@ function crearSello(gasto, i, exceso) {
   boton.dataset.gasto = gasto.id;
   boton.ariaLabel = `${gasto.concepto}, ${dinero(gasto.enSoles)}. Editar`;
   const foto = item.querySelector('.sello-foto');
-  const imagen = item.querySelector('[data-foto]');
-  if (gasto.foto) {
-    imagen.src = gasto.foto;
-  } else {
-    imagen.remove();
-    foto.classList.add('sin-foto');
-    foto.dataset.inicial = gasto.concepto.charAt(0);
-  }
+  item.querySelector('[data-foto]').src = fotoDe(gasto);
   item.querySelector('[data-serie]').textContent = `Nº ${codigo(gasto)}`;
   item.querySelector('[data-meta]').textContent = `${CATEGORIAS[gasto.categoria].nombre} · ${diaYMes(gasto.fecha)}`;
   item.querySelector('[data-concepto]').textContent = gasto.concepto;
@@ -715,9 +714,11 @@ document.addEventListener('keydown', (e) => {
 // El formulario es el mismo para agregar y para editar. Al editar,
 // Object.assign cambia varias propiedades del gasto: son varios avisos,
 // pero los efectos corren una sola vez, gracias a queueMicrotask.
-// La fecha se escribe como día/mes/año.
+// La fecha se escribe como día/mes/año. La foto es opcional: si no eliges
+// una, el gasto lleva la de su categoría.
 
-let editando = null; // el gasto abierto en el formulario (null: uno nuevo)
+let editando = null;    // el gasto abierto en el formulario (null: uno nuevo)
+let fotoElegida = null; // la foto del formulario (null: la de la categoría)
 
 for (const moneda of MONEDAS) campos.moneda.append(new Option(moneda, moneda));
 elegirCategoria.append(...Object.entries(CATEGORIAS).map(([clave, { nombre }], i) =>
@@ -752,6 +753,7 @@ function abrirFormulario(gasto = null) {
   campos.moneda.value = gasto?.moneda ?? ultimo?.moneda ?? 'PEN';
   campos.monto.value = gasto?.monto ?? '';
   campos.categoria.value = gasto?.categoria ?? 'comida';
+  fotoElegida = gasto?.foto ?? null;
   actualizarFormulario();
   dialogo.showModal();
 }
@@ -762,7 +764,42 @@ function actualizarFormulario() {
   formulario.dataset.cat = campos.categoria.value;
   const monto = Number(campos.monto.value);
   equivale.textContent = monto > 0 && campos.moneda.value !== 'PEN' ? `≈ ${dinero(monto * estado.tasas[campos.moneda.value])}` : '';
+  // la vista previa: la foto elegida o, si no hay, la de la categoría marcada
+  fotoVista.src = fotoDe({ foto: fotoElegida, categoria: campos.categoria.value });
+  fotoQuitar.hidden = !fotoElegida;
 }
+
+/**
+ * Una foto de la cámara pesa varios megas, y localStorage guarda unos 5 MB en total.
+ * Se dibuja más chica en un <canvas> y se guarda como texto: un data URL en JPEG.
+ */
+async function fotoAchicada(archivo, ancho = 480) {
+  const imagen = await createImageBitmap(archivo);
+  const escala = Math.min(1, ancho / imagen.width);
+  const lienzo = document.createElement('canvas');
+  lienzo.width = Math.round(imagen.width * escala);
+  lienzo.height = Math.round(imagen.height * escala);
+  lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+  imagen.close();
+  return lienzo.toDataURL('image/jpeg', 0.8);
+}
+
+fotoArchivo.addEventListener('change', async () => {
+  const archivo = fotoArchivo.files[0];
+  if (!archivo) return;
+  try {
+    fotoElegida = await fotoAchicada(archivo);
+  } catch {
+    anunciar('No se pudo leer esa imagen. Prueba con otra.');
+  }
+  fotoArchivo.value = '';
+  actualizarFormulario();
+});
+
+fotoQuitar.addEventListener('click', () => {
+  fotoElegida = null;
+  actualizarFormulario();
+});
 
 formulario.addEventListener('input', (e) => {
   // al escribir la fecha, las barras se ponen solas: 10032026 → 10/03/2026
@@ -805,12 +842,13 @@ function guardarFormulario() {
     categoria: datos.get('categoria'),
     moneda: datos.get('moneda'),
     monto: Math.round(Number(datos.get('monto')) * 100) / 100,
+    foto: fotoElegida,
   };
   recordar();
   if (editando) {
-    Object.assign(editando, cambios); // cinco cambios, un solo redibujo
+    Object.assign(editando, cambios); // seis cambios, un solo redibujo
   } else {
-    estado.gastos.push(prepararGasto({ id: crypto.randomUUID(), ...cambios, foto: null }));
+    estado.gastos.push(prepararGasto({ id: crypto.randomUUID(), ...cambios }));
   }
   anunciar(`Guardado: ${cambios.concepto}, ${dinero(cambios.monto, cambios.moneda)}.`);
 }
@@ -928,7 +966,7 @@ function pintarPlano() {
   if (pasada) {
     const mayor = pasada.gastos.toSorted(ORDENES.mayor)[0];
     aviso.replaceChildren(
-      ...(mayor.foto ? [crear('img', { src: mayor.foto, alt: '' })] : []),
+      crear('img', { src: fotoDe(mayor), alt: '' }),
       crear('div', { className: 'aviso-cuerpo' },
         crear('p', { className: 'rotulo', textContent: `Línea ${pasada.numero} · fuera de servicio` }),
         crear('h3', { textContent: `${pasada.nombre}, excedido` }),
@@ -958,9 +996,7 @@ function pintarTabla() {
     fila.dataset.cat = gasto.categoria;
     fila.style.setProperty('--i', i);
     fila.querySelector('[data-gasto]').dataset.gasto = gasto.id;
-    const imagen = fila.querySelector('[data-foto]');
-    if (gasto.foto) imagen.src = gasto.foto;
-    else imagen.replaceWith(gasto.concepto.charAt(0));
+    fila.querySelector('[data-foto]').src = fotoDe(gasto);
     fila.querySelector('[data-concepto]').textContent = gasto.concepto;
     fila.querySelector('[data-meta]').textContent = `${CATEGORIAS[gasto.categoria].nombre} · ${diaYMes(gasto.fecha)}`;
     fila.querySelector('[data-original]').textContent = dinero(gasto.monto, gasto.moneda);

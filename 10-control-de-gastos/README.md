@@ -25,6 +25,6 @@ Abre `index.html` con doble clic. Las tasas de cambio llegan de internet; sin co
 
 ## Créditos
 
-- Fotos: Wikimedia Commons, con licencias CC BY, CC BY-SA, CC0 y GFDL (autores y enlaces en `final/fotos/CREDITOS.md`).
+- Fotos: Wikimedia Commons, con licencias CC BY, CC BY-SA, CC0, GFDL o de dominio público (autores y enlaces en `final/fotos/CREDITOS.md`).
 - Tasas de cambio: [ExchangeRate-API](https://www.exchangerate-api.com) (`open.er-api.com`), gratis y sin clave.
 - Fuentes: [Overpass y Overpass Mono](https://github.com/RedHatOfficial/Overpass), con licencia SIL Open Font License 1.1 (ver `final/fuentes/OFL.txt`).

@@ -21,3 +21,11 @@ Las fotos vienen de Wikimedia Commons, reducidas para la demo. Cada una conserva
 - `lima.jpg`: David Felipe Ruiz Hoyos, licencia CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_(cropped).jpg
 - `cdmx.jpg`: ProtoplasmaKid, licencia CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg
 - `madrid.jpg`: Sebastian Dubiel, licencia CC BY-SA 3.0 de. https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Madrid_06.jpg
+
+Fotos por defecto de cada categoría (para los gastos sin foto propia):
+
+- `categoria-alojamiento.jpg`: JIP, licencia CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hotel_bed_with_lit_lamp_at_Hotel_Esplanade_in_October_2023.jpg
+- `categoria-transporte.jpg`: U.S. Department of Agriculture, licencia Public domain. https://commons.wikimedia.org/wiki/File:A_wing_tip_of_an_airplane_(40118125441).jpg
+- `categoria-cultura.jpg`: Giuseppe Gabrielli, licencia Public domain. https://commons.wikimedia.org/wiki/File:Giuseppe_Gabrielli_-_The_National_Gallery,_Interior_of_Room_32_-_1886.png
+- `categoria-paseos.jpg`: Nina Reicer, licencia CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Trail_to_Apu_Mamasimona_01.jpg
+- `categoria-comida.jpg`: Jan Harenburg, licencia CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg

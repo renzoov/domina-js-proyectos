@@ -24,6 +24,7 @@
     <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></symbol>
     <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
     <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-8 8" /></symbol>
     <symbol id="i-orden" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" /></symbol>
   </svg>
 
@@ -157,6 +158,19 @@
         <legend>Categoría</legend>
         <div class="elegir-categoria" id="elegir-categoria"></div>
       </fieldset>
+
+      <div class="dato">
+        <span>Foto <small>(si no eliges una, va la de la categoría)</small></span>
+        <div class="foto-campo">
+          <img id="foto-vista" alt="" width="104" height="72" />
+          <div class="foto-botones">
+            <label class="boton"><svg class="icono" aria-hidden="true"><use href="#i-foto" /></svg>Elegir foto
+              <input class="solo-lector" id="foto-archivo" type="file" accept="image/*" />
+            </label>
+            <button class="boton" id="foto-quitar" type="button" hidden>Usar la de la categoría</button>
+          </div>
+        </div>
+      </div>
 
       <footer class="dialogo-pie">
         <button class="boton peligro" id="eliminar" type="submit" value="eliminar" formnovalidate hidden><svg class="icono" aria-hidden="true"><use href="#i-basura" /></svg>Eliminar</button>

@@ -4,7 +4,7 @@ Abre `index.html` con doble clic. Las tasas de cambio llegan de internet; sin co
 
 - Arriba, el billete: el anillo con el porcentaje del presupuesto, el total en soles y cada categoría con su tope. Alojamiento se pasó del suyo.
 - Los filtros se combinan: texto, tramo del viaje, categorías y monedas. Prueba EUR + Comida.
-- Toca un sello para editarlo o borrarlo. «Agregar gasto» abre el mismo formulario; la fecha va como día/mes/año.
+- Toca un sello para editarlo o borrarlo. «Agregar gasto» abre el mismo formulario; la fecha va como día/mes/año. Puedes elegir una foto (se achica antes de guardarla); si no, el gasto lleva la foto de su categoría.
 - «Deshacer» (o Ctrl + Z) vuelve atrás cualquier cambio.
 - «Metro» muestra los mismos gastos como un plano: cada categoría es una línea. Toca una línea de la leyenda para filtrarla.
 - Los dos botones CSV importan y exportan los gastos (se exporta lo que dejan ver los filtros).
@@ -23,7 +23,7 @@ Demo en línea: https://domina-js-proyectos.pages.dev/10-control-de-gastos/final
 - Rehacer (Ctrl + Shift + Z): un segundo historial con lo que se deshizo.
 - `computado(fn)`: un valor derivado (como el total) que se recalcula solo cuando cambia lo que lee, y se guarda mientras tanto.
 - Convertir con la tasa del día de cada gasto, guardándola junto al gasto, en vez de la tasa de hoy.
-- Una foto propia para cada gasto, guardada en IndexedDB como en el proyecto 9.
+- Guardar las fotos en IndexedDB como Blob, como en el proyecto 9, en vez de como texto en localStorage.
 
-Fotos: Wikimedia Commons (CC BY, CC BY-SA, CC0 y GFDL), créditos en `fotos/CREDITOS.md`.
+Fotos: Wikimedia Commons (CC BY, CC BY-SA, CC0, GFDL o dominio público), créditos en `fotos/CREDITOS.md`.
 Fuentes: Overpass y Overpass Mono, con licencia SIL Open Font License 1.1 (`fuentes/OFL.txt`).

@@ -123,7 +123,8 @@
 // El formulario es el mismo para agregar y para editar. Al editar,
 // Object.assign cambia varias propiedades del gasto: son varios avisos,
 // pero los efectos corren una sola vez, gracias a queueMicrotask.
-// La fecha se escribe como día/mes/año.
+// La fecha se escribe como día/mes/año. La foto es opcional: si no eliges
+// una, el gasto lleva la de su categoría.
 
 // Tu código va aquí
 

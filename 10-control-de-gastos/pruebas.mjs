@@ -22,6 +22,7 @@ export const pruebas = [
       && Object.values(CATEGORIAS).reduce((suma, c) => suma + c.tope, 0) === PRESUPUESTO
       && /^S\\/\\s1,920\\.66$/.test(dinero(1920.66)) && /^€\\s312\\.00$/.test(dinero(312, 'EUR'))
       && diaYMes('2026-03-10') === '10 mar'
+      && fotoDe({ foto: null, categoria: 'paseos' }) === 'fotos/categoria-paseos.jpg' && fotoDe({ foto: 'fotos/taxi.jpg', categoria: 'transporte' }) === 'fotos/taxi.jpg'
       && crear('b', { textContent: 'Lima', dataset: { cat: 'comida' } }).outerHTML === '<b data-cat="comida">Lima</b>'`,
   },
   {
@@ -149,8 +150,16 @@ export const pruebas = [
   },
   {
     paso: 11,
-    que: 'el formulario agrega un gasto (y se puede deshacer)',
+    que: 'el formulario agrega un gasto con la foto de su categoría, achica las fotos propias y se puede deshacer',
     codigo: `(async () => {
+      const lienzo = document.createElement('canvas');
+      lienzo.width = 1200;
+      lienzo.height = 600;
+      const grande = await new Promise((listo) => lienzo.toBlob(listo, 'image/png'));
+      const achicada = await fotoAchicada(grande);
+      const imagen = new Image();
+      imagen.src = achicada;
+      await imagen.decode();
       abrirFormulario();
       const abierto = dialogo.open && /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(campos.fecha.value);
       campos.concepto.value = 'Paella';
@@ -163,10 +172,13 @@ export const pruebas = [
       ${respirar};
       const nuevo = estado.gastos.find((g) => g.concepto === 'Paella');
       const sellosDespues = sellos.querySelectorAll('.sello').length;
+      const conFotoDeComida = sellos.querySelectorAll('img[src$="categoria-comida.jpg"]').length;
       deshacer();
       ${respirar};
       return abierto && !dialogo.open && nuevo?.fecha === '2026-03-12' && nuevo?.monto === 18.5
-        && sellosDespues === 17 && estado.gastos.length === 16 && deDiaMesAño('31/02/2026') === null;
+        && sellosDespues === 17 && estado.gastos.length === 16 && deDiaMesAño('31/02/2026') === null
+        && nuevo?.foto === null && conFotoDeComida === 1
+        && achicada.startsWith('data:image/jpeg') && imagen.width === 480 && imagen.height === 240;
     })()`,
   },
   {
