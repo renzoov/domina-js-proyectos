@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mantel de hule · Recetario en modo cocina</title>
+  <meta name="description" content="Recetas que escalan las porciones, con temporizadores que corren a la vez, la pantalla siempre encendida y la lectura en voz alta." />
+  <meta name="theme-color" content="#fff7e8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='12' r='5' fill='%23d7263d'/%3E%3Ccircle cx='14' cy='13' r='5' fill='%23d7263d'/%3E%3Cpath d='M8 7q3-6 8-5M14 8q0-4 2-6' stroke='%232e294e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="i-voz" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></symbol>
+    <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" /></symbol>
+  </svg>
+
+  <!-- La receta: una hoja apoyada sobre el mantel -->
+  <main class="hoja">
+    <div class="barra">
+      <nav class="recetas" id="recetas" aria-label="Recetas"></nav>
+      <div class="acciones">
+        <button type="button" class="pildora" id="pantalla" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-sol" /></svg><span>No apagar la pantalla</span></button>
+        <button type="button" class="pildora" id="abrir-compras"><svg class="icono" aria-hidden="true"><use href="#i-lista" /></svg>Compras</button>
+      </div>
+    </div>
+
+    <header class="cabeza">
+      <div class="titulo">
+        <h1 id="titulo">Recetario</h1>
+        <p class="origen" id="origen"></p>
+      </div>
+      <div class="porciones" role="group" aria-labelledby="porciones-rotulo">
+        <span id="porciones-rotulo"><svg class="icono" aria-hidden="true"><use href="#i-gente" /></svg>Porciones</span>
+        <button type="button" class="redondo" id="menos" aria-label="Una porción menos"><svg class="icono" aria-hidden="true"><use href="#i-menos" /></svg></button>
+        <output id="porciones" aria-live="polite">4</output>
+        <button type="button" class="redondo" id="mas" aria-label="Una porción más"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg></button>
+      </div>
+    </header>
+
+    <div class="cuerpo">
+      <section class="lado" aria-labelledby="para">
+        <figure class="foto"><img id="foto" src="fotos/lomo-saltado.jpg" alt="Lomo saltado servido con arroz y papas fritas" /></figure>
+        <h2 class="para" id="para">Ingredientes</h2>
+        <ul class="ingredientes" id="ingredientes"></ul>
+      </section>
+
+      <!-- El paso que estás haciendo -->
+      <section class="paso" aria-labelledby="paso-texto">
+        <h2 class="paso-texto" id="paso-texto" tabindex="-1"></h2>
+        <p class="paso-numero" id="paso-numero"></p>
+        <p class="consejo" id="consejo"></p>
+        <button type="button" class="pildora temporizar" id="temporizar" hidden><svg class="icono" aria-hidden="true"><use href="#i-reloj" /></svg><span></span></button>
+        <ol class="puntos" id="puntos" aria-label="Todos los pasos"></ol>
+        <div class="nav">
+          <button type="button" class="pildora" id="anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq" /></svg>Anterior</button>
+          <button type="button" class="pildora" id="leer"><svg class="icono" aria-hidden="true"><use href="#i-voz" /></svg>Leer en voz alta</button>
+          <button type="button" class="pildora principal" id="siguiente">Siguiente<svg class="icono" aria-hidden="true"><use href="#i-der" /></svg></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Los temporizadores: imanes pegados al costado -->
+  <aside class="imanes" aria-labelledby="imanes-titulo">
+    <h2 class="solo-lectores" id="imanes-titulo">Temporizadores</h2>
+    <ul class="lista-imanes" id="lista-imanes"></ul>
+    <p class="sin-imanes" id="sin-imanes">Los temporizadores aparecen aquí. Pon uno desde el paso que lo pide.</p>
+  </aside>
+
+  <!-- La lista de compras, agrupada por pasillo -->
+  <dialog class="compras" id="compras" aria-labelledby="compras-titulo">
+    <header class="compras-cabeza">
+      <div>
+        <h2 id="compras-titulo">Lista de compras</h2>
+        <p class="compras-para" id="compras-para"></p>
+      </div>
+      <form method="dialog"><button class="redondo" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-x" /></svg></button></form>
+    </header>
+    <div class="compras-lista" id="compras-lista"></div>
+    <footer class="compras-pie">
+      <button type="button" class="pildora" id="desmarcar">Desmarcar todo</button>
+      <button type="button" class="pildora principal" id="imprimir"><svg class="icono" aria-hidden="true"><use href="#i-imprimir" /></svg>Imprimir</button>
+    </footer>
+  </dialog>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <!-- Un imán -->
+  <template id="plantilla-iman">
+    <li class="iman">
+      <div class="iman-cara">
+        <b data-tiempo>0:00</b>
+        <span data-nombre></span>
+      </div>
+      <div class="iman-botones">
+        <button type="button" class="iman-boton" data-accion="mas">+1 min</button>
+        <button type="button" class="iman-boton" data-accion="quitar"><svg class="icono" aria-hidden="true"><use href="#i-x" /></svg><span class="solo-lectores">Quitar</span></button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

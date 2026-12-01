@@ -22,6 +22,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 12 | [Dividir la cuenta](12-dividir-la-cuenta/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/dividir-la-cuenta) | [Pruébalo](https://domina-js-proyectos.pages.dev/12-dividir-la-cuenta/final/) |
 | 13 | [Reserva de asientos](13-reserva-de-asientos/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/reserva-de-asientos) | [Pruébalo](https://domina-js-proyectos.pages.dev/13-reserva-de-asientos/final/) |
 | 14 | [Tarjetas de idiomas con voz](14-tarjetas-de-idiomas/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/tarjetas-de-idiomas) | [Pruébalo](https://domina-js-proyectos.pages.dev/14-tarjetas-de-idiomas/final/) |
+| 15 | [Recetario en modo cocina](15-recetario/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/recetario) | [Pruébalo](https://domina-js-proyectos.pages.dev/15-recetario/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
