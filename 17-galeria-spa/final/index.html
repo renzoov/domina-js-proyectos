@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Compresor · Galería de fotos</title>
+  <meta name="description" content="Una galería con router propio que comprime tus fotos a WebP en tu navegador, sin subirlas a ningún lado." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-todas" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" /></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+    <symbol id="i-flechas" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- El menú: a la izquierda en la pantalla grande, abajo en el teléfono -->
+    <aside class="lateral">
+      <p class="logo">Compresor</p>
+      <nav class="menu" id="menu" aria-label="Secciones">
+        <a href="#/todas" data-lista="todas"><svg class="icono" aria-hidden="true"><use href="#i-todas" /></svg><span>Todas las fotos</span><small id="cuenta-todas">0</small></a>
+        <a href="#/favoritas" data-lista="favoritas"><svg class="icono" aria-hidden="true"><use href="#i-estrella" /></svg><span>Favoritas</span><small id="cuenta-favoritas">0</small></a>
+        <a href="#/subir" data-lista="subir"><svg class="icono" aria-hidden="true"><use href="#i-subir" /></svg><span>Subir</span></a>
+      </nav>
+      <div class="ahorro" id="ahorro">
+        <p>Ahorraste</p>
+        <b id="ahorro-total">0 KB</b>
+        <span id="ahorro-detalle">Todavía no hay fotos comprimidas</span>
+        <div class="medidor" aria-hidden="true"><i id="medidor"></i></div>
+      </div>
+    </aside>
+
+    <!-- Las páginas: la lista de fotos, la de subir y la que no existe -->
+    <main class="principal" id="principal">
+      <header class="cabeza">
+        <h1 id="titulo" tabindex="-1">Todas las fotos</h1>
+        <span class="ruta" id="ruta">/todas</span>
+        <span class="pastilla" id="pastilla"></span>
+      </header>
+
+      <section class="pagina" id="pagina-lista" aria-labelledby="titulo">
+        <div class="tabla">
+          <table>
+            <caption class="solo-lectores">Cada foto con su peso original, su peso en WebP y cuánto ahorra</caption>
+            <thead><tr><th scope="col">Foto</th><th scope="col" class="c-original">Original</th><th scope="col" class="c-webp">WebP</th><th scope="col" class="c-queda">Queda</th><th scope="col">Ahorro</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+          <p class="vacio" id="vacio" hidden></p>
+        </div>
+      </section>
+
+      <section class="pagina" id="pagina-subir" aria-labelledby="titulo" hidden>
+        <label class="soltar grande" data-soltar>
+          <input type="file" accept="image/*" multiple class="solo-lectores" data-elegir />
+          <svg class="icono" aria-hidden="true"><use href="#i-subir" /></svg>
+          <b>Suelta tus fotos aquí</b>
+          <span>o haz clic para elegirlas. Se comprimen a WebP en tu navegador: no se suben a ningún lado.</span>
+        </label>
+      </section>
+
+      <section class="pagina" id="pagina-perdida" aria-labelledby="titulo" hidden>
+        <p class="perdida">No hay ninguna página en <code id="ruta-perdida"></code>.</p>
+        <a class="boton" href="#/todas"><svg class="icono" aria-hidden="true"><use href="#i-volver" /></svg>Volver a todas las fotos</a>
+      </section>
+
+      <div class="soltar fila-soltar" data-soltar>
+        <label class="elegir">
+          <input type="file" accept="image/*" multiple class="solo-lectores" data-elegir />
+          <svg class="icono" aria-hidden="true"><use href="#i-subir" /></svg>
+          <b>Suelta fotos aquí</b>
+          <span class="pista-soltar">o haz clic para elegirlas</span>
+        </label>
+        <p class="cola" id="cola" role="status"><span id="cola-texto">Nada en la cola</span><span class="cola-barra" aria-hidden="true"><i id="cola-barra"></i></span></p>
+      </div>
+    </main>
+
+    <!-- La foto elegida: el antes y después, la calidad y los pesos -->
+    <aside class="vista" id="vista" aria-labelledby="vista-titulo">
+      <header class="vista-cabeza">
+        <div>
+          <h2 id="vista-titulo">Elige una foto</h2>
+          <p id="vista-detalle">Toca una foto de la lista para ver el antes y el después.</p>
+        </div>
+      </header>
+      <div class="comparar" id="comparar" style="--corte: 50%">
+        <p class="comparar-vacio">Aquí verás el original y la versión WebP, uno sobre otro.</p>
+        <img id="img-original" alt="" />
+        <div class="mitad"><img id="img-webp" alt="" /></div>
+        <span class="linea" aria-hidden="true"><b><svg class="icono" aria-hidden="true"><use href="#i-flechas" /></svg></b></span>
+        <span class="etiqueta et-original">Original</span>
+        <span class="etiqueta et-webp" id="etiqueta-webp">WebP</span>
+        <input type="range" id="corte" min="0" max="100" value="50" aria-label="Mover la línea entre el original y la versión comprimida" />
+      </div>
+      <label class="calidad">Calidad <input type="range" id="calidad" min="10" max="100" step="5" value="80" /><output id="calidad-valor" for="calidad">80</output></label>
+      <dl class="pesos">
+        <div><dt>Original</dt><dd id="peso-original">–</dd></div>
+        <div><dt id="peso-webp-nombre">WebP</dt><dd id="peso-webp" class="azul">–</dd></div>
+        <div><dt>Ahorro</dt><dd id="peso-ahorro">–</dd></div>
+      </dl>
+      <div class="barras" aria-hidden="true">
+        <span>Original</span><i class="barra-original"></i>
+        <span id="barra-webp-nombre">WebP</span><i class="barra-webp" id="barra-webp"></i>
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton" id="favorita" aria-pressed="false" disabled><svg class="icono" aria-hidden="true"><use href="#i-estrella" /></svg>Favorita</button>
+        <a class="boton lleno" id="descargar" aria-disabled="true"><svg class="icono" aria-hidden="true"><use href="#i-bajar" /></svg>Descargar WebP</a>
+      </div>
+    </aside>
+  </div>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <!-- Una fila de la tabla -->
+  <template id="plantilla-fila">
+    <tr>
+      <td class="foto"><a data-enlace><img alt="" data-miniatura /><span data-nombre></span></a></td>
+      <td class="c-original" data-original>–</td>
+      <td class="c-webp" data-webp>–</td>
+      <td class="c-queda"><span class="pista"><i data-barra></i></span></td>
+      <td class="ahorro-celda" data-ahorro>–</td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
