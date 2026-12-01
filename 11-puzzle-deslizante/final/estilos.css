@@ -241,7 +241,7 @@ img { display: block; }
   color: #1d1d1d;
   overflow: hidden;
 }
-.reverso h2 { font: 400 34px/1 var(--slab); color: var(--c); text-transform: uppercase; }
+.reverso h2 { font: 400 34px/1 var(--slab); color: color-mix(in srgb, var(--c) 70%, #000); text-transform: uppercase; }
 .reverso-foto { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 6px solid var(--c); border-radius: 4px; }
 .reverso-cifras { display: grid; grid-template-columns: 1fr 1fr 1.5fr; border-top: 2px solid #1d1d1d; border-bottom: 2px solid #1d1d1d; }
 .reverso-cifras div { padding: 10px 12px; }
@@ -277,7 +277,7 @@ img { display: block; }
   background: rgba(236, 130, 165, .32); filter: blur(2px);
   pointer-events: none;
 }
-.dorso h2 { font: 400 22px var(--slab); color: var(--c); text-transform: uppercase; margin-bottom: 8px; }
+.dorso h2 { font: 400 22px var(--slab); color: color-mix(in srgb, var(--c) 70%, #000); text-transform: uppercase; margin-bottom: 8px; }
 .dorso table { width: 100%; border-collapse: collapse; font: 700 13px var(--mono); }
 .dorso th, .dorso td { padding: 5px 3px; text-align: left; }
 .dorso thead th { font-size: 11px; border-bottom: 2px solid #1d1d1d; }
