@@ -1,0 +1,238 @@
+/* ─────────────────────────────────────────────────────────────
+   Boletos: reserva de asientos en el Teatro del Malecón
+   Proyecto 13 de domina-js. Este archivo ya viene hecho.
+   ───────────────────────────────────────────────────────────── */
+
+/* Las fuentes van en pesos fijos: así se ven igual en todos los navegadores */
+@font-face { font-family: "Oswald"; font-weight: 400 600; font-display: swap; src: url("fuentes/oswald-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Oswald"; font-weight: 700; font-display: swap; src: url("fuentes/oswald-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("fuentes/courier-prime-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url("fuentes/courier-prime-700-latin.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --madera: #1f1712;
+  --madera-2: #3a2a1f;
+  --carton: #f3e6c8;
+  --carton-2: #e6d5ae;
+  --tinta: #2c3e50;
+  --tinta-suave: #5d6b78;
+  --rojo: #c0392b;
+  --rojo-claro: #e8705f;
+  --ocre: #d8b979;
+  --ocre-tinta: #3a2a10;
+  --gris: #b9ae96;
+  --texto: #f3e6c8;
+  --suave: #cdbb98;
+  --foco: #ffb347;
+  --mono: "Courier Prime", ui-monospace, monospace;
+  --titulo: "Oswald", "Arial Narrow", sans-serif;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--madera); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  font: 400 15px/1.45 var(--mono);
+  /* la mesa de madera: vetas y una luz cálida en el centro */
+  background:
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, .15) 0 3px, transparent 3px 14px),
+    radial-gradient(ellipse at 40% 35%, var(--madera-2), var(--madera) 75%) fixed;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, p, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img { display: block; }
+::selection { background: var(--rojo); color: var(--carton); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.iconos { display: none; }
+.icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── La mesa: cabeza, sala y boletos ───────────────────────── */
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 780px) minmax(0, 500px);
+  grid-template-areas: "cabeza boletos" "sala boletos";
+  gap: 26px 48px;
+  justify-content: center;
+  align-items: start;
+  padding: 36px 40px 56px;
+}
+
+.cabeza { grid-area: cabeza; position: relative; padding-right: 220px; min-height: 120px; }
+.cabeza h1 { font: 700 46px/1 var(--titulo); text-transform: uppercase; letter-spacing: .01em; }
+.funcion { margin-top: 10px; font: 500 16px var(--titulo); letter-spacing: .18em; text-transform: uppercase; color: var(--ocre); }
+.contador { margin-top: 8px; color: var(--suave); }
+.contador b { color: var(--texto); }
+.foto { position: absolute; right: 0; top: -12px; width: 196px; padding: 6px; background: var(--carton); transform: rotate(3deg); box-shadow: 0 10px 20px rgba(0, 0, 0, .45); }
+.foto img { width: 100%; height: 118px; object-fit: cover; }
+
+/* ── La sala: el plano en cartulina ────────────────────────── */
+.sala {
+  grid-area: sala;
+  padding: 20px 20px 18px;
+  border-radius: 6px;
+  background: var(--carton);
+  color: var(--tinta);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
+}
+.sala h2 { font: 700 20px var(--titulo); letter-spacing: .06em; text-transform: uppercase; }
+.escenario {
+  margin: 12px 9% 6px;
+  padding: 7px 0 9px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: var(--tinta);
+  color: var(--carton);
+  text-align: center;
+  font: 500 13px var(--titulo); letter-spacing: .3em; text-transform: uppercase;
+}
+.plano { display: block; width: 100%; height: auto; overflow: visible; }
+.plano text { font: 700 13px var(--mono); fill: var(--tinta-suave); text-anchor: middle; dominant-baseline: middle; user-select: none; }
+.butaca { cursor: pointer; outline: none; }
+.butaca circle { fill: transparent; stroke: var(--tinta); stroke-width: 1.8; transition: fill .2s, stroke .2s, transform .3s var(--curva); transform-box: fill-box; transform-origin: center; }
+.butaca:hover circle { fill: rgba(44, 62, 80, .14); }
+.butaca[data-estado="vendida"] { cursor: not-allowed; }
+.butaca[data-estado="vendida"] circle { fill: var(--gris); stroke: none; }
+.butaca[data-estado="mia"] circle { fill: var(--rojo); stroke: var(--rojo); transform: scale(1.12); }
+.butaca[data-estado="otra"] { cursor: not-allowed; }
+.butaca[data-estado="otra"] circle { stroke: var(--rojo); stroke-dasharray: 3 3; animation: late 1.2s ease-in-out infinite; }
+.butaca .foco { fill: none; stroke: transparent; stroke-width: 3; }
+.butaca:focus-visible .foco { stroke: var(--foco); }
+@keyframes late { 50% { opacity: .35; } }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 14px; }
+.leyenda li { display: flex; align-items: center; gap: 8px; }
+.muestra { width: 16px; height: 16px; border-radius: 50%; border: 1.8px solid var(--tinta); }
+.muestra.mia { background: var(--rojo); border-color: var(--rojo); }
+.muestra.otra { border: 1.8px dashed var(--rojo); }
+.muestra.vendida { background: var(--gris); border-color: var(--gris); }
+.precios { margin-top: 6px; font-size: 13px; color: var(--tinta-suave); }
+
+/* ── Los boletos ───────────────────────────────────────────── */
+.boletos { grid-area: boletos; display: grid; gap: 14px; padding-top: 6px; }
+.pila { display: grid; gap: 14px; }
+.boleto {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) 112px;
+  min-height: 140px;
+  border-radius: 8px;
+  background: var(--carton);
+  color: var(--tinta);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .45);
+  animation: imprime .6s var(--curva) both;
+}
+.boleto:nth-child(odd) { rotate: -1deg; }
+.boleto:nth-child(even) { rotate: .8deg; }
+@keyframes imprime { from { opacity: 0; translate: 0 -24px; } }
+.boleto-cuerpo { padding: 14px 18px; border-right: 3px dashed #8a6d3b; min-width: 0; }
+.boleto-cuerpo small { font: 700 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #8a6d3b; }
+.boleto-cuerpo b { display: block; font: 700 25px/1.15 var(--titulo); text-transform: uppercase; }
+.boleto-cuerpo span { font-size: 13px; }
+.asiento { margin-top: 8px; font: 500 15px var(--titulo); letter-spacing: .1em; text-transform: uppercase; }
+.asiento em { font: 700 28px var(--titulo); font-style: normal; color: var(--rojo); margin: 0 6px; }
+.boleto-talon { display: grid; place-content: center; justify-items: center; gap: 2px; padding: 10px; text-align: center; }
+.boleto-talon small { font-weight: 700; }
+.boleto-talon b { font: 700 34px/1 var(--titulo); color: var(--rojo); }
+.boleto-talon [data-tiempo] { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font: 700 13px var(--mono); color: var(--tinta-suave); }
+.boleto-talon [data-tiempo] .icono { width: 14px; height: 14px; }
+.boleto.apurado [data-tiempo] { color: var(--rojo); }
+.sello {
+  position: absolute; left: 46%; top: 50%;
+  translate: -50% -50%;
+  padding: 4px 14px;
+  border: 4px double var(--rojo);
+  border-radius: 6px;
+  color: var(--rojo);
+  font: 700 26px var(--titulo); letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+.boleto.reservado .sello { animation: sella .5s var(--curva) forwards; }
+.boleto.reservado [data-tiempo] { visibility: hidden; }
+@keyframes sella { from { opacity: 0; transform: rotate(-14deg) scale(1.8); } to { opacity: .9; transform: rotate(-14deg) scale(1); } }
+/* Un boleto roto: otra pestaña se llevó la butaca */
+.boleto.roto {
+  opacity: .6;
+  clip-path: polygon(0 0, 64% 0, 60% 28%, 66% 52%, 59% 76%, 63% 100%, 0 100%);
+  animation: rompe .5s var(--curva) both, se-va .5s 3.6s ease-in forwards;
+}
+.boleto.roto .boleto-cuerpo::after {
+  content: attr(data-motivo);
+  display: block; margin-top: 8px;
+  font: 700 13px var(--mono); color: var(--rojo);
+}
+@keyframes rompe { from { clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%); opacity: 1; } }
+@keyframes se-va { to { opacity: 0; translate: 0 20px; } }
+
+.vacio { padding: 20px; border: 2px dashed rgba(216, 185, 121, .5); border-radius: 8px; color: var(--suave); }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 2px; font: 500 16px var(--titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.total b { font: 700 30px var(--titulo); color: var(--texto); letter-spacing: 0; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(243, 230, 200, .35);
+  font: 700 15px var(--titulo); letter-spacing: .08em; text-transform: uppercase;
+  transition: box-shadow .2s, background-color .2s, transform .2s var(--curva);
+}
+.boton:hover { box-shadow: inset 0 0 0 2px rgba(243, 230, 200, .7); }
+.boton:active { transform: translateY(1px); }
+.boton.principal { min-height: 58px; background: var(--rojo); color: var(--carton); box-shadow: none; font-size: 18px; }
+.boton.principal:hover { background: #d14334; }
+.boton.principal:disabled { background: #5b4639; color: #b5a48a; cursor: not-allowed; }
+.boton.fantasma { box-shadow: none; color: var(--suave); }
+.boton.fantasma:hover { color: var(--texto); }
+
+.carrera { display: grid; gap: 12px; margin-top: 12px; padding-top: 18px; border-top: 1px dashed rgba(216, 185, 121, .4); }
+.carrera p { display: flex; gap: 10px; color: var(--suave); font-size: 14px; }
+.carrera p .icono { margin-top: 2px; color: var(--ocre); }
+.carrera-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Un aviso abajo, que se va solo */
+.aviso {
+  position: fixed; left: 0; right: 0; bottom: 24px; z-index: 5;
+  width: fit-content;
+  max-width: min(560px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--carton); color: var(--tinta);
+  font-weight: 700;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  animation: sube .35s var(--curva);
+}
+@keyframes sube { from { opacity: 0; translate: 0 16px; } }
+
+/* ── Pantallas más chicas ──────────────────────────────────── */
+@media (max-width: 1180px) {
+  .mesa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cabeza" "sala" "boletos"; max-width: 800px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .mesa { padding: 20px 16px 48px; gap: 20px; }
+  .cabeza { padding-right: 0; min-height: 0; }
+  .cabeza h1 { font-size: 34px; }
+  .funcion { font-size: 13px; letter-spacing: .1em; }
+  .foto { position: static; width: 100%; margin-top: 14px; transform: none; }
+  .foto img { height: 160px; }
+  /* en el celular, el plano se desliza de costado: así cada butaca se puede tocar */
+  .sala { padding: 14px 10px; overflow-x: auto; }
+  .plano { width: 660px; max-width: none; }
+  .escenario { width: 560px; margin-left: 50px; }
+  .boleto { grid-template-columns: minmax(0, 1fr) 92px; }
+  .boleto-cuerpo b { font-size: 21px; }
+  .boleto-talon b { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

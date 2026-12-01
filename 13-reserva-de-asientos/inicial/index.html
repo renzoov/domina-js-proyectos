@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boletos · Reserva de asientos</title>
+  <meta name="description" content="Elige tus butacas en el plano de la sala y cada una se imprime como un boleto. Si dos pestañas piden la misma butaca, solo una se la lleva." />
+  <meta name="theme-color" content="#1f1712" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 5h16v3a2 2 0 0 0 0 4v3H2v-3a2 2 0 0 0 0-4z' fill='%23f3e6c8'/%3E%3Cpath d='M13 5v10' stroke='%23c0392b' stroke-width='1.5' stroke-dasharray='1.5 1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-boleto" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" /><path d="M15 4v12" stroke-dasharray="2 2" /></symbol>
+    <symbol id="i-pestanas" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2" /><path d="M8 7V4h13v13h-5" /></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></symbol>
+    <symbol id="i-escoba" viewBox="0 0 24 24"><path d="M14 4l6 6M12 6l6 6-7 7H5v-6z" /><path d="M8 13l3 3" /></symbol>
+  </svg>
+
+  <main class="mesa">
+    <header class="cabeza">
+      <h1>Elige tus butacas</h1>
+      <p class="funcion"><span id="funcion">Noche de marinera</span> · <span id="cuando">sáb 21 mar · 8:00 p. m.</span></p>
+      <p class="contador" id="contador" aria-live="polite">Quedan 84 butacas</p>
+      <figure class="foto">
+        <img src="fotos/marinera.jpg" alt="Bailarinas de marinera con sombreros y pañuelos blancos" />
+      </figure>
+    </header>
+
+    <!-- El plano: lo dibuja app.js, en SVG -->
+    <section class="sala" aria-labelledby="titulo-sala">
+      <h2 id="titulo-sala">Platea · Teatro del Malecón</h2>
+      <p class="escenario" aria-hidden="true">Escenario</p>
+      <svg class="plano" id="plano" role="group" aria-label="Plano de la platea. Usa las flechas para moverte entre las butacas y Enter para elegir una." aria-describedby="leyenda"></svg>
+      <ul class="leyenda" id="leyenda">
+        <li><i class="muestra libre"></i>Libre</li>
+        <li><i class="muestra mia"></i>Tuya</li>
+        <li><i class="muestra otra"></i>En otra pestaña</li>
+        <li><i class="muestra vendida"></i>Vendida</li>
+      </ul>
+      <p class="precios" id="precios"></p>
+    </section>
+
+    <!-- Los boletos: uno por butaca elegida -->
+    <section class="boletos" aria-labelledby="titulo-boletos">
+      <h2 id="titulo-boletos" class="solo-lectores">Tus boletos</h2>
+      <ol class="pila" id="pila"></ol>
+      <p class="vacio" id="vacio">Toca una butaca del plano: aquí se imprime su boleto. Te la guardamos 5 minutos mientras decides.</p>
+      <p class="total" id="total" hidden></p>
+      <button type="button" class="boton principal" id="reservar" disabled><svg class="icono" aria-hidden="true"><use href="#i-candado" /></svg><span>Reservar</span></button>
+
+      <div class="carrera">
+        <p><svg class="icono" aria-hidden="true"><use href="#i-pestanas" /></svg><span>Abre esta página en otra pestaña y elige la misma butaca en las dos: solo una se la lleva.</span></p>
+        <div class="carrera-botones">
+          <button type="button" class="boton" id="otra-pestana"><svg class="icono" aria-hidden="true"><use href="#i-pestanas" /></svg>Abrir otra pestaña</button>
+          <button type="button" class="boton fantasma" id="vaciar"><svg class="icono" aria-hidden="true"><use href="#i-escoba" /></svg>Vaciar la sala</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <!-- Un boleto -->
+  <template id="plantilla-boleto">
+    <li class="boleto">
+      <div class="boleto-cuerpo">
+        <small>Teatro del Malecón</small>
+        <b data-funcion>Noche de marinera</b>
+        <span data-cuando>sáb 21 mar · 8:00 p. m.</span>
+        <p class="asiento">Fila <em data-fila>F</em> butaca <em data-num>7</em></p>
+      </div>
+      <div class="boleto-talon">
+        <small>S/</small>
+        <b data-precio>90</b>
+        <span data-tiempo><svg class="icono" aria-hidden="true"><use href="#i-reloj" /></svg><span>5:00</span></span>
+      </div>
+      <p class="sello" aria-hidden="true">Reservado</p>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
