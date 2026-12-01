@@ -1,0 +1,375 @@
+/* ─────────────────────────────────────────────────────────────
+   Cromos deslizantes: el puzzle de 15 con tu foto
+   Proyecto 11 de domina-js. Este archivo ya viene hecho.
+   ───────────────────────────────────────────────────────────── */
+
+/* Las fuentes van en pesos fijos: así se ven igual en todos los navegadores */
+@font-face { font-family: "Alfa Slab One"; font-weight: 400; font-display: swap; src: url("fuentes/alfa-slab-one-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400 500; font-display: swap; src: url("fuentes/archivo-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600 700; font-display: swap; src: url("fuentes/archivo-600-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800 900; font-display: swap; src: url("fuentes/archivo-800-latin.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("fuentes/courier-prime-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url("fuentes/courier-prime-700-latin.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --colcha: #17203a;
+  --colcha-2: #121a30;
+  --tinta: #0f1629;
+  --blanco: #ffffff;
+  --papel: #f3efe6;
+  --carton: #cfc9bc;
+  --carton-linea: #9d978a;
+  --texto: #eef1f8;
+  --suave: #b4bdd3;
+  --oro: #e8b923;
+  --oro-tinta: #3a2a00;
+  --foco: #ffd65a;
+  --slab: "Alfa Slab One", Georgia, serif;
+  --mono: "Courier Prime", ui-monospace, monospace;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+  --c: #c8102e; /* el color del cromo elegido; lo cambia app.js */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--colcha); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  font: 500 15px/1.45 "Archivo", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  /* la colcha: un acolchado de rombos con sus puntadas */
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, .05) 2px, transparent 3px) 0 0 / 40px 40px,
+    linear-gradient(45deg, rgba(0, 0, 0, .13) 25%, transparent 25% 75%, rgba(0, 0, 0, .13) 75%) 0 0 / 80px 80px,
+    var(--colcha);
+}
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; }
+::selection { background: var(--oro); color: var(--oro-tinta); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.iconos { display: none; }
+.icono { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solo-lectores, .oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── La mesa: colección, cromo y dorso ─────────────────────── */
+.mesa {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 620px) 300px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "marca cromo lado" "coleccion cromo lado";
+  gap: 24px 40px;
+  justify-content: center;
+  align-items: start;
+  padding: 32px 32px 48px;
+  min-height: 100vh;
+}
+
+/* ── La colección ──────────────────────────────────────────── */
+.marca { grid-area: marca; }
+.coleccion { grid-area: coleccion; display: grid; align-content: start; gap: 18px; }
+.cromo { grid-area: cromo; }
+.lado { grid-area: lado; }
+.marca { font: 400 26px/1.05 var(--slab); color: var(--blanco); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.marca small { display: block; margin-top: 8px; font: 600 14px/1.3 "Archivo"; text-transform: none; letter-spacing: 0; color: var(--suave); }
+
+.sobre {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border: 2px dashed var(--oro);
+  border-radius: 10px;
+  color: var(--suave);
+  font-size: 13px; line-height: 1.35;
+  transition: background-color .2s, transform .3s var(--curva);
+}
+.sobre b { display: block; font: 400 17px/1.2 var(--slab); color: var(--oro); text-transform: uppercase; margin-bottom: 2px; }
+.sobre .icono { width: 30px; height: 30px; color: var(--oro); }
+.sobre:hover { background: rgba(232, 185, 35, .08); transform: translateY(-2px); }
+.aviso { padding: 10px 12px; border-radius: 8px; background: rgba(232, 185, 35, .14); color: #ffe7a3; font-size: 13px; line-height: 1.4; }
+.oculto:focus-visible + .sobre { outline: 3px solid var(--foco); outline-offset: 3px; }
+
+/* El mazo: los cromos se enciman y asoma la parte de arriba de cada uno */
+.mazo { display: grid; padding-bottom: 8px; }
+.carta + .carta { margin-top: -138px; }
+.carta { position: relative; transition: transform .35s var(--curva); }
+.carta:nth-child(odd) { transform: rotate(-1.6deg); }
+.carta:nth-child(even) { transform: rotate(1.2deg) translateX(8px); }
+.carta-boton {
+  position: relative;
+  display: grid; gap: 6px;
+  width: 210px; padding: 9px 9px 10px;
+  border: 0; border-radius: 9px;
+  background: var(--papel);
+  text-align: left;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 12px 24px rgba(4, 8, 20, .45);
+  transition: transform .35s var(--curva), box-shadow .35s var(--curva);
+}
+.carta-nombre { font: 400 16px/1.2 var(--slab); color: var(--c); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carta-foto { width: 100%; height: 118px; object-fit: cover; border: 4px solid var(--c); }
+.carta-record { font: 700 12px var(--mono); color: #4a4a4a; }
+.carta-boton:hover, .carta-boton:focus-visible { transform: translateX(18px); z-index: 2; }
+.carta-boton[aria-pressed="true"] { transform: translateX(26px); box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 18px 36px rgba(4, 8, 20, .6); }
+/* El cromo que juegas lleva la esquina dorada, como el de novato en los cromos de béisbol */
+.carta-boton[aria-pressed="true"]::after {
+  content: "En juego";
+  position: absolute; right: 0; top: 0;
+  width: 86px; height: 86px;
+  padding: 11px 8px 0 0;
+  border-top-right-radius: 9px;
+  background: linear-gradient(225deg, var(--oro) 50%, transparent 50%);
+  font: 800 11px/1 "Archivo"; letter-spacing: .03em; text-transform: uppercase; color: var(--oro-tinta);
+  text-align: right;
+}
+
+/* ── El cromo: la cara con el tablero, y el reverso al completarlo ── */
+.cromo {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .9s var(--curva);
+}
+.cromo.volteado { transform: perspective(1800px) rotateY(180deg); }
+.cara, .reverso {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .3), 0 24px 60px rgba(4, 8, 20, .6);
+}
+.cara { background: var(--c); transition: background-color .5s; }
+.reverso { transform: rotateY(180deg); }
+
+.cromo-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.cromo-cabeza h2 { font: 400 34px/1 var(--slab); color: var(--blanco); text-transform: uppercase; text-wrap: balance; }
+.cromo-cabeza p { margin-top: 6px; font-weight: 600; color: var(--blanco); }
+.serie {
+  display: grid; place-items: center; align-content: center;
+  width: 64px; height: 64px; flex: none;
+  border-radius: 50%;
+  background: var(--blanco); color: var(--c);
+  font: 800 11px/1 "Archivo"; text-transform: uppercase; letter-spacing: .06em;
+}
+.serie b { font: 400 15px/1.1 var(--slab); letter-spacing: 0; }
+
+.marco { position: relative; border-radius: 10px; }
+.tablero {
+  --n: 4;
+  --hueco: 8px;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .28);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, .35);
+  touch-action: none;
+  user-select: none;
+}
+.tablero[data-n="3"] { --hueco: 10px; }
+.tablero[data-n="5"] { --hueco: 6px; }
+
+/* Cada pieza sabe su fila y su columna (--fila y --col): se ubica con transform */
+.pieza {
+  position: absolute; left: var(--hueco); top: var(--hueco);
+  width: calc((100% - (var(--n) + 1) * var(--hueco)) / var(--n));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 5px solid var(--blanco);
+  border-radius: 7px;
+  background-color: #222;
+  background-image: var(--foto);
+  background-size: calc(var(--n) * 100%) calc(var(--n) * 100%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, .25), 0 6px 12px rgba(0, 0, 0, .3);
+  transform: translate(calc(var(--col) * (100% + var(--hueco))), calc(var(--fila) * (100% + var(--hueco))));
+  transition: transform .17s var(--curva), translate .17s var(--curva);
+  cursor: pointer;
+}
+.tablero[data-n="5"] .pieza { border-width: 4px; }
+.pieza.arrastrando { transition: none; z-index: 2; cursor: grabbing; }
+.pieza:focus-visible { outline-offset: 2px; z-index: 3; }
+.pieza span {
+  position: absolute; left: 5px; bottom: 5px;
+  display: grid; place-items: center;
+  min-width: 28px; height: 28px; padding: 0 5px;
+  border-radius: 14px;
+  background: var(--blanco); color: var(--c);
+  font: 400 13px/1 var(--slab);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+.tablero[data-n="5"] .pieza span { min-width: 22px; height: 22px; font-size: 11px; left: 3px; bottom: 3px; }
+.sin-numeros .pieza span { display: none; }
+/* Una pieza en su sitio lleva un triángulo dorado en la esquina */
+.pieza.en-su-sitio::after {
+  content: "";
+  position: absolute; right: -1px; top: -1px;
+  width: 22%; height: 22%;
+  border-top-right-radius: 3px;
+  background: linear-gradient(225deg, var(--oro) 50%, transparent 50%);
+  animation: dorado .5s var(--curva);
+}
+@keyframes dorado { from { opacity: 0; transform: scale(.4); transform-origin: 100% 0; } }
+
+.entera {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 5px solid var(--blanco);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.marco.viendo .entera { opacity: 1; }
+
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.cifras div { padding: 10px 12px; border-radius: 9px; background: rgba(0, 0, 0, .18); }
+.cifras dt { font: 800 11px "Archivo"; letter-spacing: .1em; text-transform: uppercase; color: var(--blanco); }
+.cifras dd { font: 400 28px/1.15 var(--slab); color: var(--blanco); }
+
+/* El reverso: cartulina gris con la tabla de la partida */
+.reverso {
+  position: relative;
+  display: grid; align-content: space-between; gap: 18px;
+  background: var(--carton);
+  color: #1d1d1d;
+  overflow: hidden;
+}
+.reverso h2 { font: 400 34px/1 var(--slab); color: var(--c); text-transform: uppercase; }
+.reverso-foto { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 6px solid var(--c); border-radius: 4px; }
+.reverso-cifras { display: grid; grid-template-columns: 1fr 1fr 1.5fr; border-top: 2px solid #1d1d1d; border-bottom: 2px solid #1d1d1d; }
+.reverso-cifras div { padding: 10px 12px; }
+.reverso-cifras div + div { border-left: 1px solid var(--carton-linea); }
+.reverso-cifras dt { font: 700 12px var(--mono); text-transform: uppercase; color: #4a4a4a; }
+.reverso-cifras dd { font: 700 24px/1.2 var(--mono); white-space: nowrap; }
+.reverso-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.reverso .boton:not(.principal) { background: transparent; box-shadow: inset 0 0 0 2px #1d1d1d; color: #1d1d1d; }
+.sello-nueva {
+  position: absolute; right: 0; top: 0;
+  width: 150px; height: 150px;
+  padding: 22px 14px 0 0;
+  background: linear-gradient(225deg, var(--oro) 50%, transparent 50%);
+  font: 800 13px/1.1 "Archivo"; letter-spacing: .05em; text-transform: uppercase; color: var(--oro-tinta);
+  text-align: right;
+}
+
+/* ── El dorso: tus récords, en la tabla del reverso de un cromo ── */
+.lado { display: grid; gap: 18px; }
+.dorso {
+  position: relative;
+  padding: 18px 18px 22px;
+  border-radius: 10px;
+  background: var(--carton);
+  color: #1d1d1d;
+  transform: rotate(1.4deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .3), 0 20px 40px rgba(4, 8, 20, .5);
+}
+/* la mancha rosada del chicle que venía en el sobre */
+.dorso::after {
+  content: ""; position: absolute; right: 22px; top: 18px;
+  width: 70px; height: 44px; border-radius: 50%;
+  background: rgba(236, 130, 165, .32); filter: blur(2px);
+  pointer-events: none;
+}
+.dorso h2 { font: 400 22px var(--slab); color: var(--c); text-transform: uppercase; margin-bottom: 8px; }
+.dorso table { width: 100%; border-collapse: collapse; font: 700 13px var(--mono); }
+.dorso th, .dorso td { padding: 5px 3px; text-align: left; }
+.dorso thead th { font-size: 11px; border-bottom: 2px solid #1d1d1d; }
+.dorso tbody td { border-bottom: 1px solid var(--carton-linea); }
+.dorso tbody tr.esta td { background: rgba(232, 185, 35, .35); }
+.dorso tfoot th, .dorso tfoot td { border-top: 2px solid #1d1d1d; font-size: 14px; }
+.dorso td:nth-child(n+2), .dorso th:nth-child(n+2) { text-align: right; }
+.vacio { margin-top: 10px; font: 400 13px/1.4 var(--mono); color: #3d3d3d; }
+
+.tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; padding: 0; border: 0; }
+.tamanos legend { padding: 0; margin-bottom: 8px; font: 800 12px "Archivo"; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.tamanos label { position: relative; }
+.tamanos input { position: absolute; opacity: 0; }
+.tamanos span {
+  display: grid; place-items: center; height: 44px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25);
+  font: 400 15px var(--slab);
+  transition: background-color .2s, color .2s;
+}
+.tamanos label:hover span { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); }
+.tamanos input:checked + span { background: var(--blanco); color: var(--colcha); box-shadow: none; }
+.tamanos input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+.acciones { display: grid; gap: 10px; }
+.boton {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 9px;
+  background: var(--blanco); color: var(--colcha);
+  font-weight: 800;
+  transition: transform .2s var(--curva), background-color .2s;
+}
+.boton:hover { transform: translateY(-2px); }
+.boton:active { transform: translateY(0); }
+.boton.principal { background: var(--oro); color: var(--oro-tinta); }
+.acciones .boton:not(.principal) { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .3); }
+.acciones .boton:not(.principal):hover { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+#ver[aria-pressed="true"] { background: var(--blanco); color: var(--colcha); }
+
+.interruptor { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-weight: 600; color: var(--suave); }
+.interruptor input { appearance: none; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: rgba(255, 255, 255, .2); position: relative; transition: background-color .2s; flex: none; }
+.interruptor input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--blanco); transition: transform .25s var(--curva); }
+.interruptor input:checked { background: var(--oro); }
+.interruptor input:checked::after { transform: translateX(18px); }
+
+.ayuda { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--suave); }
+.ayuda .icono { width: 18px; height: 18px; margin-top: 1px; }
+#ver-ayuda { padding-left: 28px; margin-top: -10px; }
+
+/* Al arrastrar un archivo sobre la página */
+.soltar {
+  position: fixed; inset: 16px; z-index: 10;
+  display: grid; place-items: center;
+  border: 3px dashed var(--oro); border-radius: 20px;
+  background: rgba(15, 22, 41, .86);
+  pointer-events: none;
+}
+.soltar p { display: flex; align-items: center; gap: 14px; font: 400 28px var(--slab); color: var(--oro); text-transform: uppercase; }
+.soltar .icono { width: 40px; height: 40px; }
+
+/* ── Pantallas más chicas ──────────────────────────────────── */
+@media (max-width: 1180px) {
+  .mesa { grid-template-columns: minmax(0, 600px) 280px; grid-template-rows: auto; grid-template-areas: "marca marca" "cromo lado" "coleccion coleccion"; }
+  .carta:nth-child(n) { transform: none; }
+  .mazo { display: flex; gap: 14px; overflow-x: auto; padding: 8px 4px 18px; scroll-snap-type: x mandatory; }
+  .carta + .carta { margin-top: 0; }
+  .carta { scroll-snap-align: start; }
+  .carta-boton { width: 170px; }
+  .carta-foto { height: 96px; }
+  .carta-boton:hover, .carta-boton:focus-visible, .carta-boton[aria-pressed="true"] { transform: translateY(-6px); }
+  .sobre { max-width: 420px; }
+}
+@media (max-width: 860px) {
+  .mesa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "marca" "cromo" "coleccion" "lado"; padding: 16px 16px 40px; gap: 24px; }
+  .marca { font-size: 22px; }
+  .cifras { gap: 6px; }
+  .cifras div { padding: 8px 10px; }
+  .cifras dt { font-size: 11px; letter-spacing: .02em; }
+  .cara, .reverso { padding: 14px; }
+  .cromo-cabeza h2, .reverso h2 { font-size: 26px; }
+  .serie { width: 54px; height: 54px; }
+  .cifras dd { font-size: 22px; }
+  .tablero { --hueco: 6px; }
+  .tablero[data-n="5"] { --hueco: 4px; }
+  .pieza { border-width: 3px; border-radius: 5px; }
+  .tablero[data-n="5"] .pieza { border-width: 2px; }
+  .pieza span { min-width: 22px; height: 22px; font-size: 11px; left: 3px; bottom: 3px; }
+  .dorso { transform: none; }
+  .reverso-cifras dd { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}

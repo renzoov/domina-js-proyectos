@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cromos deslizantes · Puzzle deslizante con tu foto</title>
+  <meta name="description" content="El rompecabezas de 15 piezas con fotos de viaje o con la tuya, en tres tamaños. El desorden siempre tiene solución, y cada cromo que armas queda en tu colección con su récord." />
+  <meta name="theme-color" content="#17203a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='1' width='18' height='18' rx='3' fill='%23c8102e'/%3E%3Crect x='4' y='4' width='5' height='5' fill='%23fff'/%3E%3Crect x='11' y='4' width='5' height='5' fill='%23fff'/%3E%3Crect x='4' y='11' width='5' height='5' fill='%23fff'/%3E%3Cpath d='M13 11h3v3z' fill='%23e8b923'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-sobre" viewBox="0 0 24 24"><path d="M4 6h16v13H4z" /><path d="M4 6l8 7 8-7" /><path d="M12 2v5" /></symbol>
+    <symbol id="i-mezclar" viewBox="0 0 24 24"><path d="M4 7h3c3 0 5 10 8 10h5M4 17h3c1.3 0 2.4-1.8 3.4-4M14.6 11C15.6 8.8 16.7 7 18 7h2M17 4l3 3-3 3M17 14l3 3-3 3" /></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-otra-vez" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5" /></symbol>
+    <symbol id="i-mazo" viewBox="0 0 24 24"><rect x="7" y="3" width="12" height="16" rx="2" /><path d="M5 6v13a2 2 0 0 0 2 2h9" /></symbol>
+    <symbol id="i-teclas" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="6" rx="1" /><rect x="3" y="15" width="6" height="6" rx="1" /><rect x="9" y="15" width="6" height="6" rx="1" /><rect x="15" y="15" width="6" height="6" rx="1" /></symbol>
+  </svg>
+
+  <main class="mesa">
+    <!-- A la izquierda: el nombre y la colección, un mazo de cromos -->
+    <h1 class="marca">Cromos deslizantes<small>El puzzle de 15 con tu foto</small></h1>
+
+    <aside class="coleccion" aria-label="Tu colección">
+      <input type="file" id="archivo" accept="image/*" class="oculto" />
+      <label for="archivo" class="sobre" id="sobre">
+        <svg class="icono" aria-hidden="true"><use href="#i-sobre" /></svg>
+        <span><b>Abrir un sobre</b> Elige una foto, suéltala aquí o pégala con Ctrl + V</span>
+      </label>
+      <p class="aviso" id="aviso" role="status" hidden></p>
+      <ul class="mazo" id="mazo" aria-label="Tu colección de cromos"></ul>
+    </aside>
+
+    <!-- Al centro: el cromo que estás armando. Al completarlo, se da vuelta. -->
+    <section class="cromo" id="cromo" aria-labelledby="titulo">
+      <div class="cara">
+        <header class="cromo-cabeza">
+          <div>
+            <h2 id="titulo">Arequipa</h2>
+            <p id="lugar">Arequipa, Perú</p>
+          </div>
+          <span class="serie" id="serie">Serie<b>4 × 4</b></span>
+        </header>
+        <div class="marco">
+          <div class="tablero" id="tablero" aria-label="Tablero. Toca o arrastra una pieza que esté en la fila o la columna del hueco." aria-describedby="ayuda"></div>
+          <img class="entera" id="entera" src="fotos/arequipa.jpg" alt="" />
+        </div>
+        <dl class="cifras">
+          <div><dt>Movimientos</dt><dd id="movimientos">0</dd></div>
+          <div><dt>Tiempo</dt><dd id="tiempo">0:00</dd></div>
+          <div><dt>En su sitio</dt><dd id="en-su-sitio">0/15</dd></div>
+        </dl>
+      </div>
+
+      <div class="reverso" id="reverso" inert>
+        <p class="sello-nueva" id="sello-record" hidden>Récord nuevo</p>
+        <h2 id="completo-titulo">¡Cromo completo!</h2>
+        <img class="reverso-foto" id="completo-foto" src="fotos/arequipa.jpg" alt="" />
+        <dl class="reverso-cifras">
+          <div><dt>Tiempo</dt><dd id="completo-tiempo">0:00</dd></div>
+          <div><dt>Movimientos</dt><dd id="completo-movimientos">0</dd></div>
+          <div><dt>Tu récord</dt><dd id="completo-record">—</dd></div>
+        </dl>
+        <div class="reverso-botones">
+          <button type="button" class="boton principal" id="otra-vez"><svg class="icono" aria-hidden="true"><use href="#i-otra-vez" /></svg>Mezclar otra vez</button>
+          <button type="button" class="boton" id="otra-foto"><svg class="icono" aria-hidden="true"><use href="#i-mazo" /></svg>Elegir otro cromo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- A la derecha: el dorso con tus partidas y los controles -->
+    <aside class="lado" aria-label="Partida">
+      <section class="dorso" aria-labelledby="titulo-partidas">
+        <h2 id="titulo-partidas">Tus récords</h2>
+        <table>
+          <thead><tr><th scope="col">Cromo</th><th scope="col">Tam.</th><th scope="col">Tiempo</th><th scope="col">Mov.</th></tr></thead>
+          <tbody id="partidas"></tbody>
+          <tfoot><tr><th scope="row">Ahora</th><td id="ahora-tamano">4×4</td><td id="ahora-tiempo">0:00</td><td id="ahora-movimientos">0</td></tr></tfoot>
+        </table>
+        <p class="vacio" id="sin-partidas">Todavía no completaste ningún cromo. Tus mejores tiempos van a quedar aquí.</p>
+      </section>
+
+      <fieldset class="tamanos" id="tamanos">
+        <legend>Tamaño</legend>
+        <label><input type="radio" name="tamano" value="3" /><span>3 × 3</span></label>
+        <label><input type="radio" name="tamano" value="4" checked /><span>4 × 4</span></label>
+        <label><input type="radio" name="tamano" value="5" /><span>5 × 5</span></label>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="button" class="boton" id="mezclar"><svg class="icono" aria-hidden="true"><use href="#i-mezclar" /></svg>Mezclar</button>
+        <button type="button" class="boton" id="ver" aria-describedby="ver-ayuda"><svg class="icono" aria-hidden="true"><use href="#i-ojo" /></svg>Ver el cromo entero</button>
+        <label class="interruptor"><input type="checkbox" id="numeros" checked /><span>Números en las piezas</span></label>
+      </div>
+
+      <p class="ayuda" id="ayuda"><svg class="icono" aria-hidden="true"><use href="#i-teclas" /></svg><span>Toca o arrastra una pieza. Con el teclado, las flechas mueven la pieza que está junto al hueco.</span></p>
+      <p class="ayuda" id="ver-ayuda"><span>Mantén apretado «Ver» o la barra espaciadora para espiar la foto.</span></p>
+    </aside>
+  </main>
+
+  <div class="soltar" id="soltar" hidden><p><svg class="icono" aria-hidden="true"><use href="#i-sobre" /></svg>Suelta la foto: abre un sobre nuevo</p></div>
+  <p class="solo-lectores" id="anuncio" aria-live="polite"></p>
+
+  <!-- Un cromo de la colección -->
+  <template id="plantilla-cromo">
+    <li class="carta">
+      <button type="button" class="carta-boton" aria-pressed="false">
+        <span class="carta-nombre" data-nombre></span>
+        <img class="carta-foto" data-foto src="fotos/arequipa.jpg" alt="" />
+        <span class="carta-record" data-record></span>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
