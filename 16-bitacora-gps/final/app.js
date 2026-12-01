@@ -244,11 +244,12 @@ function dibujar(svg, yo, fantasma = [], marca = null) {
   // el fantasma va encima, punteado: si caminan por el mismo lugar, se ven los dos
   if (pantallaYo.length > 1) svg.append(crearSvg('path', { class: 'yo', d: comoRuta(pantallaYo) }));
   if (pantallaFantasma.length > 1) svg.append(crearSvg('path', { class: 'fantasma', d: comoRuta(pantallaFantasma) }));
-  if (puntoFantasma) svg.append(crearSvg('circle', { class: 'punto-fantasma', cx: puntoFantasma[0], cy: puntoFantasma[1], r: 7 }));
   if (pantallaYo.length) {
     const [x, y] = pantallaYo.at(-1);
     svg.append(crearSvg('circle', { class: 'punto-yo', cx: x, cy: y, r: 8 }));
   }
+  // el fantasma, después: un anillo que no tapa tu punto aunque vayan juntos
+  if (puntoFantasma) svg.append(crearSvg('circle', { class: 'punto-fantasma', cx: puntoFantasma[0], cy: puntoFantasma[1], r: 13 }));
 }
 
 function pintarMapa() {
@@ -344,7 +345,8 @@ function pausar() {
 async function terminar() {
   if (!estado.grabando) return;
   if (estado.pausado) pausar(); // cierra la pausa, para que no cuente
-  const duracion = Math.round(tiempoActivo());
+  // el tiempo del último punto: el mismo que suman los parciales
+  const duracion = estado.puntos.at(-1)?.t ?? Math.round(tiempoActivo());
   estado.detener();
   estado.grabando = false;
   estado.duracion = duracion;
@@ -368,6 +370,7 @@ function pintarBotones() {
   empezarBoton.hidden = ejemploBoton.hidden = estado.grabando;
   pausarBoton.hidden = terminarBoton.hidden = !estado.grabando;
   pausarBoton.lastChild.textContent = estado.pausado ? 'Seguir' : 'Pausar';
+  pausarBoton.querySelector('use').setAttribute('href', estado.pausado ? '#i-play' : '#i-pausa');
 }
 
 function pintarCifras() {
@@ -437,6 +440,12 @@ function simular(velocidad = 30) {
 }
 
 ejemploBoton.addEventListener('click', () => simular());
+const ejemploResultado = $('#ejemplo-resultado');
+ejemploResultado.hidden = false;
+ejemploResultado.addEventListener('click', () => {
+  mostrarVista('grabar');
+  simular();
+});
 // FIN PASO 6
 
 
@@ -559,7 +568,7 @@ function pintarPaseos() {
     elemento.querySelector('[data-miniatura]').append(miniatura(paseo));
     elemento.querySelector('[data-nombre]').textContent = paseo.ejemplo ? `${paseo.nombre} (ejemplo)` : paseo.nombre;
     elemento.querySelector('[data-detalle]').textContent =
-      `${dia(paseo.inicio)} · ${kilometros.format(paseo.distancia / 1000)} · ${ritmo((paseo.duracion / paseo.distancia) * 1000)} min/km`;
+      `${dia(paseo.inicio)} · ${kilometros.format(paseo.distancia / 1000)} · ${ritmo((paseo.duracion / paseo.distancia) * 1000)}\u00a0min/km`;
     const radio = elemento.querySelector('input');
     radio.value = paseo.id;
     radio.checked = paseo.id === estado.fantasma?.id;
@@ -625,7 +634,7 @@ function pintarAviso(distancia, t) {
     [titulo, detalle] = ['Sin fantasma', 'Elige un paseo en Paseos para competir contra él.'];
   } else if (!estado.grabando || distancia < 20) {
     titulo = `Contra: ${fantasma.nombre}`;
-    detalle = `${kilometros.format(fantasma.distancia / 1000)} en ${reloj(fantasma.duracion)} · ${ritmo((fantasma.duracion / fantasma.distancia) * 1000)} min/km`;
+    detalle = `${kilometros.format(fantasma.distancia / 1000)} en ${reloj(fantasma.duracion)} · ${ritmo((fantasma.duracion / fantasma.distancia) * 1000)}\u00a0min/km`;
   } else {
     const suyo = tiempoEn(fantasma, distancia);
     if (suyo === null) {

@@ -15,7 +15,7 @@
   --suave: #a9c7d3;
   --fantasma: #8fb8c8;
   --amarillo: #f4d35e;
-  --lienzo: #dde9ec;
+  --lienzo: #061418;
   --letra: "Space Grotesk", system-ui, sans-serif;
   --curva: cubic-bezier(.16, 1, .3, 1);
 }
@@ -51,7 +51,7 @@ img { display: block; }
 .vista.activa { display: flex; }
 .cabeza h1, .cabeza h2 { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
 .cabeza h2:focus { outline: none; }
-.sub { margin-top: 2px; color: var(--suave); }
+.sub { margin-top: 2px; color: var(--suave); text-wrap: pretty; }
 
 /* el aviso del fantasma */
 .aviso-fantasma {
@@ -84,13 +84,13 @@ img { display: block; }
 .mapa .yo { stroke: var(--amarillo); stroke-width: 6; }
 .mapa .fantasma { stroke: var(--fantasma); stroke-width: 3; stroke-dasharray: 2 8; }
 .mapa .punto-yo { fill: var(--amarillo); }
-.mapa .punto-fantasma { fill: var(--fantasma); }
+.mapa .punto-fantasma { fill: none; stroke: var(--fantasma); stroke-width: 3; }
 .mapa circle { animation: late 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes late { 50% { transform: scale(1.4); opacity: .65; } }
-.mapa-vacio { position: absolute; inset: auto 16px 16px; color: var(--suave); text-align: center; }
+.mapa-vacio { position: absolute; inset: auto 12px 12px; padding: 8px 12px; border-radius: 12px; background: rgb(11 32 39 / .9); color: var(--suave); text-align: center; text-wrap: pretty; }
 
 .leyenda { display: flex; gap: 18px; font-size: 14px; color: var(--suave); }
-.leyenda li { display: flex; align-items: center; gap: 8px; }
+.leyenda li { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .muestra { width: 22px; height: 4px; border-radius: 2px; }
 .muestra.hoy { background: var(--amarillo); }
 .muestra.fantasma { background: repeating-linear-gradient(90deg, var(--fantasma) 0 4px, transparent 4px 9px); }
@@ -130,11 +130,15 @@ img { display: block; }
 .enlace .icono { width: 16px; height: 16px; }
 
 /* ── El resultado ────────────────────────────────────────────── */
-.resumen { color: var(--suave); }
+.resumen { color: var(--suave); text-wrap: pretty; }
 .parciales { width: 100%; border-collapse: collapse; }
 .parciales th { padding: 8px 0; border-bottom: 1px solid var(--linea); color: var(--suave); font-weight: 600; text-align: left; }
 .parciales td { padding: 11px 0; border-bottom: 1px solid var(--linea); font-weight: 600; }
 .parciales .mejor { color: var(--amarillo); }
+.parciales td:nth-child(3).mejor { color: var(--fantasma); }
+/* sin paseo terminado: ni mapa vacío ni botón apagado */
+#vista-resultado:has(#parciales[hidden]) :is(.mapa-caja, #exportar) { display: none; }
+#vista-resultado:not(:has(#parciales[hidden])) #ejemplo-resultado { display: none; }
 
 /* ── Los paseos ──────────────────────────────────────────────── */
 .lista-paseos { display: flex; flex-direction: column; gap: 10px; }
@@ -154,9 +158,10 @@ img { display: block; }
 .miniatura img, .miniatura svg { width: 100%; height: 100%; object-fit: cover; }
 .miniatura path { fill: none; stroke: var(--amarillo); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .paseo-texto b { display: block; }
-.paseo-texto span { color: var(--suave); font-size: 13px; }
+.paseo-texto span { color: var(--suave); font-size: 13px; text-wrap: pretty; }
 .paseo input { width: 22px; height: 22px; accent-color: var(--amarillo); }
-.guardado { color: var(--suave); font-size: 14px; }
+.guardado { color: var(--suave); font-size: 14px; text-wrap: pretty; }
+#leyenda-fantasma { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
 
 /* ── La barra de pestañas ────────────────────────────────────── */
 .pestanas {
@@ -225,7 +230,7 @@ img { display: block; }
     padding: 24px 22px;
     border-radius: 36px;
     background: var(--fondo);
-    box-shadow: 0 0 0 10px #10171a, 0 24px 50px rgba(11, 32, 39, .3);
+    box-shadow: 0 0 0 10px #1a2c33, 0 24px 60px rgba(0, 0, 0, .55);
   }
   .pestanas { display: none; }
   .aviso { bottom: 32px; }
