@@ -377,7 +377,7 @@ const minutosLargos = new Intl.NumberFormat('es', { style: 'unit', unit: 'minute
 // AbortController. Se pinta como un imán; los imanes se ordenan con el que
 // termina antes arriba. «+1 min» cancela la espera y empieza otra más larga.
 
-const COLORES = [['#d7263d', '#fff'], ['#f4d35e', '#2e294e'], ['#1b998b', '#fff'], ['#2e294e', '#fff']];
+const COLORES = [['#d7263d', '#fff'], ['#f4d35e', '#2e294e'], ['#137267', '#fff'], ['#2e294e', '#fff']];
 let contador = 0;
 const imanes = new Map(); // id → su <li>
 

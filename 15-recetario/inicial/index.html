@@ -49,11 +49,7 @@
     </header>
 
     <div class="cuerpo">
-      <section class="lado" aria-labelledby="para">
-        <figure class="foto"><img id="foto" src="fotos/lomo-saltado.jpg" alt="Lomo saltado servido con arroz y papas fritas" /></figure>
-        <h2 class="para" id="para">Ingredientes</h2>
-        <ul class="ingredientes" id="ingredientes"></ul>
-      </section>
+      <figure class="foto"><img id="foto" src="fotos/lomo-saltado.jpg" alt="Lomo saltado servido con arroz y papas fritas" /></figure>
 
       <!-- El paso que estás haciendo -->
       <section class="paso" aria-labelledby="paso-texto">
@@ -61,9 +57,11 @@
         <p class="paso-numero" id="paso-numero"></p>
         <p class="consejo" id="consejo"></p>
         <button type="button" class="pildora temporizar" id="temporizar" hidden><svg class="icono" aria-hidden="true"><use href="#i-reloj" /></svg><span></span></button>
+        <h3 class="para" id="para">Ingredientes</h3>
+        <ul class="ingredientes" id="ingredientes"></ul>
         <ol class="puntos" id="puntos" aria-label="Todos los pasos"></ol>
         <div class="nav">
-          <button type="button" class="pildora" id="anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq" /></svg>Anterior</button>
+          <button type="button" class="pildora" id="anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq" /></svg><span class="nav-texto">Anterior</span></button>
           <button type="button" class="pildora" id="leer"><svg class="icono" aria-hidden="true"><use href="#i-voz" /></svg>Leer en voz alta</button>
           <button type="button" class="pildora principal" id="siguiente">Siguiente<svg class="icono" aria-hidden="true"><use href="#i-der" /></svg></button>
         </div>

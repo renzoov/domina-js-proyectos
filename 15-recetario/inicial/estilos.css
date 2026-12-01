@@ -134,17 +134,18 @@ h1 { font: 400 42px/1.05 var(--titulo); }
 .acciones .pildora { min-height: 44px; padding: 0 16px; }
 #pantalla[aria-pressed="true"] { background: var(--menta); color: #fff; }
 
-.cuerpo { display: grid; grid-template-columns: 320px 1fr; gap: 30px; margin-top: 20px; }
-.foto { border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--pildora); }
-.foto img { width: 100%; height: 100%; object-fit: cover; }
-.para { margin-top: 14px; font: 400 21px var(--titulo); }
-.ingredientes { margin-top: 8px; }
+.cuerpo { display: grid; grid-template-columns: 360px 1fr; gap: 32px; margin-top: 20px; }
+/* la foto llena la columna izquierda, como en el boceto: es la protagonista */
+.foto { position: relative; min-height: 320px; border-radius: 4px; overflow: hidden; background: var(--pildora); }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.para { margin-top: 22px; font: 400 21px var(--titulo); }
+.ingredientes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; margin-top: 6px; }
 .ingredientes li { padding: 4px 0; font-size: 16px; border-bottom: 1px solid var(--linea); }
 .ingredientes b { color: var(--cereza-oscura); font-weight: 700; font-variant-numeric: tabular-nums; }
 .ingredientes li.cambia b { animation: cambia .45s var(--curva); display: inline-block; }
 
 /* el paso */
-.paso { display: flex; flex-direction: column; min-height: 540px; }
+.paso { display: flex; flex-direction: column; }
 .paso-texto { font: 400 40px/1.12 var(--titulo); text-wrap: balance; }
 .paso-texto:focus { outline: none; }
 .paso-numero { margin-top: 10px; font-weight: 700; color: var(--cereza); }
@@ -196,7 +197,7 @@ h1 { font: 400 42px/1.05 var(--titulo); }
   border-radius: 50%;
   background: var(--color, var(--cereza));
   color: var(--letra, #fff);
-  box-shadow: 0 10px 18px rgba(46, 41, 78, .3), inset 0 -6px 0 rgba(0, 0, 0, .12);
+  box-shadow: 0 10px 18px rgba(46, 41, 78, .3);
   text-align: center;
 }
 .iman-cara b { font: 400 44px/1 var(--titulo); font-variant-numeric: tabular-nums; }
@@ -228,8 +229,8 @@ h1 { font: 400 42px/1.05 var(--titulo); }
   margin: 0 auto;
   padding: 22px;
   border-radius: 50%;
-  background: rgba(255, 253, 248, .85);
-  box-shadow: inset 0 0 0 2px var(--linea);
+  background: var(--hoja);
+  box-shadow: inset 0 0 0 2px var(--linea), 0 6px 14px rgba(46, 41, 78, .15);
   color: var(--tinta-suave);
   font-size: 15px;
   text-align: center;
@@ -287,16 +288,34 @@ h1 { font: 400 42px/1.05 var(--titulo); }
   .iman-cara span { max-width: 88px; font-size: 13px; }
   .iman-boton { height: 32px; min-width: 34px; padding: 0 8px; font-size: 13px; }
   .sin-imanes { width: auto; height: auto; padding: 8px 14px; border-radius: 20px; }
+  /* la fila de imanes queda fija arriba solo cuando hay imanes */
+  .imanes:has(.sin-imanes:not([hidden])) { position: static; box-shadow: none; }
   body { display: flex; flex-direction: column; }
   .imanes { order: -1; }
 }
 @media (max-width: 760px) {
   .cuerpo { grid-template-columns: 1fr; }
-  .paso { min-height: 0; order: -1; }
+  .paso { order: -1; }
+  .foto { min-height: 0; aspect-ratio: 16 / 10; }
+  .ingredientes { grid-template-columns: 1fr; }
+  /* el botón del temporizador sube junto al paso; los ingredientes van al final */
+  .consejo { order: 1; }
+  .puntos { order: 2; }
+  .nav { order: 3; }
+  .para, .ingredientes { order: 4; }
   h1 { font-size: 32px; }
+  .recetas { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 2px 18px; scrollbar-width: none; }
+  .receta-pestana { flex: none; }
+  .acciones { flex-wrap: nowrap; }
+  .acciones .pildora { padding: 0 12px; font-size: 15px; white-space: nowrap; }
   .paso-texto { font-size: 30px; }
   .puntos { flex-wrap: wrap; }
+  .nav { flex-wrap: nowrap; }
   .nav .pildora { flex: 1; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+  #anterior { flex: 0 0 52px; padding: 0; }
+  #anterior .nav-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* la barra de pasos queda fija abajo mientras ves el paso: se cocina con una mano */
+  .nav { position: sticky; bottom: 0; z-index: 2; margin: 0 -18px; padding: 10px 18px; background: var(--hoja); box-shadow: 0 -6px 14px rgba(46, 41, 78, .1); }
   .nav .principal { margin-left: 0; }
 }
 
