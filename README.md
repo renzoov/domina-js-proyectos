@@ -17,6 +17,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 7 | [Buscador con autocompletado](07-autocompletado/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/autocompletado) | [Pruébalo](https://domina-js-proyectos.pages.dev/07-autocompletado/final/) |
 | 8 | [Notificaciones toast](08-notificaciones-toast/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/notificaciones-toast) | [Pruébalo](https://domina-js-proyectos.pages.dev/08-notificaciones-toast/final/) |
 | 9 | [Calendario con eventos](09-calendario/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/calendario) | [Pruébalo](https://domina-js-proyectos.pages.dev/09-calendario/final/) |
+| 10 | [Control de gastos con reactividad propia](10-control-de-gastos/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/control-de-gastos) | [Pruébalo](https://domina-js-proyectos.pages.dev/10-control-de-gastos/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 

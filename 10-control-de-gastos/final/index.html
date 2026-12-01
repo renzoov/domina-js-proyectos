@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gastos del viaje · Control de gastos</title>
+  <meta name="description" content="Los gastos de un viaje en varias monedas, convertidos a soles con tasas reales. Filtros que se combinan, deshacer, CSV y dos vistas: un billete de seguridad y un plano de metro." />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23f05a9b' stroke-width='3'/%3E%3Crect x='1' y='8' width='18' height='4' rx='1' fill='%232f8fdb'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" /></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+    <symbol id="i-billete" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><path d="M4 18c4 0 4-12 8-12s4 12 8 12" /><circle cx="12" cy="6" r="2.2" /></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17.5v.5" /></symbol>
+    <symbol id="i-recarga" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5" /></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></symbol>
+    <symbol id="i-orden" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" /></symbol>
+  </svg>
+
+  <header class="barra">
+    <div class="marca">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Gastos del viaje</h1>
+        <p>Lima → Ciudad de México → Madrid · marzo 2026</p>
+      </div>
+    </div>
+    <div class="vistas" role="group" aria-label="Vista">
+      <button type="button" data-vista="billete" aria-pressed="true"><svg class="icono" aria-hidden="true"><use href="#i-billete" /></svg>Billete</button>
+      <button type="button" data-vista="metro" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-metro" /></svg>Metro</button>
+    </div>
+    <div class="acciones">
+      <button class="boton" id="deshacer" type="button" disabled><svg class="icono" aria-hidden="true"><use href="#i-deshacer" /></svg>Deshacer <span class="contador" id="deshacer-cuenta">0</span></button>
+      <label class="boton" id="importar" title="Importar gastos desde un CSV"><svg class="icono" aria-hidden="true"><use href="#i-subir" /></svg>CSV<span class="solo-lector"> (importar)</span>
+        <input class="solo-lector" id="archivo-csv" type="file" accept=".csv,text/csv" />
+      </label>
+      <button class="boton" id="exportar" type="button" title="Exportar los gastos que se ven a un CSV"><svg class="icono" aria-hidden="true"><use href="#i-bajar" /></svg>CSV<span class="solo-lector"> (exportar)</span></button>
+      <button class="boton principal" id="agregar" type="button"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg>Agregar gasto</button>
+    </div>
+  </header>
+
+  <!-- ── Vista Billete ── -->
+  <main class="vista-billete" id="vista-billete">
+    <section class="papeleta" aria-labelledby="total-titulo">
+      <div class="roseta">
+        <svg id="anillo" viewBox="-150 -150 300 300" role="img" aria-labelledby="anillo-texto"></svg>
+        <p class="roseta-centro" id="anillo-texto"><b id="porcentaje">0 %</b><span>del tope</span></p>
+      </div>
+
+      <div class="total">
+        <h2 class="etiqueta" id="total-titulo">Total gastado · en soles</h2>
+        <p class="numero" id="total"></p>
+        <p class="presupuesto" id="presupuesto"></p>
+        <div class="medidor"><i id="medidor"></i></div>
+        <p class="micro" id="micro"></p>
+      </div>
+
+      <ul class="leyenda" id="leyenda" aria-label="Gasto por categoría"></ul>
+
+      <div class="franja">
+        <p class="tasas" id="tasas"></p>
+        <p class="serie"><span>Nº</span> <span id="serie"></span> <i class="holo" aria-hidden="true"></i></p>
+      </div>
+    </section>
+
+    <!-- Los filtros: se mudan al panel del metro cuando cambia la vista -->
+    <div class="filtros" id="filtros" role="search">
+      <label class="campo busca"><svg class="icono" aria-hidden="true"><use href="#i-lupa" /></svg>
+        <span class="solo-lector">Buscar</span><input id="buscar" type="search" placeholder="Buscar gasto…" autocomplete="off" />
+      </label>
+      <label class="campo"><span class="solo-lector">Tramo del viaje</span>
+        <select id="tramo">
+          <option value="todo">Todo el viaje</option>
+        </select>
+      </label>
+      <div class="chips" id="chips-categorias" role="group" aria-label="Categorías"></div>
+      <div class="chips" id="chips-monedas" role="group" aria-label="Monedas"></div>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+      <label class="campo orden"><svg class="icono" aria-hidden="true"><use href="#i-orden" /></svg>
+        <span class="solo-lector">Ordenar por</span>
+        <select id="orden">
+          <option value="reciente">Más reciente</option>
+          <option value="mayor">Mayor monto</option>
+          <option value="menor">Menor monto</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </label>
+      <button class="quitar" id="quitar-filtros" type="button" hidden>Quitar filtros</button>
+    </div>
+
+    <ul class="sellos" id="sellos" aria-label="Gastos"></ul>
+  </main>
+
+  <!-- ── Vista Metro ── -->
+  <main class="vista-metro" id="vista-metro" hidden>
+    <section class="mapa" aria-label="Plano de metro: cada categoría es una línea y cada gasto una estación">
+      <svg id="plano" viewBox="0 0 880 670" role="img" aria-label="Plano de los gastos"></svg>
+      <div class="mapa-pie">
+        <div class="lineas" id="lineas"></div>
+        <aside class="aviso" id="aviso" hidden></aside>
+      </div>
+    </section>
+    <aside class="lado">
+      <h2 class="etiqueta">Gastado en soles</h2>
+      <p class="lado-total" id="m-total"></p>
+      <div class="progreso"><i id="m-barra"></i><u id="m-marca"></u></div>
+      <p class="lado-meta" id="m-meta"></p>
+      <p class="tasas caja" id="m-tasas"></p>
+      <div id="lugar-filtros"></div>
+      <div class="tabla-cabeza" aria-hidden="true"><span>Foto</span><span>Gasto</span><span>Original</span><span>En soles</span></div>
+      <ul class="tabla" id="tabla" aria-label="Gastos"></ul>
+    </aside>
+  </main>
+
+  <p class="solo-lector" id="anuncio" aria-live="polite"></p>
+
+  <!-- El formulario de un gasto -->
+  <dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo" closedby="any">
+    <form method="dialog" id="formulario">
+      <header class="dialogo-cabecera">
+        <h2 id="dialogo-titulo">Agregar gasto</h2>
+        <button class="boton icono-solo" type="submit" value="cancelar" formnovalidate aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar" /></svg></button>
+      </header>
+
+      <label class="dato">Concepto
+        <input name="concepto" type="text" required maxlength="60" pattern=".*\S.*" title="Escribe qué fue el gasto" autocomplete="off" autofocus placeholder="Por ejemplo, Tacos al pastor" />
+      </label>
+
+      <div class="datos-fila">
+        <label class="dato">Fecha
+          <span class="fecha-campo">
+            <input name="fecha" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required autocomplete="off" data-fecha />
+            <button class="boton icono-solo" type="button" data-calendario aria-label="Fecha: elegir en un calendario"><svg class="icono" aria-hidden="true"><use href="#i-calendario" /></svg></button>
+            <input class="selector-fecha" type="date" tabindex="-1" aria-hidden="true" />
+          </span>
+        </label>
+        <label class="dato">Monto
+          <span class="monto-campo">
+            <select name="moneda" aria-label="Moneda"></select>
+            <input name="monto" type="number" required min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" />
+          </span>
+        </label>
+      </div>
+      <p class="equivale" id="equivale" aria-live="polite"></p>
+
+      <fieldset class="dato">
+        <legend>Categoría</legend>
+        <div class="elegir-categoria" id="elegir-categoria"></div>
+      </fieldset>
+
+      <footer class="dialogo-pie">
+        <button class="boton peligro" id="eliminar" type="submit" value="eliminar" formnovalidate hidden><svg class="icono" aria-hidden="true"><use href="#i-basura" /></svg>Eliminar</button>
+        <button class="boton" type="submit" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="boton principal" type="submit" value="guardar">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Un sello (un gasto en la vista Billete) -->
+  <template id="plantilla-sello">
+    <li class="sello">
+      <button class="sello-adentro" type="button" data-gasto>
+        <span class="sello-foto"><img alt="" data-foto /><span class="serie-sello" data-serie></span></span>
+        <span class="sello-info">
+          <span class="sello-meta"><i class="rombo"></i><span data-meta></span></span>
+          <b data-concepto></b>
+          <span class="montos"><span class="original" data-original></span><strong data-soles></strong></span>
+        </span>
+      </button>
+    </li>
+  </template>
+
+  <!-- Una fila de la lista (vista Metro) -->
+  <template id="plantilla-fila">
+    <li>
+      <button class="fila" type="button" data-gasto>
+        <span class="fila-foto" data-foto-caja><img alt="" data-foto /></span>
+        <span class="fila-texto"><b data-concepto></b><small><i class="punto"></i><span data-meta></span></small></span>
+        <span class="original" data-original></span>
+        <strong data-soles></strong>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
