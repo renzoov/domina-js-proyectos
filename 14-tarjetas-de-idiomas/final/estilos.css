@@ -1,0 +1,318 @@
+/* ─────────────────────────────────────────────────────────────
+   Karaoke: tarjetas de idiomas con voz
+   Proyecto 14 de domina-js. Este archivo ya viene hecho.
+   ───────────────────────────────────────────────────────────── */
+
+/* Rubik es una fuente variable: un solo archivo trae todos los pesos */
+@font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url("fuentes/bungee-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("fuentes/rubik-latin.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --noche: #0d0221;
+  --noche-2: #1b0a3c;
+  --rosa: #ff2a6d;
+  --cian: #05d9e8;
+  --amarillo: #f9f871;
+  --hielo: #d1f7ff;
+  --suave: #a9c9d6;
+  --titulo: "Bungee", "Arial Black", sans-serif;
+  --texto: "Rubik", system-ui, sans-serif;
+  /* los símbolos del alfabeto fonético no están en Rubik: los dibuja una fuente del sistema */
+  --fonetica: "Rubik", "Segoe UI", "Noto Sans", "DejaVu Sans", "Lucida Grande", sans-serif;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--noche); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow-x: hidden;
+  /* sin fondo propio: el de body taparía la foto, que está detrás (z-index negativo) */
+  color: var(--hielo);
+  font: 500 15px/1.4 var(--texto);
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, p, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .92em; color: var(--amarillo); }
+::selection { background: var(--rosa); color: #fff; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.iconos { display: none; }
+.icono { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── El fondo: la foto de la tarjeta, oscura y en movimiento ──── */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--noche) var(--foto, none) center / cover no-repeat;
+  filter: brightness(.45) saturate(1.3);
+  animation: acercar 14s ease-in-out infinite alternate;
+}
+/* app.js le pone la clase .entra cada vez que cambia la foto */
+.fondo.entra { animation: aparecer .8s var(--curva), acercar 14s ease-in-out infinite alternate; }
+/* las tarjetas sin foto (las importadas) tienen un degradado de neón, con un tono por palabra */
+.fondo.sin-foto {
+  background-image:
+    radial-gradient(circle at 25% 30%, hsl(var(--tono, 330) 100% 45% / .8), transparent 55%),
+    radial-gradient(circle at 80% 70%, hsl(calc(var(--tono, 330) + 150) 100% 40% / .7), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 6px);
+  filter: brightness(.6);
+}
+@keyframes acercar { to { transform: scale(1.08); } }
+@keyframes aparecer { from { opacity: 0; } }
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(13, 2, 33, .55), transparent 30%),
+    linear-gradient(transparent 35%, rgba(13, 2, 33, .95));
+}
+
+/* ── Arriba: el puntaje y las cajas ──────────────────────────── */
+.arriba {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 48px 0;
+}
+.puntaje {
+  font: 400 22px/1.1 var(--titulo);
+  color: var(--amarillo);
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(249, 248, 113, .7);
+}
+.puntaje b { font-weight: 400; }
+.puntaje.sube { animation: latido .5s var(--curva); }
+@keyframes latido { 40% { transform: scale(1.15); } }
+.progreso { margin-top: 4px; font-size: 14px; color: var(--hielo); }
+
+.panel {
+  width: 330px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(13, 2, 33, .72);
+  box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .4);
+  backdrop-filter: blur(6px);
+}
+.mazo-fila { display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; }
+.mazo-fila label { font-size: 13px; color: var(--suave); }
+select, input[type="text"] {
+  min-width: 0;
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--noche-2);
+  box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .5);
+}
+.cajas li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  border-radius: 6px;
+  font-weight: 700;
+  transition: color .3s, background-color .3s;
+}
+.cajas li i { font-style: normal; }
+/* la caja de la tarjeta que está en pantalla */
+.cajas li.actual { color: var(--rosa); background: rgba(255, 42, 109, .1); }
+.cajas li.recibe { animation: recibe .7s var(--curva); }
+@keyframes recibe { 30% { background: rgba(5, 217, 232, .35); } }
+.panel-botones { display: flex; gap: 8px; margin-top: 10px; }
+
+/* ── Los botones ─────────────────────────────────────────────── */
+.boton, .chico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 62px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 31px;
+  background: rgba(13, 2, 33, .55);
+  box-shadow: inset 0 0 0 2px var(--cian);
+  color: var(--hielo);
+  font: 700 18px var(--texto);
+  transition: transform .15s, box-shadow .2s, background-color .2s;
+}
+.boton:hover:not(:disabled), .chico:hover:not(:disabled) { background: rgba(5, 217, 232, .16); }
+.boton:active:not(:disabled) { transform: scale(.97); }
+.boton:disabled, .chico:disabled { opacity: .45; cursor: not-allowed; }
+.boton.mic {
+  background: var(--rosa);
+  box-shadow: 0 0 24px var(--rosa);
+  color: #fff;
+  font-size: 20px;
+}
+.boton.mic:hover:not(:disabled) { background: #ff4b84; }
+.chico {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 19px;
+  font-size: 14px;
+  box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .6);
+}
+.chico .icono { width: 16px; height: 16px; }
+.boton.chico { flex: none; }
+.boton.chico.mic { font-size: 15px; }
+.fantasmal { box-shadow: inset 0 0 0 1px rgba(209, 247, 255, .35); }
+
+/* ── El escenario: la letra de la canción ────────────────────── */
+.escenario {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 24px 24px 50px;
+  text-align: center;
+}
+.tarjeta, .fin { display: grid; justify-items: center; width: 100%; }
+.pregunta { font-size: 20px; font-weight: 700; color: var(--suave); }
+.pregunta span { color: var(--amarillo); }
+/* la palabra: el texto apagado de abajo y, encima, el mismo texto con el degradado,
+   recortado hasta --avance (de 0 a 1) */
+.letra {
+  --avance: 0;
+  position: relative;
+  max-width: 100%;
+  margin-top: 6px;
+  /* app.js pone --largo con la cantidad de letras: así la palabra entra en una línea */
+  font: 400 min(120px, calc(88vw / (var(--largo, 9) * .82))) / 1.05 var(--titulo);
+  color: rgba(209, 247, 255, .35);
+  overflow-wrap: anywhere;
+}
+.fantasma { display: block; transition: filter .5s var(--curva), color .5s; }
+.relleno {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--rosa), var(--cian));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  clip-path: inset(0 calc(100% - var(--avance) * 100%) 0 0);
+  transition: clip-path .25s linear;
+}
+/* sin revelar: la palabra está borrosa, para que intentes decirla de memoria */
+.letra[data-estado="oculta"] .fantasma { filter: blur(.2em); color: rgba(209, 247, 255, .5); user-select: none; }
+.letra[data-estado="oculta"] .relleno { visibility: hidden; }
+.letra.acierto .relleno { filter: drop-shadow(0 0 18px rgba(255, 42, 109, .7)); }
+.ipa { min-height: 1.4em; margin-top: 10px; font: 500 26px var(--fonetica); color: var(--amarillo); }
+.letra[data-estado="oculta"] + .ipa { visibility: hidden; }
+
+/* la onda: se mueve mientras el micrófono escucha */
+.onda { display: flex; gap: 5px; align-items: center; height: 30px; margin-top: 14px; opacity: .25; transition: opacity .3s; }
+.onda i { width: 6px; height: 30%; border-radius: 3px; background: var(--cian); }
+.escuchando .onda { opacity: 1; }
+.escuchando .onda i { animation: onda .8s ease-in-out infinite alternate; }
+.onda i:nth-child(3n) { height: 70%; animation-delay: .14s; }
+.onda i:nth-child(3n + 1) { height: 45%; animation-delay: .35s; }
+.onda i:nth-child(4n) { height: 90%; animation-delay: .21s; }
+.onda i:nth-child(5n) { height: 55%; animation-delay: .49s; }
+@keyframes onda { from { transform: scaleY(.3); } }
+.escuchando .boton.mic { animation: pulso 1s ease-in-out infinite; }
+@keyframes pulso { 50% { box-shadow: 0 0 44px var(--rosa); } }
+
+.oido { min-height: 1.4em; margin: 10px 0 12px; font-size: 17px; color: var(--hielo); }
+.oido.bien { color: var(--cian); }
+.oido.mal { color: #ff8fb1; }
+.controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.manual { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; color: var(--suave); }
+.manual .boton { height: 44px; padding: 0 18px; border-radius: 22px; font-size: 15px; }
+/* sin reconocimiento de voz, los botones de «la sabía» pasan al frente (lo pone app.js) */
+.sin-micro .manual .boton { height: 54px; padding: 0 24px; font-size: 17px; }
+.sin-micro .manual #sabia { background: var(--cian); color: var(--noche); box-shadow: 0 0 22px rgba(5, 217, 232, .6); }
+
+/* ── El final de la sesión ───────────────────────────────────── */
+.fin h2 {
+  font: 400 clamp(40px, 8vw, 96px) / 1.05 var(--titulo);
+  color: var(--rosa);
+  text-shadow: 0 0 28px rgba(255, 42, 109, .55);
+}
+.fin h2:focus { outline: none; }
+.resumen { margin-top: 14px; font-size: 22px; font-weight: 700; color: var(--amarillo); }
+.proxima { margin: 8px 0 28px; font-size: 18px; color: var(--hielo); }
+
+/* ── Los diálogos ────────────────────────────────────────────── */
+.dialogo {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--noche);
+  color: var(--hielo);
+  box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .5), 0 0 60px rgba(255, 42, 109, .25);
+}
+.dialogo[open] { display: grid; gap: 14px; animation: aparecer .3s var(--curva); }
+.dialogo::backdrop { background: rgba(13, 2, 33, .75); backdrop-filter: blur(3px); }
+.dialogo h2 { font: 400 22px var(--titulo); color: var(--amarillo); }
+.dialogo-cabeza { display: flex; justify-content: space-between; align-items: center; }
+.cerrar { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1px rgba(209, 247, 255, .35); }
+.tabla-caja { overflow: auto; max-height: 55vh; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { position: sticky; top: 0; padding: 8px; background: var(--noche-2); color: var(--suave); font-size: 13px; text-align: left; }
+td { padding: 8px; border-top: 1px solid rgba(209, 247, 255, .12); }
+td:first-child { font-weight: 700; color: var(--cian); }
+td.caja { color: var(--rosa); font-weight: 700; text-align: center; }
+#form-importar { display: grid; gap: 14px; }
+#form-importar p { color: var(--suave); }
+.campo { display: grid; gap: 6px; font-size: 14px; color: var(--suave); }
+input[type="file"] { padding: 8px; border-radius: 8px; background: var(--noche-2); box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .5); }
+input[type="file"]::file-selector-button { margin-right: 10px; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--cian); color: var(--noche); font-weight: 700; cursor: pointer; }
+input[type="text"] { height: 40px; }
+.campo select { height: 40px; }
+.error { min-height: 1.2em; color: #ff8fb1 !important; }
+.dialogo-botones { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ── El aviso de abajo ───────────────────────────────────────── */
+.aviso {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--noche-2);
+  box-shadow: inset 0 0 0 1px var(--cian), 0 8px 30px rgba(0, 0, 0, .5);
+  transform: translateX(-50%);
+  animation: aparecer .3s var(--curva);
+}
+
+/* ── En pantallas chicas ─────────────────────────────────────── */
+@media (max-width: 760px) {
+  .arriba { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 16px 0; }
+  .panel { width: auto; padding: 10px; }
+  .cajas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .cajas li { flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 12px; background: rgba(255, 255, 255, .04); }
+  .cajas li i { display: none; }
+  .cajas li b { font-size: 17px; }
+  .escenario { padding: 20px 16px 28px; }
+  .pregunta { font-size: 17px; }
+  .ipa { font-size: 20px; }
+  .boton { height: 54px; padding: 0 20px; font-size: 16px; }
+  .boton.mic { font-size: 18px; }
+  .controles { gap: 10px; }
+  .manual { gap: 8px; }
+  .manual p { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
