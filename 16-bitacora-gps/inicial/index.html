@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contra tu fantasma · Bitácora de paseos</title>
+  <meta name="description" content="Graba tus paseos con el GPS, míralos dibujados sin mapas y compite contra un paseo anterior: tu fantasma." />
+  <meta name="theme-color" content="#0b2027" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="iconos/icono-192.png" />
+  <link rel="apple-touch-icon" href="iconos/icono-192.png" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-grabar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" class="lleno" /></symbol>
+    <symbol id="i-resultado" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" /></symbol>
+    <symbol id="i-paseos" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></symbol>
+    <symbol id="i-fin" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" /></symbol>
+    <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="7" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></symbol>
+    <symbol id="i-instalar" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M12 7v7M9 11l3 3 3-3" /></symbol>
+  </svg>
+
+  <main class="app">
+    <h1 class="solo-lectores">Bitácora de paseos con GPS</h1>
+    <!-- Grabar: el aviso del fantasma, el recorrido y las cifras -->
+    <section class="vista activa" id="vista-grabar" data-vista="grabar" aria-labelledby="titulo-grabar">
+      <header class="cabeza">
+        <h2 id="titulo-grabar">Bitácora de paseos</h2>
+      </header>
+      <div class="aviso-fantasma" id="aviso-fantasma" data-estado="neutro">
+        <b id="aviso-titulo">Contra el fantasma</b>
+        <span id="aviso-detalle">Elige un paseo en Paseos para competir contra él.</span>
+      </div>
+      <div class="mapa-caja">
+        <svg class="mapa" id="mapa" role="img" aria-label="Tu recorrido y el del fantasma"></svg>
+        <p class="mapa-vacio" id="mapa-vacio">Toca Empezar y camina: tu recorrido se dibuja aquí.</p>
+      </div>
+      <ul class="leyenda" aria-label="Leyenda">
+        <li><i class="muestra hoy"></i>Hoy</li>
+        <li><i class="muestra fantasma"></i><span id="leyenda-fantasma">Sin fantasma</span></li>
+      </ul>
+      <dl class="cifras">
+        <div><dt>km</dt><dd id="distancia">0,0</dd></div>
+        <div><dt>tiempo</dt><dd id="tiempo">0:00</dd></div>
+        <div><dt>min/km</dt><dd id="ritmo">–</dd></div>
+      </dl>
+      <p class="senal">
+        <span><svg class="icono" aria-hidden="true"><use href="#i-gps" /></svg><span id="gps">GPS apagado</span></span>
+        <span><svg class="icono" aria-hidden="true"><use href="#i-sol" /></svg><span id="pantalla">La pantalla puede apagarse</span></span>
+      </p>
+      <div class="botones">
+        <button type="button" class="boton principal" id="empezar"><svg class="icono" aria-hidden="true"><use href="#i-grabar" /></svg>Empezar</button>
+        <button type="button" class="boton" id="pausar" hidden><svg class="icono" aria-hidden="true"><use href="#i-pausa" /></svg><span>Pausar</span></button>
+        <button type="button" class="boton principal" id="terminar" hidden><svg class="icono" aria-hidden="true"><use href="#i-fin" /></svg>Terminar</button>
+      </div>
+      <button type="button" class="enlace" id="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-play" /></svg>Probar con un paseo de ejemplo</button>
+    </section>
+
+    <!-- Resultado: cómo te fue contra el fantasma -->
+    <section class="vista" id="vista-resultado" data-vista="resultado" aria-labelledby="resultado-titulo">
+      <header class="cabeza">
+        <h2 id="resultado-titulo" tabindex="-1">Resultado</h2>
+        <p class="sub" id="resultado-sub">Termina un paseo y aquí verás cómo te fue contra el fantasma.</p>
+      </header>
+      <div class="mapa-caja chica">
+        <svg class="mapa" id="mapa-resultado" role="img" aria-label="El paseo terminado y el del fantasma"></svg>
+      </div>
+      <p class="resumen" id="resumen"></p>
+      <table class="parciales" id="parciales" hidden>
+        <caption class="solo-lectores">Tiempo de cada kilómetro, tuyo y del fantasma</caption>
+        <thead><tr><th scope="col">Km</th><th scope="col">Hoy</th><th scope="col" id="columna-fantasma">Fantasma</th></tr></thead>
+        <tbody id="parciales-cuerpo"></tbody>
+      </table>
+      <button type="button" class="boton principal ancho" id="exportar" disabled><svg class="icono" aria-hidden="true"><use href="#i-bajar" /></svg>Exportar GPX</button>
+    </section>
+
+    <!-- Paseos: elegir el fantasma del próximo paseo -->
+    <section class="vista" id="vista-paseos" data-vista="paseos" aria-labelledby="paseos-titulo">
+      <header class="cabeza">
+        <h2 id="paseos-titulo">¿Contra quién?</h2>
+        <p class="sub">Elige el fantasma del próximo paseo.</p>
+      </header>
+      <ul class="lista-paseos" id="lista-paseos"></ul>
+      <p class="guardado" id="guardado"></p>
+      <button type="button" class="boton ancho" id="instalar" hidden><svg class="icono" aria-hidden="true"><use href="#i-instalar" /></svg>Instalar en el teléfono</button>
+    </section>
+  </main>
+
+  <nav class="pestanas" id="pestanas" aria-label="Secciones">
+    <button type="button" data-vista="grabar" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-grabar" /></svg>Grabar</button>
+    <button type="button" data-vista="resultado"><svg class="icono" aria-hidden="true"><use href="#i-resultado" /></svg>Resultado</button>
+    <button type="button" data-vista="paseos"><svg class="icono" aria-hidden="true"><use href="#i-paseos" /></svg>Paseos</button>
+  </nav>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <!-- Un paseo de la lista -->
+  <template id="plantilla-paseo">
+    <li class="paseo">
+      <label>
+        <span class="miniatura" data-miniatura></span>
+        <span class="paseo-texto"><b data-nombre></b><span data-detalle></span></span>
+        <input type="radio" name="fantasma" />
+      </label>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
