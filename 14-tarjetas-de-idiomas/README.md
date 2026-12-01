@@ -16,7 +16,7 @@ Clases con campos privados, `Symbol.iterator` y `Symbol.toStringTag`, generadore
 
 ## Cómo abrirlo
 
-Abre `index.html` con doble clic. Las fotos, las fuentes y las voces de tu sistema funcionan sin internet. Reconocer lo que dices («Cantarla») funciona en Chrome, Edge y Safari, y en Chrome necesita internet. Sin eso, la aplicación te deja contestar con «La sabía» y «No la sabía».
+Abre `index.html` con doble clic. Las fotos, las fuentes y las voces de tu sistema funcionan sin internet. Reconocer lo que dices («Cantarla») funciona en Chrome, Edge y Safari, y en Chrome necesita internet. Brave lo trae apagado. Sin eso, la aplicación te deja contestar con «La sabía» y «No la sabía».
 
 Para probar a importar un mazo, usa `final/datos/frances.csv`.
 

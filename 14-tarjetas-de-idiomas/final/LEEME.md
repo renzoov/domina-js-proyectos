@@ -3,7 +3,7 @@
 Abre `index.html` con doble clic. No necesita internet, salvo para reconocer tu voz en Chrome.
 
 - La palabra empieza borrosa, con su traducción arriba: «¿Cómo se dice la playa?». Intenta decirla de memoria.
-- «Cantarla» enciende el micrófono: si te escucha decir la palabra, la tarjeta sube de caja y suma los puntos de la confianza del reconocimiento. Funciona en Chrome, Edge y Safari.
+- «Cantarla» enciende el micrófono: si te escucha decir la palabra, la tarjeta sube de caja y suma los puntos de la confianza del reconocimiento. Funciona en Chrome, Edge y Safari (en Brave no: lo trae apagado).
 - «Escuchar» revela la palabra y la pronuncia, y la palabra se pinta mientras suena, como en un karaoke.
 - «La sabía» y «No la sabía» sirven siempre, y son el plan B si tu navegador no reconoce la voz o no le diste permiso al micrófono.
 - La que no sabías vuelve a la caja 1 y al final de la ronda. Las cajas vuelven cada 1, 2, 4, 7 y 14 días.

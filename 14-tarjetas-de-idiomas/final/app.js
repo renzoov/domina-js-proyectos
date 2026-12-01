@@ -569,7 +569,7 @@ const ERRORES_DEL_MICRO = {
   'not-allowed': 'No nos diste permiso para usar el micrófono. Dinos tú si la sabías:',
   'service-not-allowed': 'Tu navegador no permite reconocer la voz. Dinos tú si la sabías:',
   'audio-capture': 'No encontramos un micrófono. Dinos tú si la sabías:',
-  network: 'Reconocer la voz necesita internet, y no lo encontramos. Dinos tú si la sabías:',
+  network: 'El reconocimiento de voz no responde: necesita internet, y algunos navegadores lo traen apagado. Dinos tú si la sabías:',
   'language-not-supported': 'El reconocimiento no conoce este idioma. Dinos tú si la sabías:',
 };
 
@@ -599,6 +599,10 @@ cantarBoton.addEventListener('click', async () => {
 });
 
 if (!Reconocimiento) sinMicro('Tu navegador no reconoce la voz. Dinos tú si la sabías:');
+// Brave trae SpeechRecognition, pero apagado: usa los servidores de Google, y Brave no los llama
+navigator.brave?.isBrave().then((esBrave) => {
+  if (esBrave) sinMicro('Brave no reconoce la voz: para cantarla, usa Chrome o Edge. Aquí, dinos tú si la sabías:');
+});
 // FIN PASO 9
 
 
