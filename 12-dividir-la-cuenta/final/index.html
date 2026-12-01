@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La boleta · Dividir la cuenta</title>
+  <meta name="description" content="Anota los gastos de un grupo, mira cuánto puso cada uno y quién le paga a quién con la menor cantidad de transferencias. Toda la cuenta viaja en un solo enlace." />
+  <meta name="theme-color" content="#16181d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 1h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L4 17z' fill='%23f6f4ee'/%3E%3Cpath d='M7 6h6M7 9h6M7 12h3' stroke='%232b2b2b' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></symbol>
+    <symbol id="i-tijera" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+    <symbol id="i-nueva" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M12 11v6M9 14h6" /></symbol>
+  </svg>
+
+  <main class="caja">
+    <!-- A la izquierda: la boleta, que se imprime con cada gasto -->
+    <section class="columna-boleta" aria-label="La boleta">
+      <article class="boleta" id="boleta">
+        <header class="boleta-cabeza">
+          <label for="nombre" class="solo-lectores">Nombre de la cuenta</label>
+          <input id="nombre" class="boleta-nombre" maxlength="40" value="Viaje a Huacachina" autocomplete="off" />
+          <p id="boleta-meta">5 personas · 7 gastos</p>
+          <p id="fecha">1 mar 2026, 9:00</p>
+        </header>
+        <hr />
+        <ol class="lineas" id="lineas" aria-label="Gastos"></ol>
+        <p class="vacio" id="sin-gastos">Todavía no hay gastos. Anota el primero.</p>
+        <hr />
+        <p class="renglon total"><span>TOTAL</span><span id="total">0.00</span></p>
+        <p class="renglon" id="por-persona"></p>
+        <hr />
+        <ul class="saldos" id="saldos" aria-label="Saldos: lo que pagó cada uno menos lo que le toca"></ul>
+        <hr />
+        <p class="centrado">GRACIAS POR DIVIDIR<br />ENTRE AMIGOS</p>
+        <div class="codigo" id="codigo" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <!-- Al centro: las personas, el formulario y las fotos de los gastos -->
+    <section class="centro" aria-labelledby="titulo-app">
+      <h1 id="titulo-app" class="marca">Dividir la cuenta</h1>
+
+      <section class="bloque" aria-labelledby="titulo-personas">
+        <h2 id="titulo-personas">Personas</h2>
+        <ul class="personas" id="personas"></ul>
+        <form class="agregar-persona" id="form-persona" novalidate>
+          <label for="nueva-persona" class="solo-lectores">Nombre de la persona</label>
+          <input id="nueva-persona" name="persona" maxlength="20" placeholder="Nombre" autocomplete="off" />
+          <button type="submit" class="boton chico"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg>Agregar</button>
+        </form>
+      </section>
+
+      <form class="bloque gasto" id="form-gasto" novalidate>
+        <h2 id="titulo-form">Nuevo gasto</h2>
+        <div class="campos">
+          <label class="campo ancho">Concepto<input name="concepto" maxlength="40" placeholder="Ceviche para cinco" autocomplete="off" required /></label>
+          <label class="campo">Monto<span class="moneda"><span aria-hidden="true">S/</span><input name="monto" inputmode="decimal" placeholder="0.00" autocomplete="off" required /></span></label>
+          <label class="campo">Pagó<select name="pago" id="pago"></select></label>
+        </div>
+        <fieldset class="categorias" id="categorias">
+          <legend>Categoría</legend>
+        </fieldset>
+        <fieldset class="entre" id="entre">
+          <legend>Entre quiénes se divide</legend>
+          <div class="chips" id="chips-entre"></div>
+        </fieldset>
+        <p class="error" id="error-gasto" role="alert" hidden></p>
+        <div class="form-botones">
+          <button type="submit" class="boton principal" id="guardar-gasto"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg>Agregar gasto</button>
+          <button type="button" class="boton" id="cancelar" hidden>Cancelar</button>
+        </div>
+      </form>
+
+      <section aria-labelledby="titulo-fotos">
+        <h2 id="titulo-fotos" class="solo-lectores">Los gastos, con su foto</h2>
+        <ul class="fotos" id="fotos"></ul>
+      </section>
+    </section>
+
+    <!-- A la derecha: los cupones de quién le paga a quién, y el enlace -->
+    <section class="derecha" aria-labelledby="titulo-cupones">
+      <h2 id="titulo-cupones">Quién le paga a quién</h2>
+      <p class="sub" id="resumen">Todos quedan en cero.</p>
+      <p class="ayuda">Toca un cupón cuando ya se pagó: queda tachado para todos los que abran el enlace.</p>
+      <ol class="cupones" id="cupones"></ol>
+
+      <div class="compartir">
+        <button type="button" class="boton verde" id="copiar"><svg class="icono" aria-hidden="true"><use href="#i-enlace" /></svg>Copiar enlace de la cuenta</button>
+        <p class="enlace-info" id="enlace-info" aria-live="polite"></p>
+        <label for="enlace" class="solo-lectores">Enlace de la cuenta</label>
+        <input id="enlace" class="enlace" readonly />
+      </div>
+      <button type="button" class="boton fantasma" id="nueva"><svg class="icono" aria-hidden="true"><use href="#i-nueva" /></svg>Empezar otra cuenta</button>
+    </section>
+  </main>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+  <p class="solo-lectores" id="anuncio" aria-live="polite"></p>
+
+  <!-- Una foto de gasto -->
+  <template id="plantilla-foto">
+    <li class="foto">
+      <figure>
+        <img data-foto src="fotos/categoria-comida.jpg" alt="" />
+        <figcaption><span data-concepto></span><span data-monto></span></figcaption>
+      </figure>
+      <div class="foto-pie">
+        <p data-detalle></p>
+        <button type="button" class="icono-boton" data-accion="editar"><svg class="icono" aria-hidden="true"><use href="#i-lapiz" /></svg><span class="solo-lectores">Editar</span></button>
+        <button type="button" class="icono-boton" data-accion="borrar"><svg class="icono" aria-hidden="true"><use href="#i-basura" /></svg><span class="solo-lectores">Borrar</span></button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

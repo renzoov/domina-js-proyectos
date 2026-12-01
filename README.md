@@ -19,6 +19,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 9 | [Calendario con eventos](09-calendario/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/calendario) | [Pruébalo](https://domina-js-proyectos.pages.dev/09-calendario/final/) |
 | 10 | [Control de gastos con reactividad propia](10-control-de-gastos/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/control-de-gastos) | [Pruébalo](https://domina-js-proyectos.pages.dev/10-control-de-gastos/final/) |
 | 11 | [Puzzle deslizante con tu foto](11-puzzle-deslizante/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/puzzle-deslizante) | [Pruébalo](https://domina-js-proyectos.pages.dev/11-puzzle-deslizante/final/) |
+| 12 | [Dividir la cuenta](12-dividir-la-cuenta/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/dividir-la-cuenta) | [Pruébalo](https://domina-js-proyectos.pages.dev/12-dividir-la-cuenta/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
