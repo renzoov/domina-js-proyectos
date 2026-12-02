@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sazón · La aplicación rota</title>
+  <meta name="description" content="Un recetario con 512 recetas que funciona mal a propósito: encuentra sus 8 fallas con las DevTools.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e9dcae'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' font-family='Arial' font-weight='700' fill='%2314171a'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="sazon">
+    <nav class="riel" aria-label="Secciones">
+      <span class="logo" aria-hidden="true">S</span>
+      <a href="#recetas" aria-current="page">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+        <span>Recetas</span>
+      </a>
+      <a href="#favoritas">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span>Favoritas</span>
+        <b class="cuenta-fav" id="n-favoritas"></b>
+      </a>
+    </nav>
+
+    <main class="app" id="app">
+      <section class="vista" id="vista-recetas" aria-labelledby="titulo-recetas">
+        <header class="top">
+          <h1 id="titulo-recetas">Recetas <small id="cuantas">512 recetas</small></h1>
+          <label class="bus">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span class="sr-only">Buscar recetas</span>
+            <input type="search" id="buscar" placeholder="Plato, cocinera o ciudad" autocomplete="off">
+          </label>
+        </header>
+        <div class="fil" role="group" aria-label="Región">
+          <button type="button" data-region="" aria-pressed="true">Todas</button>
+          <button type="button" data-region="Costa" aria-pressed="false">Costa</button>
+          <button type="button" data-region="Sierra" aria-pressed="false">Sierra</button>
+          <button type="button" data-region="Postres" aria-pressed="false">Postres</button>
+        </div>
+        <ul class="grilla" id="grilla" aria-label="Recetas"></ul>
+        <p class="vacio" id="vacio" hidden>No hay recetas con ese nombre. Prueba con otra palabra.</p>
+      </section>
+
+      <section class="vista" id="vista-favoritas" aria-labelledby="titulo-favoritas" hidden>
+        <header class="top">
+          <h1 id="titulo-favoritas">Favoritas</h1>
+        </header>
+        <p class="vacio" id="sin-favoritas">Todavía no guardaste ninguna receta. Ábrela y aprieta «Guardar».</p>
+        <ul class="grilla" id="lista-favoritas" aria-label="Recetas guardadas"></ul>
+      </section>
+
+      <dialog class="detalle" id="detalle" aria-labelledby="d-plato">
+        <form method="dialog" class="d-cerrar">
+          <button type="submit" class="cerrar" aria-label="Cerrar la receta">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </form>
+        <figure class="d-foto"><img id="d-foto" src="fotos/ceviche.jpg" alt=""></figure>
+        <div class="d-cuerpo">
+          <p class="d-de" id="d-de"></p>
+          <h2 id="d-plato" tabindex="-1"></h2>
+          <p class="d-meta" id="d-meta"></p>
+          <div class="d-acciones">
+            <button type="button" class="guardar" id="guardar" aria-pressed="false">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+              <span>Guardar</span>
+            </button>
+            <p class="teclas"><kbd>←</kbd> <kbd>→</kbd> otra receta · <kbd>Esc</kbd> cerrar</p>
+          </div>
+          <div class="d-columnas">
+            <section aria-labelledby="t-ingredientes">
+              <h3 id="t-ingredientes">Ingredientes</h3>
+              <ul class="ingredientes" id="ingredientes"></ul>
+            </section>
+            <section aria-labelledby="t-pasos">
+              <h3 id="t-pasos">Preparación</h3>
+              <ol class="pasos" id="pasos"></ol>
+            </section>
+          </div>
+          <section aria-labelledby="t-parecidas">
+            <h3 id="t-parecidas">Recetas parecidas</h3>
+            <ul class="parecidas" id="parecidas"></ul>
+          </section>
+          <section aria-labelledby="t-comentarios">
+            <h3 id="t-comentarios">Comentarios</h3>
+            <div class="comentarios" id="comentarios" aria-live="polite"></div>
+          </section>
+        </div>
+      </dialog>
+    </main>
+
+    <aside class="parte" id="parte" aria-labelledby="parte-titulo"></aside>
+  </div>
+
+  <div class="cintas" id="cintas" aria-hidden="true"></div>
+
+  <!-- parte.js va primero: mide lo que hace la app desde que empieza. No hay que tocarlo. -->
+  <script src="parte.js"></script>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
