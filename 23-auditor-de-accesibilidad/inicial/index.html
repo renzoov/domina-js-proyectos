@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Esta página tiene nueve errores de accesibilidad A PROPÓSITO: es la que revisa el auditor.
+     El primero está aquí mismo: <html> no dice en qué idioma está la página. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuatro días entre Cusco y Machu Picchu · Diario del Sur</title>
+  <meta name="description" content="Página de ejemplo con errores de accesibilidad para el auditor Radiografía, el proyecto 23 de domina-js.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="#">Diario del Sur</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#">Destinos</a>
+      <a href="#">Rutas</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+    <button class="buscar" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <figure class="portada">
+      <img src="fotos/machu-picchu.jpg" width="900" height="675">
+    </figure>
+
+    <article class="nota">
+      <h1>Cuatro días entre Cusco y Machu Picchu</h1>
+      <p class="meta">Publicado el 3 de marzo · 6 min de lectura</p>
+      <p>Llegamos al Cusco de madrugada, con el frío de los 3.400 metros y un mate de coca en la mano. Este es el recorrido día por día, con lo que gastamos y lo que haríamos distinto.</p>
+
+      <h3>Día 1: el Cusco a pie</h3>
+      <p>La Plaza de Armas, San Blas y el mercado de San Pedro se recorren caminando, sin apuro: la altura no perdona al que corre. Todas las fotos del viaje están en el álbum: <a href="#album-de-fotos">clic aquí</a>.</p>
+
+      <div class="fotos" id="album-de-fotos">
+        <figure>
+          <img src="fotos/cusco.jpg" width="900" height="600" alt="La Plaza de Armas del Cusco, con la catedral y cielo azul">
+          <figcaption>La Plaza de Armas del Cusco</figcaption>
+        </figure>
+        <figure>
+          <img src="fotos/huacachina.jpg" width="900" height="478">
+          <figcaption>El oasis de Huacachina, al final del viaje</figcaption>
+        </figure>
+      </div>
+
+      <p>El segundo día tomamos el tren a Aguas Calientes, y el tercero subimos a Machu Picchu antes del amanecer. El último lo dejamos para descansar en Huacachina, entre las dunas.</p>
+
+      <form class="boletin" action="#" onsubmit="return false">
+        <p class="boletin-titulo">Recibe la próxima ruta</p>
+        <input type="email" name="correo" placeholder="tu@correo.com">
+        <button class="suscribir" type="submit">Suscribirme</button>
+      </form>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Esta página tiene <strong>nueve errores a propósito</strong>: la revisa la radiografía de la derecha.</p>
+    <p>Para usarla en cualquier página, arrastra este enlace a tu barra de marcadores:
+      <a class="marcador" href="javascript:(()=>{if(window.abrirAuditor)return abrirAuditor();const s=document.createElement('script');s.src='https://domina-js-proyectos.pages.dev/23-auditor-de-accesibilidad/final/auditor.js';document.body.append(s)})()">Radiografía</a></p>
+    <p>Fotos de Wikimedia Commons, con licencia CC BY-SA: créditos en <code>fotos/CREDITOS.md</code>.</p>
+  </footer>
+
+  <script src="auditor.js"></script>
+</body>
+</html>

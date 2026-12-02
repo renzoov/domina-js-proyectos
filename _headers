@@ -1,0 +1,4 @@
+# Cloudflare Pages: el auditor del proyecto 23 se carga desde cualquier página con un marcador,
+# y el navegador solo deja usar fuentes de otro sitio si este lo permite (CORS).
+/23-auditor-de-accesibilidad/final/fuentes/*
+  Access-Control-Allow-Origin: *

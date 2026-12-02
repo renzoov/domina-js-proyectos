@@ -1,0 +1,289 @@
+/* El panel del auditor. Vive dentro de un Shadow DOM: estas reglas no salen de él,
+   y las de la página revisada no entran. */
+
+:host { all: initial; }
+
+* , *::before, *::after { box-sizing: border-box; }
+
+.panel {
+  --fondo: #04111a;
+  --placa: #061a25;
+  --borde: #12303f;
+  --borde-claro: #1d4c60;
+  --hueso: #bff4ff;
+  --celeste: #7fe9ff;
+  --texto: #e9f7fb;
+  --tenue: #8fc3d3;
+  --mancha: #ff8a3d;
+  --grave: #ff7a5c;
+  --serio: #ffb35c;
+  --leve: #9cc9d6;
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(50vw, 760px);
+  display: grid;
+  grid-template: "barra barra" auto "rayos informe" minmax(0, 1fr) / minmax(0, 1fr) minmax(300px, 400px);
+  background: var(--fondo);
+  color: var(--texto);
+  border-left: 1px solid var(--borde);
+  box-shadow: -24px 0 48px rgba(0, 0, 0, .35);
+  font: 400 15px/1.4 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  pointer-events: auto;
+  opacity: 1;
+  color-scheme: dark;
+}
+
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--borde-claro);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font: 600 14px 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  cursor: pointer;
+}
+button:hover { background: rgba(127, 233, 255, .08); border-color: var(--celeste); }
+:focus-visible { outline: 2px solid var(--celeste); outline-offset: 2px; }
+code, pre { font-family: 'IBM Plex Mono', Consolas, monospace; }
+
+/* ── La barra de arriba ─────────────────────────────────────── */
+.barra {
+  grid-area: barra;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--borde);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 17px 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.marca svg { color: var(--celeste); }
+.sitio { margin: 0; color: var(--tenue); font: 500 13px 'IBM Plex Mono', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.cuentas { display: flex; gap: 12px; margin: 0 0 0 auto; font: 500 14px 'IBM Plex Mono', monospace; }
+.cuentas .grave { color: var(--grave); }
+.cuentas .serio { color: var(--serio); }
+.cuentas .leve { color: var(--leve); }
+.botones { display: flex; gap: 6px; }
+#cerrar { padding: 0 8px; }
+.solo-angosto { display: none; }
+
+/* ── La radiografía ─────────────────────────────────────────── */
+.rayos {
+  grid-area: rayos;
+  position: relative;
+  overflow: auto;
+  padding: 34px 18px 18px;
+  scrollbar-color: var(--borde-claro) transparent;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(127, 233, 255, .07), transparent 70%),
+    var(--fondo);
+}
+.rotulo {
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  margin: 0;
+  color: var(--tenue);
+  font: 600 12px 'IBM Plex Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#placa { display: block; margin: 0 auto; border: 1px solid var(--borde-claro); cursor: crosshair; }
+.ventana {
+  position: absolute;
+  top: 0;
+  margin-top: 34px;
+  border: 1px solid rgba(127, 233, 255, .85);
+  background: rgba(127, 233, 255, .07);
+  box-shadow: 0 0 0 9999px rgba(2, 8, 12, .28);
+  pointer-events: none;
+  transition: top .12s linear;
+}
+.ventana[hidden] { display: none; }
+/* La franja de luz que pasa cuando se revisa */
+.barrido {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  height: 110px;
+  margin-top: -110px;
+  background: linear-gradient(transparent, rgba(127, 233, 255, .22) 70%, rgba(191, 244, 255, .5));
+  opacity: 0;
+  pointer-events: none;
+}
+.barriendo .barrido { animation: barrer 1.6s cubic-bezier(.4, 0, .6, 1); }
+@keyframes barrer {
+  0% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(calc(var(--alto-placa, 600px) + 110px)); }
+}
+
+/* ── El informe ─────────────────────────────────────────────── */
+.informe {
+  grid-area: informe;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #051520;
+  border-left: 1px solid var(--borde);
+}
+.informe-cabeza { display: flex; align-items: center; gap: 8px; padding: 10px 10px 8px 16px; }
+#achicar { display: none; }
+.informe h3 {
+  margin: 0 auto 0 0;
+  color: var(--celeste);
+  font: 600 13px 'IBM Plex Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#achicar { padding: 0 6px; min-height: 30px; }
+#achicar svg { transition: rotate .2s; }
+.informe.achicado #achicar svg { rotate: 180deg; }
+.informe.achicado .informe-cuerpo { display: none; }
+.informe-cuerpo { display: flex; flex-direction: column; min-height: 0; overflow: auto; padding: 0 16px 12px; scrollbar-color: var(--borde-claro) transparent; }
+
+.filtros { display: flex; gap: 6px; padding-bottom: 8px; }
+.filtros button { min-height: 28px; padding: 0 10px; border-radius: 99px; font-size: 13px; }
+.filtros button[aria-pressed="true"] { background: var(--hueso); border-color: var(--hueso); color: var(--fondo); }
+
+.hallazgos { margin: 0; padding: 0; list-style: none; }
+.fila {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: baseline;
+  gap: 0 8px;
+  min-height: 0;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  border: 0;
+  border-bottom: 1px solid #0f2f3d;
+  border-radius: 0;
+  text-align: left;
+  font: 400 15px/1.3 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+}
+.fila b { color: var(--tenue); font: 600 13px 'IBM Plex Mono', monospace; }
+.fila code { grid-column: 2; color: var(--tenue); font-size: 12px; }
+.fila em { grid-row: 1; grid-column: 3; font: 600 12px 'IBM Plex Mono', monospace; font-style: normal; text-transform: uppercase; }
+.fila.grave em { color: var(--grave); }
+.fila.serio em { color: var(--serio); }
+.fila.leve em { color: var(--leve); }
+.fila[aria-current="true"] { background: linear-gradient(90deg, rgba(255, 138, 61, .22), rgba(255, 138, 61, .03)); color: #fff; }
+.fila[aria-current="true"] b { color: var(--mancha); }
+.fila.ignorado span, .fila.ignorado code { opacity: .5; text-decoration: line-through; }
+.fila.ignorado em { color: var(--tenue); border: 1px solid; border-radius: 3px; padding: 0 4px; rotate: -4deg; }
+.vacio, .pasan { margin: 10px 0 0; color: var(--tenue); font-size: 14px; }
+
+/* El detalle del elegido */
+.detalle { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borde-claro); }
+.detalle[hidden] { display: none; }
+.detalle h4 { margin: 4px 0 6px; font: 700 20px/1.2 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; }
+.detalle p { margin: 0 0 8px; color: #cfe9f1; }
+.det-dato { color: var(--tenue) !important; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.det-dato b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--mancha); color: var(--fondo); letter-spacing: 0; }
+.det-rotulo { margin: 10px 0 4px !important; color: var(--tenue) !important; font: 600 11px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.detalle pre { margin: 0; padding: 9px 11px; border: 1px solid var(--borde); border-radius: 8px; background: #020a10; color: #cfe9f1; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+.c-etiqueta { color: #7fe9ff; }
+.c-atributo { color: #ffb35c; }
+.c-valor { color: #a5e88f; }
+.c-color { color: #ffcf6e; }
+.c-propiedad { color: #c3a6ff; }
+.c-llave { color: #8fc3d3; }
+.muestras { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.muestra { display: grid; place-items: center; width: 64px; height: 56px; border-radius: 8px; font: 700 24px/1 Arial, sans-serif; }
+.muestra small { font: 500 10px 'IBM Plex Mono', monospace; color: #555; }
+.muestras p { flex: 1; margin: 0 !important; font-size: 14px; }
+.muestras code { color: #ffcf6e; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.acciones .principal { background: var(--mancha); border-color: var(--mancha); color: var(--fondo); }
+.acciones .principal:hover { background: #ffa56b; }
+
+/* El aviso */
+.aviso {
+  grid-area: rayos;
+  align-self: end;
+  justify-self: start;
+  z-index: 2;
+  position: relative;
+  left: 18px;
+  bottom: 18px;
+  max-width: calc(100% - 36px);
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--celeste);
+  border-radius: 10px;
+  background: #062433;
+  font-size: 14px;
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity .2s, translate .2s;
+  pointer-events: none;
+}
+.aviso.visible { opacity: 1; translate: 0 0; }
+
+/* ── El marco sobre la página ───────────────────────────────── */
+.marco {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border: 2px solid #ff8a3d;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, .22), 0 0 28px rgba(255, 138, 61, .55);
+  pointer-events: none;
+  opacity: 1;
+  animation: latir 1.8s ease-in-out infinite;
+}
+.marco[hidden] { display: none; }
+.marco span {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff8a3d;
+  color: #04111a;
+  font: 600 12px 'IBM Plex Mono', monospace;
+}
+@keyframes latir { 50% { box-shadow: 0 0 0 7px rgba(255, 138, 61, .12), 0 0 36px rgba(255, 138, 61, .7); } }
+
+/* ── Pantallas angostas: el panel tapa la página, y se baja con un botón ── */
+@media (max-width: 899px) {
+  .panel { width: 100vw; border-left: 0; }
+  .solo-angosto { display: inline-flex; }
+  .sitio { display: none; }
+  .cuentas { order: 3; width: 100%; margin: 0; }
+  .botones { margin-left: auto; }
+  #revisar span { display: none; }
+  .panel { grid-template: "barra" auto "rayos" minmax(0, 38%) "informe" minmax(0, 1fr) / minmax(0, 1fr); }
+  .informe { border-left: 0; border-top: 1px solid var(--borde); }
+  #achicar { display: inline-flex; }
+  .aviso { left: 12px; bottom: 12px; }
+  .panel.plegado { top: auto; height: auto; grid-template-rows: auto; box-shadow: 0 -12px 30px rgba(0, 0, 0, .4); }
+  .panel.plegado .rayos, .panel.plegado .informe { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barriendo .barrido, .marco { animation: none; }
+  .ventana, .aviso, #achicar svg { transition: none; }
+}
