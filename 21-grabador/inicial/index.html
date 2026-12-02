@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabina · Grabador de pantalla y cámara</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+    <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-grabar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></symbol>
+    <symbol id="i-detener" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+    <symbol id="i-mover" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+    <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  </svg>
+
+  <header class="arriba">
+    <b class="logo"><span aria-hidden="true"><i></i><i></i><i></i></span>Cabina</b>
+    <p class="privado"><svg class="i"><use href="#i-candado"/></svg>El video nunca sale de tu navegador</p>
+  </header>
+
+  <aside class="fuentes" aria-labelledby="fuentes-titulo">
+    <h2 id="fuentes-titulo">QUÉ SE GRABA</h2>
+
+    <section class="fuente">
+      <span class="ico"><svg class="i"><use href="#i-pantalla"/></svg></span>
+      <div><b>Pantalla</b><small id="pantalla-nombre">Sin pantalla todavía</small></div>
+      <div class="vista">
+        <video id="pantalla-mini" muted playsinline aria-hidden="true"></video>
+        <button id="elegir-pantalla" class="chico" type="button">Elegir otra…</button>
+      </div>
+    </section>
+
+    <section class="fuente">
+      <span class="ico"><svg class="i"><use href="#i-camara"/></svg></span>
+      <div><b>Cámara</b><small id="camara-nombre">Sin cámara todavía</small></div>
+      <label class="interruptor"><input id="usar-camara" type="checkbox" role="switch" checked><span class="sr">Mostrar la cámara</span></label>
+      <fieldset class="forma">
+        <legend class="sr">Forma del recuadro</legend>
+        <label><input type="radio" name="forma" value="circulo" checked><span>Círculo</span></label>
+        <label><input type="radio" name="forma" value="cuadrado"><span>Cuadrado</span></label>
+      </fieldset>
+      <div class="vista"><button id="elegir-camara" class="chico" type="button">Usar mi cámara</button></div>
+    </section>
+
+    <section class="fuente">
+      <span class="ico"><svg class="i"><use href="#i-micro"/></svg></span>
+      <div><b>Micrófono</b><small id="micro-nombre">Apagado</small></div>
+      <label class="interruptor"><input id="usar-micro" type="checkbox" role="switch"><span class="sr">Grabar el micrófono</span></label>
+      <div class="nivel" id="nivel" aria-hidden="true"></div>
+    </section>
+
+    <section class="fuente">
+      <span class="ico"><svg class="i"><use href="#i-sonido"/></svg></span>
+      <div><b>Audio de la pestaña</b><small id="audio-nombre">Al elegir una pestaña, marca «Compartir audio»</small></div>
+      <label class="interruptor"><input id="usar-audio" type="checkbox" role="switch" disabled><span class="sr">Grabar el audio de la pestaña</span></label>
+    </section>
+
+    <section class="fuente atajos">
+      <span class="ico"><svg class="i"><use href="#i-teclado"/></svg></span>
+      <div><b>Atajos</b><small><kbd>Espacio</kbd> pausa · <kbd>Esc</kbd> detiene o cancela</small></div>
+    </section>
+  </aside>
+
+  <main class="cabina">
+    <div class="focos" id="focos">
+      <span aria-hidden="true">3</span><span aria-hidden="true">2</span><span aria-hidden="true">1</span><span class="punto" aria-hidden="true"></span>
+      <small id="focos-texto" aria-live="polite">La cuenta regresiva antes de grabar</small>
+    </div>
+
+    <div class="marco">
+      <canvas id="lienzo" width="1280" height="720" aria-label="Lo que se va a grabar: la pantalla con tu cara en un recuadro. Arrastra tu cara para moverla."></canvas>
+      <span class="etiqueta" id="etiqueta" hidden><i></i><span id="etiqueta-texto">GRABANDO</span></span>
+    </div>
+
+    <div class="controles">
+      <button id="grabar" class="grande" type="button"><svg class="i"><use id="grabar-icono" href="#i-grabar"/></svg><span id="grabar-texto">Grabar</span></button>
+      <button id="pausa" type="button" disabled><svg class="i"><use href="#i-pausa"/></svg><span id="pausa-texto">Pausa</span></button>
+      <p class="reloj"><span id="reloj">00:00:00</span><small id="datos">Listo para grabar</small></p>
+      <button id="mover-cara" type="button" aria-describedby="mover-ayuda"><svg class="i"><use href="#i-mover"/></svg>Mueve tu cara</button>
+      <span id="mover-ayuda" class="sr">Cada clic pasa tu cara a otra esquina. Con el botón elegido, las flechas la mueven de a poco. También puedes arrastrarla en el video.</span>
+    </div>
+    <p class="estado" id="estado" role="status"></p>
+  </main>
+
+  <aside class="tiras" aria-labelledby="tiras-titulo">
+    <h2 id="tiras-titulo">Tus tiras<small>Cada grabación deja una tira con 4 cuadros</small></h2>
+    <ul id="lista-tiras"></ul>
+    <p class="vacio" id="sin-tiras"><span class="fantasma" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Todavía no hay tiras. Graba algo y la primera aparece aquí, cuadro a cuadro.</p>
+    <p class="nota"><b>Se borran al cerrar la pestaña.</b> Descarga las que quieras guardar: quedan como un archivo de video.</p>
+  </aside>
+
+  <dialog id="ver" aria-labelledby="ver-titulo">
+    <h2 id="ver-titulo">Toma</h2>
+    <video id="ver-video" controls playsinline></video>
+    <div class="ver-botones">
+      <a id="ver-bajar" class="boton amarillo"><svg class="i"><use href="#i-bajar"/></svg>Descargar</a>
+      <button id="ver-cerrar" type="button">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="ejemplos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
