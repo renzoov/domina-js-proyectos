@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Globo · Editor de subtítulos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-atras" viewBox="0 0 24 24"><path d="M11 7l-6 5 6 5M19 7l-6 5 6 5"/></symbol>
+    <symbol id="i-adelante" viewBox="0 0 24 24"><path d="M13 7l6 5-6 5M5 7l6 5-6 5"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-tijera" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/></symbol>
+    <symbol id="i-tacho" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-globo" viewBox="0 0 24 24"><path d="M12 4c4.97 0 9 3.13 9 7s-4.03 7-9 7c-.9 0-1.8-.1-2.6-.3L4 20l1.6-3.9C4 14.8 3 13 3 11c0-3.87 4.03-7 9-7z"/></symbol>
+  </svg>
+
+  <header class="arriba">
+    <b class="logo"><svg class="i" aria-hidden="true"><use href="#i-globo"/></svg>Globo</b>
+    <p class="archivo">
+      <svg class="i" aria-hidden="true"><use href="#i-video"/></svg>
+      <b id="video-nombre">diario-sur.webm</b>
+      <span>· <span id="video-dura">0:24</span> · <span id="cuenta">7 subtítulos</span></span>
+    </p>
+    <div class="arriba-acciones">
+      <button id="abrir-video" type="button" class="boton"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg>Abrir un video</button>
+      <button id="abrir-vtt" type="button" class="boton"><svg class="i" aria-hidden="true"><use href="#i-archivo"/></svg>Abrir un .vtt</button>
+      <button id="descargar" type="button" class="boton principal" aria-keyshortcuts="Control+S"><svg class="i" aria-hidden="true"><use href="#i-bajar"/></svg>Descargar .vtt</button>
+    </div>
+    <input id="archivo-video" type="file" accept="video/*" hidden>
+    <input id="archivo-vtt" type="file" accept=".vtt,text/vtt" hidden>
+  </header>
+
+  <aside class="lista" aria-labelledby="lista-titulo">
+    <h2 id="lista-titulo">Subtítulos <small id="lista-resumen"></small></h2>
+    <ol id="lista"></ol>
+    <p id="lista-vacia" class="lista-vacia" hidden>Todavía no hay subtítulos. Reproduce el video y, cuando alguien empiece a hablar, aprieta <kbd>Enter</kbd>.</p>
+  </aside>
+
+  <main class="centro">
+    <div class="escenario">
+      <div class="pantalla">
+        <video id="video" src="video/diario-sur.webm" preload="auto" playsinline></video>
+        <div id="encima" class="encima"></div>
+        <p id="velocidad" class="velocidad" hidden></p>
+      </div>
+    </div>
+    <div class="controles">
+      <button id="atras" type="button" class="boton" aria-keyshortcuts="J" aria-label="Atrás"><kbd>J</kbd><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button>
+      <button id="reproducir" type="button" class="boton" aria-keyshortcuts="K"><kbd>K</kbd><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Reproducir</span></button>
+      <button id="adelante" type="button" class="boton" aria-keyshortcuts="L" aria-label="Adelante"><kbd>L</kbd><svg class="i" aria-hidden="true"><use href="#i-adelante"/></svg></button>
+      <button id="nuevo" type="button" class="boton" aria-keyshortcuts="Enter"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg>Nuevo aquí</button>
+      <p class="reloj"><span id="reloj">00:00:00.000</span> <small>/ <span id="reloj-total">00:00:24.000</span></small></p>
+    </div>
+  </main>
+
+  <aside class="editor" aria-labelledby="editor-titulo">
+    <h2 id="editor-titulo">Subtítulo <span id="editor-n"></span> <small id="editor-de"></small></h2>
+    <p id="editor-vacio" class="vacio">Elige un subtítulo en la lista o en la línea de tiempo, o aprieta <kbd>Enter</kbd> para crear uno donde está el video.</p>
+    <div id="editor-lleno" class="editor-lleno" hidden>
+      <div class="globo-ed">
+        <div class="herramientas" role="toolbar" aria-label="Formato del texto">
+          <button id="negrita" type="button" aria-pressed="false" aria-keyshortcuts="Control+B" aria-label="Negrita"><b>B</b></button>
+          <button id="cursiva" type="button" aria-pressed="false" aria-keyshortcuts="Control+I" aria-label="Cursiva"><i>I</i></button>
+        </div>
+        <div id="texto" class="texto" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto del subtítulo" lang="es"></div>
+      </div>
+      <div class="tiempos">
+        <label>Empieza<input id="inicio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+        <label>Termina<input id="fin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="medidas"><span>Dura <b id="dura"></b></span><span><b id="lps"></b> letras por segundo</span></p>
+      <ul id="avisos" class="avisos"></ul>
+      <div class="acciones">
+        <button id="dividir" type="button" class="boton"><svg class="i" aria-hidden="true"><use href="#i-tijera"/></svg>Dividir</button>
+        <button id="borrar" type="button" class="boton" aria-keyshortcuts="Delete"><svg class="i" aria-hidden="true"><use href="#i-tacho"/></svg>Borrar</button>
+      </div>
+    </div>
+    <dl class="atajos" aria-label="Atajos de teclado">
+      <dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Atrás, pausa, adelante (otra vez: más rápido)</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Subtítulo nuevo aquí (<kbd>Esc</kbd> deja de escribir)</dd>
+      <dt><kbd>I</kbd> <kbd>O</kbd></dt><dd>Empieza o termina aquí</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Un décimo de segundo (con <kbd>Mayús</kbd>, uno)</dd>
+    </dl>
+  </aside>
+
+  <section class="linea" aria-label="Línea de tiempo">
+    <div class="linea-barra">
+      <p class="ayuda">Arrastra un globo para moverlo, y sus bordes para estirarlo. Con el globo elegido, <kbd>←</kbd> <kbd>→</kbd> lo mueven y con <kbd>Mayús</kbd> lo estiran.</p>
+      <div class="zoom" role="group" aria-label="Zoom de la línea de tiempo">
+        <button id="zoom-menos" type="button" class="boton" aria-label="Alejar"><svg class="i" aria-hidden="true"><use href="#i-menos"/></svg></button>
+        <span id="zoom-valor">Todo</span>
+        <button id="zoom-mas" type="button" class="boton" aria-label="Acercar"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button>
+      </div>
+    </div>
+    <div id="pista" class="pista">
+      <div id="pista-ancho" class="pista-ancho">
+        <div id="regla" class="regla" aria-hidden="true"></div>
+        <canvas id="miniaturas" class="miniaturas" aria-hidden="true"></canvas>
+        <div id="globos" class="globos"></div>
+        <div id="zonas" class="zonas" aria-hidden="true"></div>
+        <canvas id="onda" class="onda" aria-hidden="true"></canvas>
+        <div id="cabezal" class="cabezal" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <p id="estado" class="estado" role="status"></p>
+
+  <script src="ejemplos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
