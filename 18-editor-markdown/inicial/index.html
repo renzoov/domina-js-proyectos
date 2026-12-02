@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Plano · Editor de Markdown</title>
+  <meta name="description" content="Un editor de Markdown con vista previa, varios documentos y el árbol que arma su parser, dibujado como un plano." />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+    <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" /></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-arbol" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" /><rect x="3" y="16" width="6" height="5" /><rect x="15" y="16" width="6" height="5" /><path d="M12 8v4M6 16v-4h12v4" /></symbol>
+  </svg>
+
+  <header class="barra">
+    <p class="logo">Plano</p>
+    <nav class="documentos" id="documentos" aria-label="Documentos"></nav>
+    <button type="button" class="boton" id="nuevo" aria-label="Documento nuevo"><svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg><span>Nuevo</span></button>
+    <button type="button" class="boton" id="borrar" aria-label="Borrar documento"><svg class="icono" aria-hidden="true"><use href="#i-borrar" /></svg><span>Borrar</span></button>
+    <button type="button" class="boton lleno" id="exportar"><svg class="icono" aria-hidden="true"><use href="#i-bajar" /></svg>Exportar HTML</button>
+  </header>
+
+  <main class="mesa" id="mesa" data-panel="editor">
+    <h1 class="solo-lectores">Editor de Markdown</h1>
+
+    <!-- El Markdown: un textarea transparente encima del mismo texto con colores -->
+    <section class="panel panel-editor" aria-label="Markdown">
+      <div class="fuente">
+        <div class="capas">
+          <pre class="resaltado" aria-hidden="true"><code id="resaltado"></code></pre>
+          <textarea id="texto" spellcheck="false" autocapitalize="off" aria-label="Markdown del documento"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lo que produce el parser -->
+    <section class="panel panel-vista" aria-label="Vista previa" tabindex="0">
+      <article class="vista" id="vista"></article>
+    </section>
+
+    <!-- El árbol del documento, como un plano -->
+    <aside class="panel panel-arbol" aria-labelledby="titulo-arbol" tabindex="0">
+      <h2 id="titulo-arbol">Árbol del documento <small id="arbol-cuenta"></small></h2>
+      <div class="plano">
+        <span class="raiz">documento</span>
+        <div id="arbol"></div>
+      </div>
+      <div class="avisos" id="avisos" role="status"></div>
+    </aside>
+  </main>
+
+  <!-- En el teléfono se ve un panel a la vez -->
+  <nav class="pestanas" id="pestanas" aria-label="Paneles">
+    <button type="button" data-panel="editor" aria-pressed="true"><svg class="icono" aria-hidden="true"><use href="#i-lapiz" /></svg>Editar</button>
+    <button type="button" data-panel="vista" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-ojo" /></svg>Vista previa</button>
+    <button type="button" data-panel="arbol" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-arbol" /></svg>Árbol</button>
+  </nav>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
