@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bóveda de secretos · Cielo de bits</title>
+  <meta name="description" content="Genera contraseñas seguras, mide su fuerza en bits y cifra mensajes con Web Crypto para compartirlos por un enlace." />
+  <meta name="theme-color" content="#0a1024" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3M15 8l2 2" /></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></symbol>
+    <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" /></symbol>
+    <symbol id="i-otra" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2" /><path d="M20 4v5h-5M4 20v-5h5" /></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></symbol>
+    <symbol id="i-abierto" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 017.5-2" /></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 8" /></symbol>
+    <symbol id="i-quitar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18h.01" /></symbol>
+  </svg>
+
+  <!-- El menú: la contraseña, crear un mensaje o abrir uno -->
+  <nav class="riel" aria-label="Bóveda">
+    <p class="logo"><i aria-hidden="true"></i>Bóveda</p>
+    <ul class="menu">
+      <li><button type="button" data-vista="clave"><svg class="icono" aria-hidden="true"><use href="#i-llave" /></svg><span>Contraseña</span></button></li>
+      <li><button type="button" data-vista="crear" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-mensaje" /></svg><span>Mensaje secreto</span></button></li>
+      <li><button type="button" data-vista="abrir"><svg class="icono" aria-hidden="true"><use href="#i-abrir" /></svg><span>Abrir un enlace</span></button></li>
+    </ul>
+    <p class="pie">Todo se hace en <b>tu navegador</b>. Nada sale de esta pestaña.</p>
+  </nav>
+
+  <!-- La contraseña y su cielo -->
+  <main class="centro" id="seccion-clave" tabindex="-1">
+    <div class="cabecera">
+      <h1>Contraseña nueva</h1>
+      <fieldset class="segmento">
+        <legend class="solo-lectores">Cómo se arma</legend>
+        <label><input type="radio" name="modo" value="letras" checked /><span>Letras y signos</span></label>
+        <label><input type="radio" name="modo" value="palabras" /><span>Palabras</span></label>
+      </fieldset>
+    </div>
+
+    <div class="cielo" id="cielo">
+      <div class="estrellas" id="estrellas" aria-hidden="true"></div>
+      <svg class="constelacion" id="constelacion" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="nombres" id="nombres" aria-hidden="true"></div>
+      <p class="leyenda" id="leyenda">Cada estrella es <b>1 bit</b> de azar</p>
+      <p class="aviso" id="aviso" role="status" hidden><i class="anillo" aria-hidden="true"></i><span></span></p>
+      <div class="clave">
+        <output id="clave" aria-label="La contraseña">········</output>
+        <button type="button" class="boton lleno" id="copiar-clave"><svg class="icono" aria-hidden="true"><use href="#i-copiar" /></svg>Copiar</button>
+        <button type="button" class="boton" id="otra"><svg class="icono" aria-hidden="true"><use href="#i-otra" /></svg>Otra</button>
+      </div>
+    </div>
+
+    <div class="opciones">
+      <section class="tarjeta" aria-labelledby="titulo-largo">
+        <h2 id="titulo-largo">Largo</h2>
+        <div class="deslizador">
+          <input type="range" id="largo" min="8" max="32" value="16" aria-labelledby="titulo-largo" />
+          <output id="largo-valor" for="largo">16</output>
+        </div>
+        <fieldset class="chips" id="chips">
+          <legend class="solo-lectores">Qué letras usa</legend>
+          <label><input type="checkbox" id="mayus" checked /><span>Mayúsculas</span></label>
+          <label><input type="checkbox" id="numeros" checked /><span>Números</span></label>
+          <label><input type="checkbox" id="simbolos" checked /><span>Símbolos</span></label>
+          <label><input type="checkbox" id="parecidas" /><span>Sin I l 1 O 0</span></label>
+        </fieldset>
+      </section>
+      <section class="tarjeta" aria-labelledby="titulo-fuerza">
+        <h2 id="titulo-fuerza">Fuerza</h2>
+        <p class="numero"><b id="bits">0</b> bits <span class="nivel" id="nivel"></span></p>
+        <p class="nota" id="tiempo">Elige las opciones y genera una contraseña.</p>
+      </section>
+      <section class="tarjeta" aria-labelledby="titulo-comparar">
+        <h2 id="titulo-comparar">Para comparar</h2>
+        <div class="comparar">
+          <div class="mini" id="mini" aria-hidden="true"></div>
+          <p><b>8 minúsculas</b><span id="comparar"></span></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Crear un mensaje cifrado, o abrir uno que llegó -->
+  <aside class="lado">
+    <section class="vista" id="seccion-crear" aria-labelledby="titulo-crear" tabindex="-1">
+      <h2 id="titulo-crear">Mensaje secreto</h2>
+      <div class="caja">
+        <label class="solo-lectores" for="mensaje">El mensaje</label>
+        <textarea id="mensaje" rows="4" spellcheck="false">La clave del wifi de la casa de la abuela es «ceviche-de-los-domingos». Te mando la foto de la plaza para que la reconozcas.</textarea>
+        <figure class="foto" id="foto" hidden>
+          <img id="foto-img" alt="" />
+          <figcaption><svg class="icono" aria-hidden="true"><use href="#i-foto" /></svg><span id="foto-nombre"></span>
+            <button type="button" class="mini-boton" id="quitar-foto" aria-label="Quitar la foto"><svg class="icono" aria-hidden="true"><use href="#i-quitar" /></svg></button>
+          </figcaption>
+        </figure>
+        <div class="adjuntar">
+          <label class="boton chico"><input type="file" id="foto-archivo" accept="image/*" class="solo-lectores" /><svg class="icono" aria-hidden="true"><use href="#i-foto" /></svg>Tu foto</label>
+          <span>o una de ejemplo:</span>
+          <button type="button" class="ejemplo" data-ejemplo="0" aria-label="Foto de ejemplo: Plaza de Armas, Cusco"><img src="fotos/cusco.jpg" alt="" /></button>
+          <button type="button" class="ejemplo" data-ejemplo="1" aria-label="Foto de ejemplo: Machu Picchu"><img src="fotos/machu-picchu.jpg" alt="" /></button>
+          <button type="button" class="ejemplo" data-ejemplo="2" aria-label="Foto de ejemplo: Huacachina"><img src="fotos/huacachina.jpg" alt="" /></button>
+        </div>
+        <p class="nota" id="tamano"></p>
+      </div>
+      <button type="button" class="boton lleno ancho" id="cifrar"><svg class="icono" aria-hidden="true"><use href="#i-candado" /></svg>Cifrar con la contraseña</button>
+      <ul class="etiquetas" aria-label="Cómo se cifra">
+        <li>AES-GCM 256</li><li>PBKDF2 · 600.000 vueltas</li><li>IV de 12 bytes</li>
+      </ul>
+      <code class="cifrado" id="cifrado">Aquí aparece el mensaje cifrado.</code>
+      <div class="enlace">
+        <output id="enlace">Todavía no hay enlace.</output>
+        <button type="button" class="boton" id="copiar-enlace" disabled><svg class="icono" aria-hidden="true"><use href="#i-copiar" /></svg>Copiar enlace</button>
+      </div>
+      <p class="nota abajo">Lo que va después del <b>#</b> no viaja al servidor. Manda la contraseña por otro lado: en persona o por otro chat.</p>
+    </section>
+
+    <section class="vista" id="seccion-abrir" aria-labelledby="titulo-abrir" tabindex="-1" hidden>
+      <h2 id="titulo-abrir">Abrir un enlace</h2>
+      <p class="nota" id="recibido">Pega un enlace de Bóveda, o ábrelo directamente: la página lo lee sola.</p>
+      <label class="etiqueta" for="pegar">Enlace</label>
+      <input type="url" id="pegar" class="campo" placeholder="https://…/#v1.…" spellcheck="false" autocomplete="off" />
+      <form class="abrir" id="form-abrir">
+        <label class="etiqueta" for="clave-abrir">Contraseña</label>
+        <div class="fila">
+          <input type="text" id="clave-abrir" class="campo" spellcheck="false" autocomplete="off" required />
+          <button type="submit" class="boton lleno" id="boton-abrir"><svg class="icono" aria-hidden="true"><use href="#i-abierto" /></svg>Abrir</button>
+        </div>
+      </form>
+      <p class="error" id="error-abrir" role="alert" hidden><svg class="icono" aria-hidden="true"><use href="#i-aviso" /></svg><span></span></p>
+      <article class="abierto" id="abierto" hidden>
+        <img id="abierto-foto" alt="La foto que venía en el mensaje" hidden />
+        <p id="abierto-texto"></p>
+        <button type="button" class="boton" id="copiar-texto"><svg class="icono" aria-hidden="true"><use href="#i-copiar" /></svg>Copiar el texto</button>
+      </article>
+      <p class="nota abajo">Se descifra en este navegador. Si la contraseña es otra, AES-GCM lo detecta y no muestra nada.</p>
+    </section>
+  </aside>
+
+  <!-- Las claves de esta pestaña -->
+  <section class="historial" aria-labelledby="titulo-historial">
+    <h2 id="titulo-historial">Últimas claves</h2>
+    <ol id="historial"></ol>
+  </section>
+
+
+  <script src="ejemplos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

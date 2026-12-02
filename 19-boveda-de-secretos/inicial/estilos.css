@@ -1,0 +1,320 @@
+/* ─────────────────────────────────────────────────────────────
+   Bóveda de secretos · Cielo de bits
+   Un cielo de noche: cada bit de azar es una estrella, y la
+   contraseña se une como una constelación en dorado.
+   ───────────────────────────────────────────────────────────── */
+
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces-latin.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fuentes/figtree-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fuentes/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --noche: #0a1024;
+  --riel: #0d1430;
+  --panel: #121a36;
+  --borde: #1f2a52;
+  --borde-2: #33407a;
+  --resalte: #1a2550;
+  --tinta: #e9e6d6;
+  --blanco: #f3f0e0;
+  --suave: #9ea7c9;
+  --apagado: #6f7aa6;
+  --oro: #f5c84b;
+  --cian: #7fd6ff;
+  --rojo: #ff8a80;
+  --verde: #8fe0a8;
+  --titulo: 'Fraunces', Georgia, serif;
+  --texto: 'Figtree', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--noche); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--noche);
+  color: var(--tinta);
+  font: 500 15px/1.5 var(--texto);
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr) 412px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+h1, h2, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+code, output, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
+::selection { background: var(--oro); color: var(--noche); }
+
+.iconos { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ── Botones ───────────────────────────────────────────────── */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--borde-2); border-radius: 8px;
+  background: var(--panel); color: var(--tinta);
+  font-weight: 700; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.boton:hover:not(:disabled) { background: var(--resalte); border-color: #4a5aa0; }
+.boton:active:not(:disabled) { transform: translateY(1px); }
+.boton.lleno { background: var(--oro); border-color: var(--oro); color: #14183a; }
+.boton.lleno:hover:not(:disabled) { background: #ffd866; border-color: #ffd866; }
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+/* Mientras PBKDF2 trabaja, el botón no se apaga: el candado titila */
+#cifrar:disabled { opacity: 1; cursor: progress; }
+#cifrar:disabled .icono { animation: titila 1s ease-in-out infinite; }
+textarea, input { caret-color: var(--oro); }
+.boton.chico { min-height: 34px; padding: 5px 11px; font-size: 13.5px; }
+.boton.ancho { width: 100%; min-height: 46px; font-size: 15.5px; }
+label.boton { cursor: pointer; }
+label.boton:focus-within { outline: 2px solid var(--cian); outline-offset: 2px; }
+
+/* ── El menú ───────────────────────────────────────────────── */
+.riel {
+  grid-row: 1 / 3;
+  position: sticky; top: 0; height: 100dvh;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 22px 14px;
+  background: var(--riel); border-right: 1px solid var(--borde);
+}
+.logo { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; font: 700 23px var(--titulo); color: var(--blanco); }
+.logo i { width: 11px; height: 11px; background: var(--oro); transform: rotate(45deg); box-shadow: 0 0 12px var(--oro); }
+.menu { display: flex; flex-direction: column; gap: 4px; }
+.menu button {
+  width: 100%; display: flex; align-items: center; gap: 11px;
+  padding: 10px; border: 0; border-radius: 8px;
+  background: none; color: var(--suave); font-weight: 600; text-align: left;
+}
+.menu button:hover { color: var(--blanco); background: rgba(26, 37, 80, .6); }
+.menu button[aria-current] { background: var(--resalte); color: #fff; }
+.menu button[aria-current] .icono { color: var(--oro); }
+.pie { margin-top: auto; padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 12.5px; color: var(--suave); }
+.pie b { color: var(--cian); font-weight: 600; }
+
+/* ── Centro: la contraseña ─────────────────────────────────── */
+.centro { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 26px 14px; outline: none; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font: 600 27px/1.15 var(--titulo); color: var(--blanco); }
+.segmento { display: flex; margin: 0; padding: 3px; border: 1px solid var(--borde-2); border-radius: 9px; background: var(--panel); }
+.segmento label { position: relative; }
+.segmento input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.segmento span { display: block; padding: 6px 14px; border-radius: 6px; color: var(--suave); font-weight: 600; font-size: 14px; }
+.segmento input:checked + span { background: var(--borde-2); color: #fff; }
+.segmento input:focus-visible + span { outline: 2px solid var(--cian); }
+
+/* El cielo: las estrellas, la constelación y la clave encima */
+.cielo {
+  position: relative; flex: 1; min-height: 420px;
+  --arriba: 48px; --abajo: 96px; /* franjas de la leyenda y de la clave: ahí no van estrellas */
+  border: 1px solid var(--borde-2); border-radius: 14px; overflow: hidden;
+  background: radial-gradient(ellipse at 60% 30%, #1b2a66, #0c1330 60%, #080c20);
+}
+.estrellas, .nombres { position: absolute; inset: var(--arriba) 0 var(--abajo) 0; }
+.estrellas i {
+  position: absolute; width: var(--t); height: var(--t); margin: calc(var(--t) / -2);
+  border-radius: 50%; background: var(--blanco);
+  animation: aparece .6s var(--r) both, titila 4s calc(var(--r) + .6s) ease-in-out infinite;
+}
+@keyframes aparece { from { opacity: 0; transform: scale(0); } }
+@keyframes titila { 50% { opacity: .35; } }
+.constelacion { position: absolute; top: var(--arriba); left: 0; width: 100%; height: calc(100% - var(--arriba) - var(--abajo)); animation: traza 2.2s .3s ease-out both; }
+.constelacion polyline { fill: none; stroke: var(--oro); stroke-width: 1.4; stroke-opacity: .75; vector-effect: non-scaling-stroke; }
+/* La línea se descubre de izquierda a derecha, como se lee la clave */
+@keyframes traza { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+.nombres b {
+  position: absolute; width: 9px; height: 9px; margin: -4.5px;
+  border-radius: 50%; background: var(--oro); box-shadow: 0 0 10px 2px rgba(245, 200, 75, .7);
+  animation: aparece .5s var(--r) both;
+}
+.nombres span { position: absolute; left: 12px; top: -10px; font: 700 13px var(--mono); color: var(--oro); white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.leyenda {
+  position: absolute; top: 14px; right: 16px; max-width: calc(100% - 32px);
+  padding: 7px 11px; border-radius: 7px; background: rgba(8, 12, 32, .78);
+  font-size: 12.5px; color: #c9cde0;
+}
+.leyenda b { color: var(--oro); }
+.clave {
+  position: absolute; left: 20px; right: 20px; bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border: 1px solid var(--borde-2); border-radius: 10px;
+  background: rgba(8, 12, 32, .86); backdrop-filter: blur(3px);
+}
+#clave { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: clamp(19px, 2.2vw, 30px); font-weight: 700; line-height: 1.25; color: #fff; letter-spacing: .03em; }
+
+/* Las tres tarjetas de opciones */
+.opciones { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; }
+.tarjeta { min-width: 0; padding: 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); }
+.tarjeta h2 { margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--suave); }
+.deslizador { display: flex; align-items: center; gap: 12px; }
+.deslizador input { flex: 1; accent-color: var(--cian); }
+.deslizador output { min-width: 2ch; font-weight: 700; color: #fff; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; border: 0; }
+.chips label { position: relative; }
+.chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.chips span { display: block; padding: 4px 10px; border: 1px solid var(--borde-2); border-radius: 14px; font-size: 12.5px; font-weight: 600; }
+.chips input:checked + span { background: var(--cian); border-color: var(--cian); color: var(--noche); }
+.chips input:focus-visible + span { outline: 2px solid var(--blanco); outline-offset: 2px; }
+.chips:disabled { display: none; }
+.numero { font-size: 15px; font-family: var(--texto); font-weight: 500; color: var(--suave); }
+.numero b { font: 700 32px/1.1 var(--titulo); color: #fff; }
+.nivel { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; vertical-align: 4px; }
+.nivel.debil { background: rgba(255, 138, 128, .15); color: var(--rojo); }
+.nivel.buena { background: rgba(245, 200, 75, .15); color: var(--oro); }
+.nivel.fuerte { background: rgba(143, 224, 168, .15); color: var(--verde); }
+.nota { font-size: 13px; color: var(--suave); }
+.nota b { color: var(--tinta); }
+.tarjeta .nota { margin-top: 6px; }
+.comparar { display: flex; align-items: center; gap: 12px; }
+.mini { position: relative; flex: none; width: 72px; height: 44px; border-radius: 6px; background: #080c20; overflow: hidden; }
+.mini i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--blanco); }
+.comparar p { font-size: 13px; color: var(--suave); }
+.comparar b { display: block; color: var(--tinta); font-family: var(--mono); }
+.comparar span { display: block; }
+
+/* ── Lado: crear y abrir ───────────────────────────────────── */
+.lado { grid-row: 1 / 3; grid-column: 3; padding: 22px 22px 86px; background: var(--riel); border-left: 1px solid var(--borde); }
+.vista { display: flex; flex-direction: column; gap: 12px; min-height: 100%; outline: none; }
+.vista h2 { font: 600 21px var(--titulo); color: var(--blanco); }
+.caja { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--borde-2); border-radius: 10px; background: var(--panel); }
+textarea {
+  width: 100%; resize: vertical; min-height: 92px; padding: 0;
+  border: 0; background: none; line-height: 1.5;
+}
+textarea:focus-visible { outline: none; }
+.caja:focus-within { border-color: #4a5aa0; }
+.foto { position: relative; }
+.foto img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; animation: entra .4s both; }
+.foto figcaption { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12.5px; color: var(--suave); }
+.foto figcaption span { flex: 1; }
+.mini-boton { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--suave); }
+.mini-boton:hover { background: var(--resalte); color: #fff; }
+.adjuntar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12.5px; color: var(--suave); }
+.ejemplo { width: 44px; height: 34px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; }
+.ejemplo img { width: 100%; height: 100%; object-fit: cover; }
+.ejemplo[aria-pressed="true"] { border-color: var(--oro); }
+.ejemplo:hover { border-color: var(--borde-2); }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiquetas li { padding: 3px 8px; border-radius: 5px; background: var(--resalte); font-size: 12px; font-weight: 700; color: var(--cian); }
+.cifrado {
+  display: block; max-height: 64px; overflow: hidden;
+  padding: 10px; border-radius: 8px; background: #080c20;
+  font-size: 12px; line-height: 1.5; color: #7f8bb8; word-break: break-all;
+}
+.cifrado.listo { color: #9fb0e8; }
+.enlace { display: flex; flex-direction: column; gap: 8px; padding: 11px; border: 1px solid var(--borde-2); border-radius: 9px; }
+.enlace.listo { border-color: var(--oro); }
+#enlace { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; line-height: 1.45; word-break: break-all; color: var(--suave); }
+#enlace .fragmento { color: var(--oro); }
+.enlace .boton { align-self: flex-start; }
+.abajo { margin-top: auto; }
+
+.etiqueta { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--suave); }
+.campo { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--borde-2); border-radius: 8px; background: var(--panel); font-family: var(--mono); font-size: 14px; }
+.campo:focus-visible { outline: none; border-color: var(--cian); }
+.abrir { display: flex; flex-direction: column; gap: 6px; }
+.fila { display: flex; gap: 8px; }
+.error { display: flex; gap: 9px; padding: 11px; border-radius: 8px; background: rgba(255, 138, 128, .12); color: #ffc9c3; font-size: 13.5px; }
+.error .icono { color: var(--rojo); margin-top: 1px; }
+.abierto { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--oro); border-radius: 10px; background: var(--panel); animation: entra .4s both; }
+.abierto img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
+.abierto p { font-size: 15.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.abierto .boton { align-self: flex-start; }
+
+/* ── Las últimas claves ────────────────────────────────────── */
+.historial { grid-column: 2; display: flex; align-items: center; gap: 12px; padding: 0 26px 16px; min-width: 0; }
+.historial h2 { flex: none; width: 70px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--suave); }
+.historial ol { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; min-height: 52px; }
+.historial ol:empty::before { content: 'Aquí se guardan las claves que generes (solo en esta pestaña).'; grid-column: 1 / -1; align-self: center; font-size: 13px; color: var(--apagado); }
+.historial button {
+  width: 100%; aspect-ratio: 1; padding: 3px 2px;
+  border: 1px solid var(--borde); border-radius: 8px; background: var(--panel);
+  text-align: center; font-size: 12px; font-weight: 600; line-height: 1.15;
+}
+.historial button:hover { border-color: var(--borde-2); }
+.historial small { display: block; font: 700 12px var(--mono); color: #8a94c2; }
+.historial button.debil { color: var(--rojo); }
+.historial button[aria-current] { border: 2px solid var(--oro); border-radius: 50%; background: var(--resalte); }
+
+/* ── El aviso del portapapeles ─────────────────────────────── */
+.aviso {
+  position: fixed; right: 22px; bottom: 22px; z-index: 5;
+  display: flex; align-items: center; gap: 10px; max-width: 380px;
+  padding: 11px 14px; border: 1px solid var(--borde-2); border-radius: 10px;
+  background: var(--resalte); box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+  font-size: 13.5px; animation: sube .25s ease-out;
+}
+@keyframes sube { from { opacity: 0; transform: translateY(10px); } }
+.anillo { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(var(--cian) calc(var(--resto, 1) * 360deg), var(--borde-2) 0); }
+.aviso.sin-anillo .anillo { display: none; }
+
+/* En escritorio la página mide lo que la ventana: cada columna se desplaza por su cuenta */
+@media (min-width: 901px) {
+  body { height: 100dvh; overflow: hidden; }
+  .centro, .lado { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--borde-2) transparent; }
+  /* En escritorio el aviso ocupa la franja de arriba del cielo, donde no hay estrellas:
+     tapa la leyenda un momento y nada más */
+  .lado { padding-bottom: 22px; }
+  .aviso { position: absolute; top: 8px; left: 12px; right: 12px; bottom: auto; max-width: none; padding: 7px 12px; }
+}
+
+/* ── Laptops: el menú solo con íconos ──────────────────────── */
+@media (max-width: 1320px) {
+  body { grid-template-columns: 68px minmax(0, 1fr) 360px; }
+  .riel { padding: 18px 10px; align-items: center; }
+  .logo { padding: 0 0 18px; font-size: 0; }
+  .logo i { width: 14px; height: 14px; }
+  .menu button { justify-content: center; padding: 12px; }
+  .menu span, .pie { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ── Tabletas y teléfonos: una sola columna ────────────────── */
+/* Ventanas medianas: la columna central queda angosta para tres tarjetas y doce casillas */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .opciones { grid-template-columns: 1fr 1fr; }
+  .opciones .tarjeta:first-child { grid-column: 1 / -1; }
+  .historial ol { display: flex; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .historial li { flex: none; width: 54px; }
+}
+@media (max-width: 900px) {
+  body { display: flex; flex-direction: column; font-size: 15.5px; }
+  .riel { position: sticky; top: 0; z-index: 4; height: auto; flex-direction: row; align-items: center; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .logo { padding: 0 8px 0 0; font-size: 20px; }
+  .menu { flex-direction: row; margin-left: auto; }
+  .menu button { width: auto; min-width: 44px; min-height: 44px; padding: 10px; }
+  .centro { order: 1; padding: 16px 14px 6px; }
+  .historial { order: 2; padding: 6px 14px 10px; }
+  .lado { order: 3; padding: 18px 14px 90px; border-left: 0; border-top: 1px solid var(--borde); }
+  h1 { font-size: 23px; }
+  .cielo { flex: none; min-height: 0; height: calc(62vw + 120px); max-height: 520px; --abajo: 128px; }
+  .clave { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; padding: 10px; }
+  #clave { flex-basis: 100%; font-size: 19px; }
+  .clave .boton { flex: 1; }
+  .leyenda { top: 8px; right: 8px; font-size: 12px; }
+  .opciones { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opciones .tarjeta:first-child { grid-column: 1 / -1; }
+  .historial { align-items: stretch; flex-direction: column; gap: 6px; }
+  .historial h2 { width: auto; }
+  .historial ol { display: flex; overflow-x: auto; gap: 8px; min-height: 0; padding-bottom: 4px; }
+  .historial li { flex: none; width: 64px; }
+  .historial ol:empty::before { padding: 6px 0; }
+  .aviso { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+}
+@media (max-width: 520px) {
+  .opciones { grid-template-columns: 1fr; }
+  .cabecera { gap: 10px; }
+  .segmento span { padding: 6px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition: none !important; }
+}
