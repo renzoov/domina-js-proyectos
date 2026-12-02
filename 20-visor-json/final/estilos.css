@@ -1,0 +1,186 @@
+/* Explorador: un visor de JSON en pizarra, con un acento azul. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("fuentes/ibm-plex-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fuentes/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --fondo: #111827;
+  --hondo: #0d1320;
+  --panel: #1f2937;
+  --linea: #263041;
+  --guia: #232c3b;
+  --texto: #e5e7eb;
+  --suave: #9ca3af;
+  --tenue: #8b93a1;
+  --azul: #60a5fa;
+  --rosa: #f472b6;
+  /* los colores de cada tipo de valor */
+  --clave: #93c5fd;
+  --cadena: #86efac;
+  --numero: #fcd34d;
+  --booleano: #f472b6;
+  --nulo: #c4b5fd;
+  --letra: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --alto: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--fondo); }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  color: var(--texto);
+  font: 500 14px/1.45 var(--letra);
+  background: var(--fondo);
+}
+h1, h2, p, dl, dd, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--azul); color: var(--fondo); }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: #374151 transparent; }
+.iconos { display: none; }
+.icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── La barra de arriba ──────────────────────────────────────── */
+.barra { display: flex; align-items: center; gap: 20px; min-height: 56px; padding: 0 20px; border-bottom: 1px solid var(--linea); background: var(--hondo); }
+.logo { font-size: 17px; font-weight: 700; }
+.buscador { display: flex; align-items: center; gap: 8px; width: min(480px, 100%); margin: 0 auto; padding: 0 6px 0 12px; border: 1px solid #374151; border-radius: 6px; background: var(--fondo); }
+.buscador:focus-within { border-color: var(--azul); }
+.buscador input { flex: 1; min-width: 0; height: 38px; border: 0; background: none; outline: none; }
+.buscador input::placeholder { color: var(--tenue); }
+.buscador output { color: var(--suave); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: none; color: var(--suave); cursor: pointer; }
+.mini:hover { background: var(--panel); color: var(--texto); }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid #374151; border-radius: 6px; background: none; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.boton:hover { border-color: var(--azul); }
+.boton:disabled { opacity: .45; pointer-events: none; }
+.boton.lleno { border-color: var(--texto); background: var(--texto); color: var(--fondo); font-weight: 700; }
+.boton.lleno:hover { background: #fff; }
+.boton:has(:focus-visible) { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+/* ── Las tres columnas ───────────────────────────────────────── */
+.mesa { display: grid; grid-template-columns: 230px minmax(0, 1fr) 380px; min-height: 0; }
+
+.lateral { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 16px 12px; border-right: 1px solid var(--linea); }
+.lateral h2 { padding: 0 8px; color: var(--suave); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.archivos { display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+.archivos button { display: flex; gap: 8px; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: none; color: #cbd5e1; text-align: left; cursor: pointer; }
+.archivos button:hover { background: rgb(31 41 55 / .6); }
+.archivos button[aria-current="true"] { background: var(--panel); color: #fff; }
+.archivos small { display: block; color: var(--suave); font-size: 12px; }
+.archivos .roto small { color: var(--rosa); }
+.archivos span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.resumen { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding: 0 8px; color: var(--suave); font-size: 12px; }
+.resumen p { text-wrap: pretty; }
+.tipos { display: flex; flex-wrap: wrap; gap: 4px; }
+.tipos span { padding: 2px 6px; border-radius: 4px; background: var(--panel); font: 500 11px var(--mono); }
+.tiempos { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font: 500 11px var(--mono); }
+.tiempos dd { color: var(--texto); text-align: right; }
+.tiempos div { display: contents; }
+
+/* el árbol */
+.centro { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--linea); }
+.titulo-arbol { display: flex; gap: 10px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--linea); color: var(--suave); font-size: 13px; }
+.titulo-arbol b { color: var(--texto); }
+.arbol { position: relative; flex: 1; min-height: 0; overflow: auto; font: 400 13px/var(--alto) var(--mono); }
+.relleno { width: 1px; }
+.pintadas { position: absolute; top: 0; left: 0; min-width: 100%; }
+.fila { display: flex; align-items: center; height: var(--alto); white-space: pre; }
+.fila:hover { background: rgb(96 165 250 / .06); }
+.fila.sel { background: rgb(96 165 250 / .16); }
+.num { order: -1; flex: none; width: 64px; padding-right: 10px; color: #7c8594; text-align: right; font-variant-numeric: tabular-nums; user-select: none; }
+/* las guías de sangría, una por nivel */
+.fila::before { content: ""; flex: none; width: calc(var(--nivel) * 18px); align-self: stretch; background: repeating-linear-gradient(90deg, var(--guia) 0 1px, transparent 1px 18px); }
+.giro { flex: none; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--tenue); cursor: pointer; }
+.giro .icono { width: 13px; height: 13px; transition: transform .15s; }
+.giro[aria-expanded="true"] .icono { transform: rotate(90deg); }
+.giro:hover { color: var(--texto); background: var(--panel); }
+.nodo { padding: 0 12px 0 2px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; white-space: pre; }
+.k { color: var(--clave); }
+.s { color: var(--cadena); }
+.n { color: var(--numero); }
+.b { color: var(--booleano); }
+.nl { color: var(--nulo); }
+.p { color: var(--suave); }
+.r { color: var(--tenue); font-style: italic; }
+
+/* el error, con su línea exacta */
+.error { flex: 1; overflow: auto; padding: 20px; }
+.ficha { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border: 1px solid #7f2a4a; border-radius: 8px; background: #2a1625; }
+.ficha .icono { width: 34px; height: 34px; color: var(--rosa); }
+.ficha h2 { font-size: 24px; }
+.ficha p { margin-top: 2px; color: #f5d0e3; text-wrap: pretty; }
+.fragmento { margin: 16px 0 0; padding: 12px 0; overflow-x: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--hondo); font: 400 14px/26px var(--mono); }
+.fragmento .ln { display: flex; white-space: pre; }
+.fragmento .ln.mala { background: rgb(244 114 182 / .12); }
+.fragmento .marca { border-bottom: 2px solid var(--rosa); color: var(--rosa); }
+.fragmento .flecha { color: var(--rosa); }
+
+.soltar { position: absolute; inset: 12px; display: grid; place-items: center; border: 2px dashed var(--azul); border-radius: 10px; background: rgb(17 24 39 / .85); font-size: 18px; font-weight: 600; }
+
+/* el detalle del nodo */
+.detalle { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 18px; overflow: auto; }
+.detalle img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; background: var(--panel); }
+.ruta { font: 500 12px var(--mono); color: var(--azul); overflow-wrap: anywhere; }
+.detalle h2 { font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.tipo { color: var(--suave); text-wrap: pretty; }
+.campos { display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 6px 14px; font: 400 13px var(--mono); }
+.campos dt { color: var(--suave); }
+.campos dd { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+.aviso { position: fixed; left: 50%; bottom: 24px; z-index: 10; max-width: min(440px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 8px; background: var(--texto); color: var(--fondo); font-weight: 700; box-shadow: 0 12px 30px rgb(0 0 0 / .45); transform: translateX(-50%); animation: aparece .3s cubic-bezier(.16, 1, .3, 1); }
+@keyframes aparece { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* ── Laptop chica: los archivos pasan arriba del árbol ───────── */
+@media (max-width: 1180px) {
+  .mesa { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr); }
+  .lateral { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 8px 16px; border-right: 0; border-bottom: 1px solid var(--linea); }
+  .lateral h2 { display: none; }
+  .archivos { flex-direction: row; overflow-x: auto; }
+  .archivos button { width: auto; white-space: nowrap; }
+  .lateral { flex-wrap: wrap; }
+  .resumen { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; }
+  .tipos { display: none; }
+  .tiempos { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .tiempos div { display: flex; gap: 6px; }
+}
+
+/* ── Teléfono: una columna que se desplaza ───────────────────── */
+@media (max-width: 760px) {
+  body { height: auto; display: block; }
+  .barra { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+  .buscador { order: 3; width: 100%; }
+  .boton.lleno { margin-left: auto; }
+  .mesa { display: flex; flex-direction: column; }
+  .lateral { flex-direction: column; align-items: stretch; padding: 8px 12px; }
+  .resumen { margin: 0; }
+  .centro { height: 62vh; border-right: 0; border-bottom: 1px solid var(--linea); }
+  .num { width: 46px; }
+  .detalle { overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

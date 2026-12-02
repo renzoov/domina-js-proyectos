@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Visor JSON · Explorador</title>
+  <meta name="description" content="Un visor de JSON que abre archivos de 100.000 nodos sin congelarse, con búsqueda y la línea exacta de cada error." />
+  <meta name="theme-color" content="#111827" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Los íconos: cada uno se usa con <use href="#i-...">. -->
+  <svg class="iconos" aria-hidden="true">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></symbol>
+    <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></symbol>
+    <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+    <symbol id="i-giro" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" /></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18h.01" /></symbol>
+  </svg>
+
+  <header class="barra">
+    <p class="logo">Visor JSON</p>
+    <div class="buscador" role="search">
+      <svg class="icono" aria-hidden="true"><use href="#i-lupa" /></svg>
+      <input type="search" id="buscar" placeholder="Buscar en claves y valores" aria-label="Buscar en el archivo" autocomplete="off" spellcheck="false" />
+      <output id="buscar-cuenta" for="buscar"></output>
+      <button type="button" class="mini" id="anterior" aria-label="Resultado anterior"><svg class="icono" aria-hidden="true"><use href="#i-arriba" /></svg></button>
+      <button type="button" class="mini" id="siguiente" aria-label="Resultado siguiente"><svg class="icono" aria-hidden="true"><use href="#i-abajo" /></svg></button>
+    </div>
+    <label class="boton lleno">
+      <input type="file" id="abrir" accept=".json,application/json,text/plain" class="solo-lectores" />
+      <svg class="icono" aria-hidden="true"><use href="#i-doc" /></svg>Abrir archivo
+    </label>
+  </header>
+
+  <div class="mesa">
+    <!-- Los archivos abiertos y lo que se sabe de ellos -->
+    <aside class="lateral" aria-labelledby="titulo-archivos">
+      <h2 id="titulo-archivos">Abiertos</h2>
+      <ul class="archivos" id="archivos"></ul>
+      <div class="resumen">
+        <p id="resumen">Elige un archivo.</p>
+        <div class="tipos" id="tipos"></div>
+        <dl class="tiempos" id="tiempos"></dl>
+      </div>
+    </aside>
+
+    <!-- El árbol: solo se dibujan las filas que se ven -->
+    <main class="centro" id="centro">
+      <h1 class="solo-lectores">Visor de JSON</h1>
+      <p class="titulo-arbol"><b id="archivo-titulo"></b><span id="archivo-detalle"></span></p>
+      <div class="arbol" id="arbol" aria-label="El archivo, como un árbol">
+        <div class="relleno" id="relleno"></div>
+        <div class="pintadas" id="pintadas"></div>
+      </div>
+      <section class="error" id="error" hidden aria-labelledby="error-titulo">
+        <div class="ficha">
+          <svg class="icono" aria-hidden="true"><use href="#i-aviso" /></svg>
+          <div><h2 id="error-titulo"></h2><p id="error-mensaje"></p></div>
+        </div>
+        <pre class="fragmento" id="error-codigo"></pre>
+      </section>
+      <p class="soltar" id="soltar" hidden>Suelta el archivo para abrirlo</p>
+    </main>
+
+    <!-- El nodo elegido -->
+    <aside class="detalle" id="detalle" aria-labelledby="detalle-titulo">
+      <img id="detalle-foto" alt="" hidden />
+      <p class="ruta" id="detalle-ruta"></p>
+      <h2 id="detalle-titulo">Elige un nodo</h2>
+      <p class="tipo" id="detalle-tipo">Toca una fila del árbol para ver su contenido.</p>
+      <dl class="campos" id="detalle-campos"></dl>
+      <div class="acciones">
+        <button type="button" class="boton" id="copiar-ruta" disabled><svg class="icono" aria-hidden="true"><use href="#i-copiar" /></svg>Copiar ruta</button>
+        <button type="button" class="boton" id="copiar-valor" disabled><svg class="icono" aria-hidden="true"><use href="#i-copiar" /></svg>Copiar valor</button>
+      </div>
+    </aside>
+  </div>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <script src="app.js"></script>
+</body>
+</html>

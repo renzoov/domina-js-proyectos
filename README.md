@@ -26,6 +26,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 16 | [Bitácora de paseos con GPS](16-bitacora-gps/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/bitacora-gps) | [Pruébalo](https://domina-js-proyectos.pages.dev/16-bitacora-gps/final/) |
 | 17 | [Galería SPA con compresor](17-galeria-spa/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/galeria-spa) | [Pruébalo](https://domina-js-proyectos.pages.dev/17-galeria-spa/final/) |
 | 18 | [Editor de Markdown](18-editor-markdown/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/editor-markdown) | [Pruébalo](https://domina-js-proyectos.pages.dev/18-editor-markdown/final/) |
+| 20 | [Visor de JSON gigante](20-visor-json/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/visor-json) | [Pruébalo](https://domina-js-proyectos.pages.dev/20-visor-json/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
