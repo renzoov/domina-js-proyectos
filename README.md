@@ -26,7 +26,13 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 16 | [Bitácora de paseos con GPS](16-bitacora-gps/) | Intermedio | [Guía](https://domina-js.pages.dev/proyectos/bitacora-gps) | [Pruébalo](https://domina-js-proyectos.pages.dev/16-bitacora-gps/final/) |
 | 17 | [Galería SPA con compresor](17-galeria-spa/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/galeria-spa) | [Pruébalo](https://domina-js-proyectos.pages.dev/17-galeria-spa/final/) |
 | 18 | [Editor de Markdown](18-editor-markdown/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/editor-markdown) | [Pruébalo](https://domina-js-proyectos.pages.dev/18-editor-markdown/final/) |
+| 19 | [Bóveda de secretos](19-boveda-de-secretos/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/boveda-de-secretos) | [Pruébalo](https://domina-js-proyectos.pages.dev/19-boveda-de-secretos/final/) |
 | 20 | [Visor de JSON gigante](20-visor-json/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/visor-json) | [Pruébalo](https://domina-js-proyectos.pages.dev/20-visor-json/final/) |
+| 21 | [Grabador de pantalla y cámara](21-grabador/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/grabador) | [Pruébalo](https://domina-js-proyectos.pages.dev/21-grabador/final/) |
+| 22 | [Editor de subtítulos](22-editor-de-subtitulos/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/editor-de-subtitulos) | [Pruébalo](https://domina-js-proyectos.pages.dev/22-editor-de-subtitulos/final/) |
+| 23 | [Auditor de accesibilidad](23-auditor-de-accesibilidad/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/auditor-de-accesibilidad) | [Pruébalo](https://domina-js-proyectos.pages.dev/23-auditor-de-accesibilidad/final/) |
+| 24 | [La aplicación rota](24-la-aplicacion-rota/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/la-aplicacion-rota) | [Pruébalo](https://domina-js-proyectos.pages.dev/24-la-aplicacion-rota/final/) |
+| 25 | [Terminal en el navegador](25-terminal/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/terminal) | [Pruébalo](https://domina-js-proyectos.pages.dev/25-terminal/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
