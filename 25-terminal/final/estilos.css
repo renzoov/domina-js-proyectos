@@ -1,0 +1,158 @@
+/* Caracol · un manual de software de los 80 abierto junto a la terminal:
+   papel, cartón de un color por familia, una hoja de acetato encima y las pestañas en el canto. */
+@font-face { font-family: 'Libre Caslon Text'; src: url(fuentes/libre-caslon-text-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Libre Caslon Text'; src: url(fuentes/libre-caslon-text-400-italica.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Libre Caslon Text'; src: url(fuentes/libre-caslon-text-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Archivo Narrow'; src: url(fuentes/archivo-narrow.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fuentes/jetbrains-mono.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --papel: #f2efe6;
+  --papel-2: #e8e3d4;
+  --tinta: #1b1b1b;
+  --tinta-2: #4a4740;
+  --term: #181a1b;
+  --term-2: #222527;
+  --term-texto: #d7d4cb;
+  --acetato: rgba(251, 250, 245, .92);
+  --carton: #2f3437;
+  --error: #ff8f7a;
+  --serif: 'Libre Caslon Text', Georgia, serif;
+  --angosta: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  /* Los colores del código */
+  --c-usuaria: #7fd6c8;
+  --c-ruta: #f0c060;
+  --c-comando: #ff9e7a;
+  --c-opcion: #c9c5ba;
+  --c-texto: #9fc8ff;
+  --c-tubo: #f0c060;
+  --c-numero: #d6a8ff;
+  --c-carpeta: #8fb8ff;
+  --c-tenue: #8d8a82;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--papel); color: var(--tinta); font: 400 16px/1.55 var(--serif); display: flex; flex-direction: column; }
+h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #3b4cc0; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+kbd { font: 500 .85em var(--mono); padding: 1px 6px; border: 1px solid #b9b3a3; border-bottom-width: 2px; border-radius: 4px; background: #fbfaf5; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── La barra de arriba ── */
+.barra { display: flex; align-items: center; gap: 18px; height: 56px; padding: 0 22px; border-bottom: 2px solid var(--tinta); font-family: var(--angosta); flex: none; }
+.logo { display: flex; align-items: center; gap: 9px; font: 700 21px var(--angosta); letter-spacing: .01em; }
+.logo svg { width: 24px; height: 24px; }
+.sesion { font: 500 15px var(--mono); padding: 5px 12px; background: var(--tinta); color: var(--papel); border-radius: 6px; }
+.disco { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--tinta-2); }
+.disco svg { width: 18px; height: 18px; }
+
+/* ── La mesa: terminal, tablero con la hoja, y el canto con las pestañas ── */
+.mesa { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 640px) 60px; grid-template-rows: minmax(0, 1fr); }
+
+.terminal { min-width: 0; padding: 20px; display: flex; flex-direction: column; }
+.pantalla { flex: 1; min-height: 0; overflow-y: auto; background: var(--term); color: var(--term-texto); border-radius: 10px; padding: 20px 24px 28px; font: 400 14px/1.6 var(--mono); scrollbar-color: #3a3d40 transparent; cursor: text; }
+.salida { white-space: pre-wrap; overflow-wrap: anywhere; }
+.salida > div { min-height: 1.6em; }
+.linea { display: flex; align-items: baseline; gap: .6ch; }
+.prompt { white-space: nowrap; flex: none; }
+.entrada { flex: 1; min-width: 4ch; background: none; border: 0; outline: 0; padding: 0; color: #f6f3ea; font: inherit; caret-color: var(--c-comando); }
+.linea:focus-within .prompt .dim:last-child { color: var(--c-ruta); }
+
+/* El código, con colores */
+.pr { color: var(--c-usuaria); }
+.pa { color: var(--c-ruta); }
+.dim { color: var(--c-tenue); }
+.cm { color: var(--c-comando); font-weight: 500; }
+.ar { color: var(--c-opcion); }
+.op { color: #e8e3d4; }
+.st { color: var(--c-texto); }
+.pi { color: var(--c-tubo); font-weight: 700; }
+.nu { color: var(--c-numero); }
+.d { color: var(--c-carpeta); font-weight: 500; }
+.err { color: var(--error); }
+.ok { color: var(--c-usuaria); }
+.pm-d { color: var(--c-carpeta); }
+.pm-r { color: var(--c-usuaria); }
+.pm-w { color: var(--c-ruta); }
+.pm-x { color: var(--c-comando); }
+.pm-n { color: #45433e; }
+.foto { display: block; margin: 6px 0 8px; }
+.foto img { display: block; max-width: min(420px, 100%); max-height: 300px; border-radius: 6px; }
+.foto figcaption { color: var(--c-tenue); }
+.opciones { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+
+.teclas { display: none; }
+
+/* El tablero: cartón del color de la familia, con la hoja de acetato encima */
+.tablero { --carton: #2f3437; background: var(--carton); padding: 22px 0 22px 22px; min-width: 0; min-height: 0; display: flex; transition: background-color 90ms steps(2); }
+.hoja { position: relative; flex: 1; min-height: 0; overflow-y: auto; background: var(--acetato); box-shadow: 4px 4px 0 rgba(0, 0, 0, .28); padding: 26px 34px 34px 44px; display: flex; flex-direction: column; gap: 14px; outline: 0; scrollbar-color: #b9b3a3 transparent; }
+.hoja.bisagra { animation: bisagra 90ms steps(2); }
+@keyframes bisagra { from { transform: translateX(10px); opacity: .6; } }
+.agujeros { position: absolute; left: 14px; top: 34%; display: flex; flex-direction: column; gap: 76px; }
+.agujeros i { width: 13px; height: 13px; border-radius: 50%; background: var(--carton); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .4); }
+.seccion { font: 700 13px var(--angosta); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in oklab, var(--carton) 62%, #000); }
+.hoja h2 { font: 700 34px/1.1 var(--mono); }
+.resumen { font-style: italic; color: var(--tinta-2); font-size: 17px; }
+.hoja h3 { font: 700 13px var(--angosta); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); margin-top: 6px; }
+.hoja p { max-width: 62ch; }
+.hoja code { font: 500 .88em var(--mono); background: rgba(27, 27, 27, .07); padding: 1px 5px; border-radius: 3px; }
+.uso { font: 500 14px/1.6 var(--mono); background: var(--term); color: var(--term-texto); padding: 12px 14px; border-radius: 4px; white-space: pre-wrap; }
+.uso button { all: unset; cursor: pointer; display: block; border-radius: 3px; }
+.uso button:hover { background: #2c3033; }
+.uso button:focus-visible { outline: 2px solid var(--c-ruta); }
+.hoja dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; }
+.hoja dt { font: 700 14px var(--mono); color: color-mix(in oklab, var(--carton) 58%, #000); }
+.ver { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 500 14px var(--mono); }
+.ver button, .indice button { background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: rgba(27, 27, 27, .3); text-underline-offset: 3px; font: inherit; }
+.ver button:hover, .indice button:hover { text-decoration-color: currentColor; }
+.indice { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; align-items: baseline; }
+.indice button { font: 700 15px var(--mono); text-align: left; }
+
+/* El canto: una pestaña por familia, del alto de lo que tiene; la activa se adelanta */
+.canto { display: flex; flex-direction: column; gap: 3px; padding: 22px 0; }
+.canto button { flex-basis: 0; min-height: 70px; width: 44px; border: 0; border-radius: 0 7px 7px 0; background: var(--color); color: var(--tinta); writing-mode: vertical-rl; font: 700 13px var(--angosta); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; box-shadow: inset 3px 0 0 rgba(0, 0, 0, .12); transition: width 90ms steps(2); }
+.canto button:hover { width: 50px; }
+.canto button[aria-current='true'] { width: 68px; margin-left: -16px; padding-left: 16px; box-shadow: none; }
+.canto button.asoma { width: 54px; }
+
+.aviso { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; max-width: min(560px, calc(100% - 32px)); background: var(--tinta); color: var(--papel); padding: 12px 18px; border-radius: 8px; font: 500 15px var(--angosta); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); z-index: 5; }
+.terminal.soltar .pantalla { outline: 3px dashed var(--c-ruta); outline-offset: -8px; }
+
+/* ── Pantallas medianas: el manual pasa abajo y las pestañas arriba de él ── */
+@media (max-width: 1100px) {
+  body { height: auto; min-height: 100%; }
+  .mesa { grid-template-columns: 1fr; grid-template-rows: minmax(420px, 62vh) auto auto; }
+  .canto { grid-row: 2; flex-direction: row; padding: 0 20px; gap: 3px; }
+  .canto button { writing-mode: horizontal-tb; width: auto; min-height: 0; height: 40px; min-width: 70px; border-radius: 7px 7px 0 0; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12); transition: height 90ms steps(2); }
+  .canto button:hover { width: auto; height: 44px; }
+  .canto button[aria-current='true'] { width: auto; height: 50px; margin: -10px 0 0; padding: 0 6px; }
+  .canto button.asoma { width: auto; height: 46px; }
+  .canto { align-items: flex-end; height: 50px; }
+  .tablero { grid-row: 3; padding: 0 20px 20px; background: none; }
+  .hoja { box-shadow: none; border: 22px solid var(--carton); border-top-width: 18px; min-height: 360px; }
+  .agujeros { display: none; }
+}
+@media (max-width: 640px) {
+  .barra { padding: 0 14px; gap: 10px; }
+  .disco span { display: none; }
+  .terminal { padding: 10px; }
+  .mesa { grid-template-rows: minmax(380px, 70vh) auto auto; }
+  .pantalla { padding: 14px 14px 20px; font-size: 13px; }
+  .teclas { display: flex; gap: 6px; padding-top: 8px; }
+  .teclas button { flex: 1; height: 42px; border: 0; border-radius: 8px; background: var(--tinta); color: var(--papel); font: 500 16px var(--mono); }
+  .teclas button:active { background: #3b4cc0; }
+  .canto { padding: 0 10px; overflow-x: auto; }
+  .canto button { flex: none; padding: 0 12px; }
+  .tablero { padding: 0 10px 10px; }
+  .hoja { padding: 20px 18px 26px; border-width: 12px; }
+  .hoja h2 { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
+}

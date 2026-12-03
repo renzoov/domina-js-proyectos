@@ -1,0 +1,112 @@
+// El manual de Caracol: una página por comando, ordenadas en familias. Cada familia es una pestaña
+// del canto, de su color y del alto de lo que tiene. Este archivo ya está hecho: no hay que tocarlo.
+
+const FAMILIAS = [
+  { id: 'archivos', nombre: 'Archivos', color: '#e8a317', tinta: '#2b1d00' },
+  { id: 'texto', nombre: 'Texto', color: '#1a8078', tinta: '#fff' },
+  { id: 'tuberias', nombre: 'Tuberías', color: '#3b4cc0', tinta: '#fff' },
+  { id: 'permisos', nombre: 'Permisos', color: '#b8422e', tinta: '#fff' },
+  { id: 'historial', nombre: 'Historial', color: '#7a4fb0', tinta: '#fff' },
+];
+
+const MANUAL = {
+  // ── Archivos ──
+  ls: { familia: 'archivos', resumen: 'Lista lo que hay en una carpeta.', uso: 'ls [-l] [-a] [carpeta…]',
+    opciones: [['-l', 'en columnas: permisos, tamaño, fecha y nombre.'], ['-a', 'también los archivos ocultos, los que empiezan con punto.']],
+    texto: 'Sin carpeta, lista la carpeta donde estás. Las carpetas se ven de otro color y terminan en <code>/</code>.',
+    ejemplos: ['ls', 'ls -l viajes', 'ls -la ~'], ver: ['cd', 'tree', 'chmod'] },
+  cd: { familia: 'archivos', resumen: 'Cambia de carpeta.', uso: 'cd [carpeta]',
+    texto: 'Sin carpeta, vuelve a <code>~</code>, tu carpeta personal. <code>..</code> es la carpeta de arriba y <code>.</code> la actual.',
+    ejemplos: ['cd viajes/fotos', 'cd ..', 'cd'], ver: ['pwd', 'ls'] },
+  pwd: { familia: 'archivos', resumen: 'Dice en qué carpeta estás.', uso: 'pwd', ejemplos: ['pwd'], ver: ['cd'] },
+  mkdir: { familia: 'archivos', resumen: 'Crea carpetas.', uso: 'mkdir [-p] carpeta…',
+    opciones: [['-p', 'crea también las carpetas de arriba que falten, y no se queja si ya existe.']],
+    ejemplos: ['mkdir apuntes', 'mkdir -p viajes/2027/arequipa'], ver: ['rm', 'touch'] },
+  touch: { familia: 'archivos', resumen: 'Crea un archivo vacío, si no existe.', uso: 'touch archivo…',
+    ejemplos: ['touch compras.txt'], ver: ['echo', 'mkdir'] },
+  rm: { familia: 'archivos', resumen: 'Borra archivos y carpetas. No hay papelera: se van para siempre.', uso: 'rm [-r] ruta…',
+    opciones: [['-r', 'borra una carpeta con todo lo que tiene adentro.']],
+    ejemplos: ['rm compras.txt', 'rm -r apuntes'], ver: ['mkdir'] },
+  tree: { familia: 'archivos', resumen: 'Dibuja el árbol de carpetas.', uso: 'tree [carpeta]',
+    texto: 'Lo recorre con un <i>generador</i> que se llama a sí mismo para cada carpeta: va entregando las líneas a medida que las encuentra.',
+    ejemplos: ['tree', 'tree viajes'], ver: ['ls', 'du'] },
+  ver: { familia: 'archivos', resumen: 'Muestra una foto en la terminal.', uso: 'ver foto…',
+    texto: 'Lee el archivo como <code>Blob</code> y le da una dirección con <code>URL.createObjectURL</code>. Para guardar fotos tuyas, arrástralas a la terminal.',
+    ejemplos: ['ver viajes/fotos/cusco.jpg', 'ver *.jpg'], ver: ['du'] },
+  du: { familia: 'archivos', resumen: 'Cuánto ocupa cada carpeta.', uso: 'du [carpeta]',
+    ejemplos: ['du', 'du viajes'], ver: ['df', 'tree'] },
+  df: { familia: 'archivos', resumen: 'Cuánto lugar te da el navegador, y cuánto usas.', uso: 'df',
+    texto: 'Lo pregunta con <code>navigator.storage.estimate()</code>. El número es aproximado: el navegador no dice exactamente cuánto.',
+    ejemplos: ['df'], ver: ['du'] },
+
+  // ── Texto ──
+  cat: { familia: 'texto', resumen: 'Muestra un archivo, o junta varios.', uso: 'cat [archivo…]',
+    texto: 'Sin archivos, deja pasar lo que le llega por la tubería.',
+    ejemplos: ['cat LEEME.txt', 'cat ~/recetas/*.txt | wc -l'], ver: ['head', 'tail', 'grep'] },
+  echo: { familia: 'texto', resumen: 'Escribe un texto.', uso: 'echo texto…',
+    texto: 'Con <code>&gt;</code> o <code>&gt;&gt;</code>, lo escribe en un archivo.',
+    ejemplos: ['echo hola', 'echo "Llevar paraguas" >> viajes/notas.md'], ver: ['redirigir', 'cat'] },
+  grep: { familia: 'texto', resumen: 'Deja pasar solo las líneas que tienen un texto.', uso: 'grep [-i] [-c] [-v] [-n] texto [archivo…]',
+    opciones: [['-i', 'sin importar mayúsculas: «Ají» y «ají».'], ['-c', 'en vez de las líneas, cuántas son.'], ['-v', 'al revés: las que no lo tienen.'], ['-n', 'con el número de cada línea.']],
+    texto: 'Lee de la tubería si no le das archivos. En Caracol, cada comando es un <i>generador</i>: <b>grep</b> pide una línea a la vez y deja pasar las que sirven.',
+    ejemplos: ['cat ~/recetas/*.txt | grep -i "ají"', 'grep -c limones ~/recetas/ceviche.txt', 'history | grep chmod'], ver: ['wc', 'sort', 'uniq'] },
+  wc: { familia: 'texto', resumen: 'Cuenta líneas, palabras y letras.', uso: 'wc [-l] [-w] [-c] [archivo…]',
+    opciones: [['-l', 'solo las líneas.'], ['-w', 'solo las palabras.'], ['-c', 'solo los caracteres.']],
+    ejemplos: ['wc viajes/itinerario.txt', 'ls ~/recetas | wc -l'], ver: ['grep'] },
+  head: { familia: 'texto', resumen: 'Las primeras líneas.', uso: 'head [-n número] [archivo…]',
+    opciones: [['-n', 'cuántas (10 si no dices).']],
+    texto: 'En cuanto tiene sus líneas, deja de pedir: <code>seq 1 1000000000 | head -n 3</code> termina al toque, porque los generadores no calculan lo que nadie pide.',
+    ejemplos: ['head -n 3 viajes/itinerario.txt', 'seq 1 1000000000 | head -n 3'], ver: ['tail', 'seq'] },
+  tail: { familia: 'texto', resumen: 'Las últimas líneas.', uso: 'tail [-n número] [archivo…]',
+    opciones: [['-n', 'cuántas (10 si no dices).']],
+    ejemplos: ['tail -n 2 viajes/notas.md', 'history | tail -n 5'], ver: ['head'] },
+  sort: { familia: 'texto', resumen: 'Ordena las líneas.', uso: 'sort [-r] [-n] [archivo…]',
+    opciones: [['-r', 'al revés.'], ['-n', 'como números: 9 antes que 10.']],
+    texto: 'Ordena como se ordena en español: la «ñ» va después de la «n».',
+    ejemplos: ['sort viajes/notas.md', 'cat ~/recetas/*.txt | grep "^- " | sort | uniq'], ver: ['uniq'] },
+  uniq: { familia: 'texto', resumen: 'Quita las líneas repetidas seguidas.', uso: 'uniq [-c] [archivo…]',
+    opciones: [['-c', 'con cuántas veces se repitió cada una.']],
+    texto: 'Solo mira la línea de al lado: por eso casi siempre va después de <b>sort</b>.',
+    ejemplos: ['cat ~/recetas/*.txt | grep "^- " | sort | uniq -c | sort -rn | head -n 5'], ver: ['sort'] },
+  seq: { familia: 'texto', resumen: 'Cuenta de un número a otro.', uso: 'seq [desde] hasta',
+    ejemplos: ['seq 5', 'seq 1 1000000000 | head -n 3'], ver: ['head'] },
+
+  // ── Tuberías ──
+  tuberias: { familia: 'tuberias', resumen: 'La barra | conecta la salida de un comando con la entrada del siguiente.', uso: 'comando | comando | …',
+    texto: 'Cada comando es un <i>generador asíncrono</i>: no espera a que el anterior termine, sino que pide una línea, la procesa y la entrega. Por eso una tubería larga no guarda todo en memoria.',
+    ejemplos: ['cat ~/recetas/*.txt | grep -i "ají" | wc -l', 'ls ~/recetas | sort -r'], ver: ['redirigir', 'encadenar'] },
+  redirigir: { familia: 'tuberias', resumen: '> escribe la salida en un archivo; >> la agrega al final.', uso: 'comando > archivo · comando >> archivo',
+    texto: '<code>&gt;</code> borra lo que tenía el archivo; <code>&gt;&gt;</code> lo conserva y escribe debajo. Si el archivo no existe, lo crea.',
+    ejemplos: ['grep -i ají ~/recetas/*.txt > compras.txt', 'echo "- Comprar rocoto" >> compras.txt'], ver: ['tuberias', 'echo'] },
+  encadenar: { familia: 'tuberias', resumen: '&& corre el siguiente comando solo si el anterior salió bien.', uso: 'comando && comando',
+    ejemplos: ['mkdir apuntes && cd apuntes', 'cd viajes/fotos && ver cusco.jpg'], ver: ['tuberias'] },
+
+  // ── Permisos ──
+  chmod: { familia: 'permisos', resumen: 'Cambia quién puede leer, escribir o abrir.', uso: 'chmod modo ruta…',
+    opciones: [['640', 'en octal: cada cifra son tres bits (r = 4, w = 2, x = 1) para dueña, grupo y otros.'], ['u+x', 'a la dueña (u) súmale abrir (x). También g (grupo), o (otros) y a (todos), con + - o =.']],
+    texto: 'Un permiso es un número de 9 bits. <code>chmod 640</code> es <code>110 100 000</code>: la dueña lee y escribe, el grupo solo lee, los otros nada.',
+    ejemplos: ['chmod 640 viajes/notas.md', 'chmod g-r viajes/notas.md', 'chmod a+r LEEME.txt'], ver: ['permisos', 'ls'] },
+  permisos: { familia: 'permisos', resumen: 'Cómo se leen rwx.', uso: 'ls -l',
+    texto: 'La primera letra dice si es carpeta (<code>d</code>). Después vienen tres grupos de <code>rwx</code>: <b>r</b> leer, <b>w</b> escribir, <b>x</b> abrir (en una carpeta, entrar). Un guion es un bit en cero. Caracol respeta los de la dueña: sin <b>r</b> no puedes leer el archivo, y sin <b>w</b> no puedes cambiarlo.',
+    ejemplos: ['ls -l viajes', 'chmod 400 viajes/presupuesto.csv'], ver: ['chmod'] },
+
+  // ── Historial ──
+  history: { familia: 'historial', resumen: 'Los comandos que escribiste, numerados.', uso: 'history [número]',
+    texto: 'Se guardan en <code>~/.historial</code>, así que siguen ahí al volver. Con <code>!n</code> repites el número n, y con <code>!!</code> el último. Las flechas <kbd>↑</kbd> <kbd>↓</kbd> los recorren.',
+    ejemplos: ['history 5', 'history | grep chmod', '!!'], ver: ['atajos'] },
+  atajos: { familia: 'historial', resumen: 'Las teclas que ahorran escribir.', uso: 'Tab · ↑ ↓ · Ctrl+L · Ctrl+C',
+    opciones: [['Tab', 'completa el comando o la ruta; dos veces, muestra las opciones.'], ['↑ ↓', 'recorren el historial.'], ['Ctrl+L', 'limpia la pantalla.'], ['Ctrl+C', 'deja la línea y empieza otra.']],
+    ejemplos: ['cat ~/rec', 'ls via'], ver: ['history'] },
+  clear: { familia: 'historial', resumen: 'Limpia la pantalla.', uso: 'clear', ejemplos: ['clear'], ver: ['atajos'] },
+  man: { familia: 'historial', resumen: 'Abre el manual de un comando, al costado.', uso: 'man comando',
+    ejemplos: ['man grep', 'man chmod'], ver: ['help'] },
+  help: { familia: 'historial', resumen: 'Todos los comandos, por familia.', uso: 'help', ejemplos: ['help'], ver: ['man'] },
+};
+
+/** La página que se ve al abrir: la portada del manual */
+const PORTADA = {
+  titulo: 'Caracol',
+  resumen: 'Una terminal que guarda tus archivos en el navegador.',
+  texto: 'Escribe un comando abajo a la izquierda y aprieta <kbd>Intro</kbd>. Cada pestaña del canto es una familia de comandos: ábrela para ver qué hay, o escribe <code>man</code> y el nombre de uno.',
+  ejemplos: ['ls', 'cat LEEME.txt', 'man grep'],
+};
