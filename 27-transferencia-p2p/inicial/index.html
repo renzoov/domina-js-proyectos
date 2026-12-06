@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Al toque · archivos de un equipo a otro</title>
+  <meta name="description" content="Pasa archivos del teléfono a la computadora directo, con WebRTC, sin subirlos a ningún servidor. Proyecto 27 de domina-js.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1730'/%3E%3Cpath d='M6 19l20-8-6 12-4-5z' fill='%2353d3ff'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="tabla" id="tabla">
+    <header class="cab">
+      <h1>Al toque</h1>
+      <p id="fecha">Horario de salidas</p>
+      <p class="conexion" id="conexion" role="status">Sin conexión</p>
+    </header>
+
+    <div class="despacho">
+      <input type="file" id="archivos" multiple hidden>
+      <button type="button" class="boton" id="elegir">Elegir archivos</button>
+      <button type="button" class="boton suave" id="ejemplos">Mandar los de ejemplo</button>
+      <p>o suéltalos en el horario. Salen cuando el otro equipo esté conectado.</p>
+      <p class="aviso" id="aviso" role="status"></p>
+    </div>
+
+    <div class="vuelos" role="table" aria-label="Horario de salidas y llegadas" aria-describedby="pie">
+      <div class="fila th" role="row">
+        <span role="columnheader">Hora</span>
+        <span role="columnheader"><span class="sr-only">Miniatura</span></span>
+        <span role="columnheader">Archivo</span>
+        <span role="columnheader">Sale de</span>
+        <span role="columnheader">Llega a</span>
+        <span role="columnheader">Peso</span>
+        <span role="columnheader">Estado</span>
+      </div>
+      <div id="filas"></div>
+    </div>
+
+    <p class="pie" id="pie">Trozos de 16 KB · huella SHA-256 al aterrizar · nada pasa por un servidor</p>
+  </main>
+
+  <aside class="lado">
+    <section class="puerta" id="puerta" aria-labelledby="t-puerta">
+      <h2 id="t-puerta">Puerta de embarque</h2>
+      <label class="campo">
+        <span>Este equipo</span>
+        <input id="equipo" type="text" maxlength="40" autocomplete="off">
+      </label>
+
+      <div class="sin-conexion" id="sin-conexion">
+        <button type="button" class="boton" id="abrir">Abrir una puerta</button>
+        <p class="codigo" id="codigo" hidden aria-live="polite"></p>
+        <p class="ayuda" id="ayuda-codigo">Te da un código de 6 cifras. En la otra pestaña o ventana, escríbelo aquí:</p>
+        <form class="unirse" id="unirse">
+          <label class="sr-only" for="codigo-otro">Código de la otra pestaña</label>
+          <input id="codigo-otro" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000">
+          <button type="submit" class="boton suave">Unirme</button>
+        </form>
+
+        <details class="invitar">
+          <summary>¿Entre dos equipos? Con una invitación</summary>
+          <p class="ayuda">El código solo une pestañas de este navegador. Entre tu teléfono y tu laptop, sin servidor, pásale al otro equipo esta invitación (por chat o correo) y pega aquí su respuesta.</p>
+          <button type="button" class="boton suave" id="invitar">Crear invitación</button>
+          <label class="sr-only" for="invitacion">Invitación o respuesta</label>
+          <textarea id="invitacion" rows="3" placeholder="Pega aquí la invitación o la respuesta que te mandaron"></textarea>
+          <div class="botones">
+            <button type="button" class="boton suave" id="copiar">Copiar</button>
+            <button type="button" class="boton suave" id="pegar">Usar lo pegado</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="con-conexion" id="con-conexion" hidden>
+        <p>Conectado con <b id="otro"></b>.</p>
+        <button type="button" class="boton suave" id="cortar">Cortar</button>
+      </div>
+    </section>
+
+    <section class="aterrizando" aria-labelledby="t-aterrizando">
+      <h2 id="t-aterrizando">Aterrizando</h2>
+      <figure class="vista" id="vista"><figcaption>Lo que llegue se ve aquí.</figcaption></figure>
+      <dl class="dl">
+        <dt>Archivo</dt><dd id="a-archivo">—</dd>
+        <dt>Trozos</dt><dd id="a-trozos">—</dd>
+        <dt>Velocidad</dt><dd id="a-velocidad">—</dd>
+        <dt>Llega en</dt><dd id="a-llega">—</dd>
+      </dl>
+      <a class="boton" id="guardar" hidden>Guardar</a>
+    </section>
+
+    <section aria-labelledby="t-ultimo">
+      <h2 id="t-ultimo">Último aterrizaje</h2>
+      <p class="hu" id="huella">Todavía no aterrizó nada.</p>
+    </section>
+  </aside>
+
+  <template id="tpl-fila">
+    <div class="fila" role="row">
+      <span role="cell" class="hora"></span>
+      <span role="cell" class="mini"></span>
+      <span role="cell" class="nombre"></span>
+      <span role="cell" class="sale"></span>
+      <span role="cell" class="llega"></span>
+      <span role="cell" class="peso"></span>
+      <span role="cell" class="est"></span>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

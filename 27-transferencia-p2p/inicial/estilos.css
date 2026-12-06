@@ -1,0 +1,243 @@
+/* Al toque · el tablero de salidas de un aeropuerto, de noche:
+   cada archivo es un vuelo, el que está en el aire va invertido y el panel de la derecha
+   muestra el que está aterrizando. Una sola familia de letra, a un solo tamaño. */
+@font-face { font-family: 'Archivo Narrow'; src: url(fuentes/archivo-narrow.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fuentes/jetbrains-mono.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --fondo: #0b1730;
+  --raya: #0f1f3e;
+  --panel: #060e20;
+  --texto: #eef3fb;
+  --tenue: #93a4c3;
+  --acento: #53d3ff;
+  --linea: rgba(238, 243, 251, .14);
+  --mal: #ff8f8f;
+  --angosta: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+p, h1, h2, dl, dd, figure { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+img, video { display: block; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 600 17px/1.5 var(--angosta);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* ── El horario ─────────────────────────────────────────── */
+.tabla {
+  padding: 30px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background-color .2s;
+}
+.tabla.encima { background: var(--raya); }
+
+.cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  border-bottom: 3px solid var(--texto);
+  padding-bottom: 10px;
+  text-transform: uppercase;
+}
+.cab h1 { font-size: inherit; background: var(--acento); color: var(--fondo); padding: 0 10px; }
+.cab .conexion { margin-left: auto; }
+.cab .conexion.si { color: var(--acento); }
+.cab .conexion.si::before { content: '■ '; }
+
+.despacho { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: var(--tenue); }
+.despacho p { flex: 1 1 260px; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--acento);
+  color: var(--fondo);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { background: var(--texto); }
+.boton.suave { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--tenue); }
+.boton.suave:hover { box-shadow: inset 0 0 0 2px var(--acento); background: none; }
+.boton:disabled { opacity: .45; cursor: default; }
+
+.fila {
+  display: grid;
+  grid-template-columns: 56px 80px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 76px 150px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.vuelos .fila:nth-child(even) { background: var(--raya); }
+.fila.th {
+  text-transform: uppercase;
+  color: var(--tenue);
+  border-bottom: 3px solid var(--texto);
+  padding: 10px 0;
+  background: none;
+}
+.fila .hora, .fila .peso { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fila .nombre { overflow-wrap: anywhere; }
+.fila .est { text-transform: uppercase; }
+.fila .est.ok { color: var(--acento); }
+.fila .est.ok::before { content: '■ '; }
+.fila .est.mal { color: var(--mal); }
+
+.fila.vuelo {
+  background: var(--texto) !important;
+  color: var(--fondo);
+  padding: 14px 10px;
+  margin: 0 -10px;
+}
+.fila.vuelo .est { justify-self: start; background: var(--acento); padding: 0 6px; }
+.fila .barra { grid-column: 3 / -1; height: 6px; background: rgba(11, 23, 48, .2); }
+.fila .barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .2s linear; }
+
+.mini, .mini img, .mini video, .tipo {
+  width: 80px;
+  height: 54px;
+  object-fit: cover;
+}
+.tipo {
+  display: grid;
+  place-items: center;
+  background: var(--texto);
+  color: #1d3f8f;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dia {
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--texto);
+  text-transform: uppercase;
+}
+.antes { opacity: .6; }
+.vacio { padding: 26px 0; color: var(--tenue); border-bottom: 1px solid var(--linea); }
+
+.pie { margin-top: auto; text-transform: uppercase; color: var(--tenue); }
+
+/* ── El panel ───────────────────────────────────────────── */
+.lado {
+  background: var(--panel);
+  border-left: 1px solid var(--linea);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.lado h2 { font-size: inherit; text-transform: uppercase; color: var(--acento); margin-bottom: 12px; }
+.lado section { display: flex; flex-direction: column; gap: 12px; }
+.lado section > h2 { margin-bottom: 0; }
+
+.campo { display: grid; gap: 4px; color: var(--tenue); text-transform: uppercase; }
+.campo input, .unirse input, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--raya);
+  color: var(--texto);
+  box-shadow: inset 0 0 0 1px var(--linea);
+  font-size: 16px;
+}
+.campo input { text-transform: none; }
+.unirse { display: flex; gap: 8px; }
+.unirse input { font-family: var(--mono); letter-spacing: .1em; }
+textarea { font: 13px/1.4 var(--mono); resize: vertical; }
+
+.codigo {
+  font: 500 44px/1 var(--mono);
+  color: var(--acento);
+  letter-spacing: .08em;
+}
+.ayuda { color: var(--tenue); font-weight: 500; }
+.sin-conexion, .con-conexion { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sin-conexion > *, .unirse { align-self: stretch; }
+.sin-conexion > .boton { align-self: flex-start; }
+
+.invitar { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--linea); padding-top: 12px; }
+.invitar summary { cursor: pointer; min-height: 32px; }
+.invitar[open] > * + * { margin-top: 10px; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vista {
+  position: relative;
+  height: 220px;
+  background: var(--raya);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.vista img, .vista video { width: 100%; height: 100%; object-fit: cover; }
+.vista figcaption { color: var(--tenue); padding: 0 20px; text-align: center; }
+.vista .tipo { width: 120px; height: 80px; font-size: 22px; }
+
+.dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; text-transform: uppercase; }
+.dl dt { color: var(--tenue); }
+.dl dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.hu { font: 500 14px/1.5 var(--mono); color: var(--acento); word-break: break-all; }
+.hu b { display: block; color: var(--texto); font-weight: 500; }
+.hu.mal { color: var(--mal); }
+
+/* ── Pantallas angostas ─────────────────────────────────── */
+@media (max-width: 1100px) {
+  body { grid-template-columns: 1fr; }
+  .lado { border-left: 0; border-top: 1px solid var(--linea); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .tabla, .lado { padding: 20px 16px; }
+  .fila.th { display: none; }
+  .fila {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'mini nombre hora'
+      'mini ruta   peso'
+      'mini est    est';
+    gap: 2px 12px;
+  }
+  .fila .hora { grid-area: hora; justify-self: end; }
+  .fila .mini { grid-area: mini; align-self: start; }
+  .fila .nombre { grid-area: nombre; }
+  .fila .sale { grid-area: ruta; color: var(--tenue); }
+  .fila .sale::after { content: ' → ' attr(data-llega); }
+  .fila .llega { display: none; }
+  .fila .peso { grid-area: peso; justify-self: end; }
+  .fila .est { grid-area: est; justify-self: start; }
+  .fila .barra { grid-column: 1 / -1; margin-top: 8px; }
+  .fila.vuelo .sale { color: inherit; }
+  .codigo { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
