@@ -37,6 +37,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 27 | [Transferencia de archivos](27-transferencia-p2p/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/transferencia-p2p) | [Pruébalo](https://domina-js-proyectos.pages.dev/27-transferencia-p2p/final/) |
 | 28 | [Acortador de enlaces](28-acortador/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/acortador) | Corre en tu computadora (Node) |
 | 29 | [Blog estático por terminal](29-blog-por-terminal/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/blog-por-terminal) | Corre en tu computadora (Node) |
+| 30 | [Kanban offline](30-kanban-offline/) | Proyecto final | [Guía](https://domina-js.pages.dev/proyectos/kanban-offline) | [Pruébalo](https://domina-js-proyectos.pages.dev/30-kanban-offline/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 

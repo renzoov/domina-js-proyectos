@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chamba · tablero de tareas</title>
+  <meta name="description" content="Un tablero de tareas que se instala y funciona sin conexión.">
+  <meta name="theme-color" content="#0f1214">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./iconos/icono-192.png">
+  <script type="module" crossorigin src="./assets/index-PPA07nCA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CNoOtusR.css">
+</head>
+<body>
+  <header class="top">
+    <p class="marca"><i aria-hidden="true"></i>Chamba</p>
+    <nav class="tabs" id="pestanas" aria-label="Tableros"></nav>
+    <div class="herr">
+      <label class="bus">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr-only">Buscar tareas</span>
+        <input id="buscar" type="search" placeholder="Buscar tareas" autocomplete="off">
+      </label>
+      <button class="ico" id="deshacer" type="button" disabled title="Deshacer (Ctrl+Z)">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+        <span class="sr-only">Deshacer</span>
+      </button>
+      <button class="ico" id="rehacer" type="button" disabled title="Rehacer (Ctrl+Shift+Z)">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>
+        <span class="sr-only">Rehacer</span>
+      </button>
+      <button class="ico" id="exportar" type="button" title="Exportar el tablero a un archivo">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span class="sr-only">Exportar el tablero</span>
+      </button>
+      <label class="ico" title="Importar un tablero desde un archivo">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>
+        <span class="sr-only">Importar un tablero</span>
+        <input id="importar" type="file" accept=".json,application/json">
+      </label>
+      <button class="nueva" id="nueva" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva tarea
+      </button>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <h1 class="sr-only">Chamba</h1>
+    <div class="filas" id="filas">
+      <section class="fila" data-columna="ideas" aria-labelledby="f-ideas">
+        <div class="est"><h2 id="f-ideas">Ideas</h2><b class="cuenta">0</b></div>
+        <div class="ped"></div>
+      </section>
+      <section class="fila" data-columna="hacer" aria-labelledby="f-hacer">
+        <div class="est"><h2 id="f-hacer">Por hacer</h2><b class="cuenta">0</b></div>
+        <div class="ped"></div>
+      </section>
+      <section class="fila plancha" data-columna="haciendo" aria-labelledby="f-haciendo">
+        <div class="est"><h2 id="f-haciendo">Haciendo</h2><b class="cuenta">0</b><small>límite 3</small><span class="lleno">plancha llena</span></div>
+        <div class="ped"></div>
+      </section>
+      <section class="fila hecho" data-columna="hecho" aria-labelledby="f-hecho">
+        <div class="est"><h2 id="f-hecho">Hecho</h2><b class="cuenta">0</b></div>
+        <div class="ped"></div>
+      </section>
+    </div>
+    <aside class="panel" id="panel" aria-label="Detalle de la tarea"></aside>
+  </main>
+
+  <footer class="estado">
+    <span class="conexion" id="conexion"></span>
+    <span id="guardado"></span>
+    <span id="resumen"></span>
+  </footer>
+
+  <p class="aviso" id="aviso" role="status"></p>
+  <p class="sr-only" id="voz" aria-live="assertive"></p>
+
+  <dialog class="dialogo" id="dialogo-nueva" aria-labelledby="dn-t">
+    <form method="dialog" id="form-nueva">
+      <h2 id="dn-t">Nueva tarea</h2>
+      <label>Qué hay que hacer
+        <input name="titulo" required maxlength="80" autocomplete="off">
+      </label>
+      <div class="dos">
+        <label>Etiqueta
+          <select name="etiqueta">
+            <option>Comida</option><option>Trámites</option><option>Diseño</option><option>Escenario</option><option>Bebidas</option><option>Artesanía</option>
+          </select>
+        </label>
+        <label>Quién la hace
+          <select name="persona">
+            <option value="">Nadie todavía</option><option value="ana">Ana</option><option value="diego">Diego</option><option value="tomas">Tomás</option><option value="lucho">Lucho</option>
+          </select>
+        </label>
+      </div>
+      <div class="acc">
+        <button class="s" type="button" value="cancelar" id="cancelar-nueva">Cancelar</button>
+        <button class="p" type="submit" value="crear">Agregar a Ideas</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

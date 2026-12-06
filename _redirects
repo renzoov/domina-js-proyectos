@@ -1,2 +1,7 @@
 # Cloudflare Pages: la raíz del sitio de demos lleva a la lista de proyectos del curso
 / https://domina-js.pages.dev/proyectos 302
+
+# Proyecto 30: se arma con Vite. La demo es lo armado: final/dist/ (final/index.html es el código, sin armar)
+/30-kanban-offline/final /30-kanban-offline/final/dist/ 302
+/30-kanban-offline/final/ /30-kanban-offline/final/dist/ 302
+/30-kanban-offline/final/index.html /30-kanban-offline/final/dist/ 302
