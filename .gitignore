@@ -10,3 +10,7 @@ Thumbs.db
 *.db
 *.db-shm
 *.db-wal
+
+# Lo que arma el comando del blog (29) al correr
+sitio/
+.tinta.json

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plano de Mochila · tinta build</title>
+  <meta name="description" content="Cómo se armó este sitio: de posts/ a sitio/, archivo por archivo.">
+  <link rel="preload" href="fuentes/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="plano.js" defer></script>
+</head>
+<body class="plano">
+  <main class="hoja">
+    <header>
+      <div>
+        <p class="cota">PLANO DEL {{fecha}} · TINTA BUILD</p>
+        <h1>De {{entrada}}/ a {{salida}}/</h1>
+      </div>
+      <a class="volver" href="index.html">← Volver a Mochila</a>
+    </header>
+    <section class="caja entrada" aria-labelledby="t-entrada">
+      <h2 id="t-entrada">{{entrada}}/ · {{totalPosts}} archivos .md</h2>
+      <ul>
+{{{filasPosts}}}
+      </ul>
+    </section>
+    <svg class="flechas" id="flechas" aria-hidden="true"></svg>
+    <section class="caja sitio" aria-labelledby="t-sitio">
+      <h2 id="t-sitio">{{salida}}/ · {{peso}}</h2>
+      <ul>
+        <li class="archivo destacado"><i aria-hidden="true"></i><a href="index.html">index.html</a> · portada</li>
+        <li class="archivo"><i aria-hidden="true"></i><a href="feed.xml">feed.xml</a> · RSS</li>
+{{{filasPaginas}}}
+      </ul>
+    </section>
+    <aside class="elevaciones" aria-label="Las láminas más nuevas">
+{{{elevaciones}}}
+    </aside>
+    <dl class="sello">
+      <dt>PROYECTO</dt><dd>Mochila</dd>
+      <dt>ESCALA</dt><dd>{{escala}}</dd>
+      <dt>HILOS</dt><dd>{{hilos}}</dd>
+      <dt>DIBUJÓ</dt><dd>tinta {{version}}</dd>
+    </dl>
+  </main>
+  <section class="terminal" aria-label="Lo que mostró la terminal" tabindex="0">
+{{{terminal}}}
+  </section>
+</body>
+</html>

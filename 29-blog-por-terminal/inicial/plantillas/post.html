@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titulo}} · Mochila</title>
+  <meta name="description" content="{{resumen}}">
+  <link rel="alternate" type="application/rss+xml" title="Mochila" href="feed.xml">
+  <link rel="preload" href="fuentes/plex-condensada-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="lamina">
+  <header class="cabecera">
+    <a class="marca" href="index.html">Mochila</a>
+    <p class="cota">LÁMINA {{numero}} DE {{total}}</p>
+  </header>
+  <main class="post">
+    <p class="rotulo"><time datetime="{{fechaIso}}">{{fecha}}</time> · {{minutos}} min de lectura</p>
+    <h1>{{titulo}}</h1>
+    <p class="bajada">{{resumen}}</p>
+    <figure class="elevacion">
+      <img src="fotos/{{foto}}" alt="{{alt}}" width="1200" height="720">
+      <figcaption>ELEVACIÓN · {{slug}}.html</figcaption>
+    </figure>
+    <div class="texto">
+{{{cuerpo}}}
+    </div>
+    <ul class="etiquetas" aria-label="Etiquetas">{{{etiquetas}}}</ul>
+  </main>
+  <nav class="vecinos" aria-label="Otras láminas">{{{vecinos}}}</nav>
+  <footer class="sello">
+    <span>PROYECTO</span><b>Mochila</b>
+    <span>DIBUJÓ</span><b>tinta {{version}}</b>
+    <a href="plano.html">Ver el plano del sitio</a>
+  </footer>
+</body>
+</html>

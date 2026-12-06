@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mochila · viajes y cocina de Ana</title>
+  <meta name="description" content="Viajes por el Perú y recetas de casa, escritos por Ana.">
+  <link rel="alternate" type="application/rss+xml" title="Mochila" href="feed.xml">
+  <link rel="preload" href="fuentes/plex-condensada-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="lamina">
+  <header class="portada">
+    <p class="cota">PLANO GENERAL · {{total}} LÁMINAS</p>
+    <h1>Mochila</h1>
+    <p class="bajada">Viajes por el Perú y recetas de casa, escritos por Ana.</p>
+  </header>
+  <main>
+    <ol class="tarjetas" aria-label="Posts, del más nuevo al más viejo">
+{{{tarjetas}}}
+    </ol>
+  </main>
+  <footer class="sello">
+    <span>PROYECTO</span><b>Mochila</b>
+    <span>ACTUALIZADO</span><b><time datetime="{{fechaIso}}">{{fecha}}</time></b>
+    <span>DIBUJÓ</span><b>tinta {{version}}</b>
+    <a href="plano.html">Ver el plano del sitio</a>
+    <a href="feed.xml">RSS</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "tinta",
+  "version": "1.0.0",
+  "description": "Convierte una carpeta de posts en Markdown en un sitio web estático. Sin librerías.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "tinta": "./tinta.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node tinta.js build posts --salida sitio",
+    "servir": "node tinta.js servir posts --salida sitio --vigilar"
+  }
+}
