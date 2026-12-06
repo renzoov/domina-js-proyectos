@@ -33,6 +33,7 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 23 | [Auditor de accesibilidad](23-auditor-de-accesibilidad/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/auditor-de-accesibilidad) | [Pruébalo](https://domina-js-proyectos.pages.dev/23-auditor-de-accesibilidad/final/) |
 | 24 | [La aplicación rota](24-la-aplicacion-rota/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/la-aplicacion-rota) | [Pruébalo](https://domina-js-proyectos.pages.dev/24-la-aplicacion-rota/final/) |
 | 25 | [Terminal en el navegador](25-terminal/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/terminal) | [Pruébalo](https://domina-js-proyectos.pages.dev/25-terminal/final/) |
+| 26 | [Chat en tiempo real](26-chat/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/chat) | [Pruébalo](https://domina-js-proyectos.pages.dev/26-chat/final/) |
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 

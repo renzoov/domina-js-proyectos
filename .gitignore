@@ -5,3 +5,8 @@ Thumbs.db
 
 # Material de trabajo del diseño (capturas de revisión y contratos de dirección)
 /.impeccable/
+
+# Lo que deja el servidor del chat (26) al correr
+*.db
+*.db-shm
+*.db-wal
