@@ -1,0 +1,12 @@
+{
+  "name": "cortito",
+  "private": true,
+  "type": "module",
+  "description": "Un servidor de enlaces cortos con Node, sin librerías",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node --watch --env-file=.env servidor.js",
+    "start": "node --env-file=.env servidor.js",
+    "test": "node --test"
+  }
+}

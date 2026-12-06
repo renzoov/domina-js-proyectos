@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortito · enlaces cortos</title>
+  <meta name="description" content="Un servidor de enlaces cortos hecho con Node, sin librerías. Proyecto 28 de domina-js.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M9 21l6-10M15 21l6-10' stroke='%2379c0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Cortito</h1>
+    <p class="sub">servidor de enlaces cortos</p>
+    <p class="est" id="estado"><i aria-hidden="true"></i><span id="estado-texto">conectando…</span></p>
+    <button type="button" class="boton" id="cambiar-vista" aria-pressed="false">Ver como ovillo</button>
+    <button type="button" class="boton suave" id="salir" hidden>Salir</button>
+  </header>
+
+  <!-- La consola: la vista principal -->
+  <main class="consola" id="consola">
+    <section class="p enlaces" aria-labelledby="t-enlaces">
+      <h2 id="t-enlaces"><span id="cuantos">Enlaces</span><button type="button" class="mas" id="mostrar-nuevo" aria-expanded="false" aria-controls="nuevo">+ nuevo</button></h2>
+      <form class="nuevo" id="nuevo" hidden>
+        <label for="destino">Enlace largo</label>
+        <input id="destino" type="url" required placeholder="https://…" autocomplete="off" spellcheck="false">
+        <label for="clave">Clave corta <span>(si la dejas vacía, sale una al azar)</span></label>
+        <div class="con-prefijo"><span id="prefijo">localhost:3000/</span><input id="clave" autocomplete="off" spellcheck="false" maxlength="30" placeholder="colca"></div>
+        <p class="error" id="error-nuevo" role="alert"></p>
+        <button type="submit" class="boton">Acortar</button>
+      </form>
+      <ul class="lista" id="lista" aria-label="Enlaces cortos"></ul>
+      <button type="button" class="borrar" id="borrar" disabled>Borrar…</button>
+    </section>
+
+    <section class="p vivo" aria-labelledby="t-vivo">
+      <h2 id="t-vivo"><span>Pedidos en vivo</span><span id="pedidos">—</span></h2>
+      <div class="log" id="log" tabindex="0" aria-label="Pedidos que recibe el servidor"></div>
+    </section>
+
+    <section class="p stats" aria-labelledby="t-consulta">
+      <div class="consulta">
+        <h2 id="t-consulta"><span>clics por día · node:sqlite</span></h2>
+        <pre id="consulta" tabindex="0" aria-label="La consulta de los clics por día"><code>Elige un enlace.</code></pre>
+        <p class="origenes" id="origenes"></p>
+      </div>
+      <div class="resultado">
+        <h2><span>Resultado</span><span id="resumen-clics"></span></h2>
+        <figure class="grafico" id="grafico" aria-labelledby="t-grafico">
+          <figcaption class="sr-only" id="t-grafico">Clics por día de las últimas dos semanas</figcaption>
+          <svg id="barras" role="img" aria-labelledby="t-grafico"></svg>
+        </figure>
+        <details class="tabla">
+          <summary>Ver como tabla</summary>
+          <table>
+            <thead><tr><th scope="col">día</th><th scope="col">clics</th><th scope="col">personas</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- El ovillo: la misma información, enrollada -->
+  <main class="ovillo" id="ovillo" hidden>
+    <p class="largo" id="largo"></p>
+    <div class="escena">
+      <svg class="hilo" id="hilo" viewBox="0 0 1060 380" aria-hidden="true"></svg>
+      <figure class="vista-previa" id="vista-previa">
+        <span class="previa-foto" id="previa-foto"></span>
+        <figcaption><span id="previa-sitio"></span><b id="previa-titulo"></b></figcaption>
+      </figure>
+      <p class="etiqueta"><small>tu enlace corto</small><b id="corto"></b><span id="corto-clics"></span></p>
+    </div>
+    <div class="botones">
+      <button type="button" class="boton" id="copiar">Copiar</button>
+      <button type="button" class="boton suave" id="compartir">Compartir</button>
+      <button type="button" class="boton suave" id="otra-clave">Acortar otro</button>
+      <p class="aviso" id="aviso-ovillo" role="status"></p>
+    </div>
+    <ul class="antes" id="antes" aria-label="Todos los ovillos, del tamaño de sus clics"></ul>
+  </main>
+
+  <dialog class="dialogo" id="entrar">
+    <form method="dialog" id="form-entrar">
+      <h2>Entrar al panel</h2>
+      <p>La clave está en el archivo <code>.env</code> del proyecto, en <code>CLAVE_PANEL</code>.</p>
+      <label for="clave-panel">Clave del panel</label>
+      <input id="clave-panel" type="password" required autocomplete="current-password">
+      <p class="error" id="error-entrar" role="alert"></p>
+      <button type="submit" class="boton">Entrar</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="confirmar">
+    <form method="dialog">
+      <h2 id="confirmar-titulo">¿Borrar?</h2>
+      <p>Se borran el enlace y todos sus clics. Quien lo tenga guardado va a ver «no existe».</p>
+      <div class="botones">
+        <button type="submit" class="boton peligro" value="si">Borrar</button>
+        <button type="submit" class="boton suave" value="no" autofocus>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-enlace">
+    <li><button type="button" class="en">
+      <span class="mini"></span>
+      <span class="texto"><b class="clave"></b><small class="destino"></small></span>
+      <span class="c"></span>
+    </button></li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
