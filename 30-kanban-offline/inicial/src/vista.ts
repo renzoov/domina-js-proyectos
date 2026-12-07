@@ -17,8 +17,8 @@ import type { Tablero, Tarea } from './tipos';
 // PASO 5: el detalle de una tarea
 // Al elegir una tarea, el panel de la derecha muestra todo: la foto, cuánto lleva en Haciendo,
 // quién la hace, cuándo vence y su lista. Los controles (las casillas de la lista, el botón para
-// pasarla a la fila siguiente y el selector «Mover a») llevan data-accion: main.ts los escucha
-// todos juntos, desde el panel. Sin tarea elegida, el panel muestra un resumen del tablero.
+// pasarla a la fila siguiente, el selector «Mover a», «Editar» y «Borrar») llevan data-accion:
+// main.ts los escucha todos juntos, desde el panel. Sin tarea elegida, el panel muestra un resumen del tablero.
 
 // Tu código va aquí
 

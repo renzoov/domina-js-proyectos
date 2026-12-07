@@ -64,8 +64,8 @@ export function resumen(tablero: Tablero, ahora: number): string {
 // PASO 5: el detalle de una tarea
 // Al elegir una tarea, el panel de la derecha muestra todo: la foto, cuánto lleva en Haciendo,
 // quién la hace, cuándo vence y su lista. Los controles (las casillas de la lista, el botón para
-// pasarla a la fila siguiente y el selector «Mover a») llevan data-accion: main.ts los escucha
-// todos juntos, desde el panel. Sin tarea elegida, el panel muestra un resumen del tablero.
+// pasarla a la fila siguiente, el selector «Mover a», «Editar» y «Borrar») llevan data-accion:
+// main.ts los escucha todos juntos, desde el panel. Sin tarea elegida, el panel muestra un resumen del tablero.
 import { avatar } from './componentes/chamba-tarea';
 import { PERSONAS } from './tipos';
 import { cuantosDias, diasDesde, fechaLarga, tiempoDe } from './fechas';
@@ -158,7 +158,14 @@ export function pintarDetalle(panel: HTMLElement, tablero: Tablero, tarea: Tarea
   cerrar.type = 'button';
   cerrar.dataset.accion = 'cerrar';
   acc.append(mover, cerrar);
-  pc.append(acc);
+  const otras = crear('div', 'acc otras');
+  for (const [accion, texto] of [['editar', 'Editar'], ['borrar', 'Borrar']]) {
+    const boton = crear('button', `s ${accion}`, texto);
+    boton.type = 'button';
+    boton.dataset.accion = accion;
+    otras.append(boton);
+  }
+  pc.append(acc, otras);
   panel.append(pc);
 }
 // FIN PASO 5

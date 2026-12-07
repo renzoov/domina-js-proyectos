@@ -1,6 +1,6 @@
 // Las pruebas de tablero.ts: mover tareas (paso 6) y deshacer (paso 10).
 import { describe, expect, it } from 'vitest';
-import { agregar, ErrorDeMovida, Historial, marcar, mover, posicionDe } from './tablero';
+import { agregar, borrar, editar, ErrorDeMovida, Historial, marcar, mover, posicionDe } from './tablero';
 import type { Tablero, Tarea } from './tipos';
 
 const tarea = (id: string, columna: Tarea['columna']): Tarea => ({
@@ -42,16 +42,30 @@ describe('mover', () => {
   });
 });
 
-describe('marcar, agregar y posicionDe', () => {
+describe('marcar, agregar, editar, borrar y posicionDe', () => {
   it('marcar cambia solo esa línea', () => {
     const t = ejemplo();
     t.tareas[0].lista = [{ texto: 'uno', hecho: false }, { texto: 'dos', hecho: false }];
     expect(marcar(t, 'A', 1, true).tareas[0].lista.map((i) => i.hecho)).toEqual([false, true]);
   });
   it('agregar pone la tarea nueva primera en Ideas, con el número que sigue', () => {
-    const t = agregar(ejemplo(), { titulo: 'Nueva', etiqueta: 'Bebidas', persona: 'ana' }, 100);
+    const t = agregar(ejemplo(), { titulo: 'Nueva', etiqueta: 'Bebidas', persona: 'ana', vence: null }, 100);
     expect(de(t, 'ideas')[0]).toBe('A-010');
     expect(t.siguiente).toBe(11);
+  });
+  it('editar cambia los datos de esa tarea y deja todo lo demás', () => {
+    const antes = ejemplo();
+    const t = editar(antes, 'C', { titulo: 'Bien escrito', etiqueta: 'Diseño', persona: 'diego', vence: '2026-12-10' });
+    const c = t.tareas.find((x) => x.id === 'C')!;
+    expect([c.titulo, c.etiqueta, c.persona, c.vence, c.columna]).toEqual(['Bien escrito', 'Diseño', 'diego', '2026-12-10', 'hacer']);
+    expect(antes.tareas.find((x) => x.id === 'C')!.titulo).toBe('C');
+  });
+  it('borrar saca la tarea, sin tocar el tablero que recibe ni el número que sigue', () => {
+    const antes = ejemplo();
+    const t = borrar(antes, 'B');
+    expect(de(t, 'ideas')).toEqual(['A']);
+    expect(t.siguiente).toBe(10);
+    expect(de(antes, 'ideas')).toEqual(['A', 'B']);
   });
   it('posicionDe cuenta dentro de la fila', () => {
     expect(posicionDe(ejemplo(), 'E')).toBe(1);

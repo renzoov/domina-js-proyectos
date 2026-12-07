@@ -8,6 +8,7 @@ import type { ColumnaId, Tablero, Tarea } from './tipos';
 // solo las tareas de esa columna). structuredClone copia el tablero entero, así el de antes queda
 // intacto. Si la tarea cambia de columna, movidaEn vuelve a ahora: sus días en Haciendo empiezan de cero.
 // La fila Haciendo tiene un límite: si ya está llena, mover lanza un error con el motivo.
+// editar y borrar siguen la misma regla: copian, cambian la copia y la devuelven.
 import { COLUMNAS } from './tipos';
 
 export class ErrorDeMovida extends Error {}
@@ -42,7 +43,7 @@ export function marcar(tablero: Tablero, id: string, item: number, hecho: boolea
 }
 
 /** Lo que se pide al crear una tarea */
-export type Nueva = Pick<Tarea, 'titulo' | 'etiqueta' | 'persona'>;
+export type Nueva = Pick<Tarea, 'titulo' | 'etiqueta' | 'persona' | 'vence'>;
 
 /** Agrega una tarea al principio de Ideas, con el número que sigue */
 export function agregar(tablero: Tablero, datos: Nueva, ahora: number): Tablero {
@@ -50,7 +51,22 @@ export function agregar(tablero: Tablero, datos: Nueva, ahora: number): Tablero 
   const prefijo = nuevo.tareas[0]?.id.split('-')[0] ?? 'CH';
   const id = `${prefijo}-${String(nuevo.siguiente).padStart(3, '0')}`;
   nuevo.siguiente++;
-  nuevo.tareas.unshift({ id, ...datos, columna: 'ideas', foto: null, lista: [], vence: null, movidaEn: ahora });
+  nuevo.tareas.unshift({ id, ...datos, columna: 'ideas', foto: null, lista: [], movidaEn: ahora });
+  return nuevo;
+}
+
+/** Cambia el título, la etiqueta, la persona y el vencimiento de una tarea */
+export function editar(tablero: Tablero, id: string, datos: Nueva): Tablero {
+  const nuevo = structuredClone(tablero);
+  const tarea = nuevo.tareas.find((t) => t.id === id);
+  if (tarea) Object.assign(tarea, datos);
+  return nuevo;
+}
+
+/** Saca una tarea del tablero. Su número no se vuelve a usar: siguiente no cambia */
+export function borrar(tablero: Tablero, id: string): Tablero {
+  const nuevo = structuredClone(tablero);
+  nuevo.tareas = nuevo.tareas.filter((t) => t.id !== id);
   return nuevo;
 }
 

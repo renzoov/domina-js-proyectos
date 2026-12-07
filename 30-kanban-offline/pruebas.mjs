@@ -108,6 +108,38 @@ export const pruebas = [
     })()`,
   },
   {
+    paso: 6,
+    que: 'una tarea nueva se puede corregir con «Editar» (el mismo diálogo), y «Borrar» pide un segundo clic',
+    codigo: `(async () => {
+      const form = document.getElementById('form-nueva');
+      const enviar = document.getElementById('enviar-nueva');
+      document.getElementById('nueva').click();
+      form.titulo.value = 'Comprar vasos mal escrito';
+      form.requestSubmit(enviar);
+      ${esperarHasta(`${fila('ideas')}[0] === 'CH-024'`)}
+      ${tarjeta('CH-024')}.click();
+      ${esperarHasta("document.querySelector('#panel [data-accion=editar]')")}
+      document.querySelector('#panel [data-accion=editar]').click();
+      const abierto = document.getElementById('dialogo-nueva').open && form.titulo.value === 'Comprar vasos mal escrito'
+        && document.getElementById('dn-t').textContent === 'Editar CH-024' && enviar.textContent === 'Guardar cambios';
+      form.titulo.value = 'Comprar vasos';
+      form.vence.value = '2026-12-11';
+      form.requestSubmit(enviar);
+      ${esperarHasta("document.querySelector('#panel h2')?.textContent === 'Comprar vasos'")}
+      const editada = ${tarjeta('CH-024')}.querySelector('.titulo').textContent === 'Comprar vasos'
+        && document.querySelector('#panel .dl').textContent.includes('11 de diciembre')
+        && ${fila('ideas')}[0] === 'CH-024';
+      const borrar = () => document.querySelector('#panel [data-accion=borrar]');
+      borrar().click();
+      const pregunta = ${tarjeta('CH-024')} !== null && borrar().classList.contains('seguro');
+      borrar().click();
+      ${esperarHasta(`!${fila('ideas')}.includes('CH-024')`)}
+      return abierto && editada && pregunta && !${fila('ideas')}.includes('CH-024')
+        && document.getElementById('aviso').textContent === 'Borraste «Comprar vasos»'
+        && document.getElementById('resumen').textContent.startsWith('19 tareas');
+    })()`,
+  },
+  {
     paso: 7,
     que: 'cada cambio queda guardado en IndexedDB',
     codigo: `(async () => {

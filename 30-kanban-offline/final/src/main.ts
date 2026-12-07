@@ -8,8 +8,8 @@ import type { Tablero } from './tipos';
 import { tablerosDeEjemplo } from './semilla';
 import { pintarFilas, pintarPestanas, resumen } from './vista';
 import { pintarDetalle } from './vista'; // PASO 5
-import { agregar, ErrorDeMovida, marcar, mover, posicionDe } from './tablero'; // PASO 6
-import { COLUMNAS, type ColumnaId, type Etiqueta, type PersonaId } from './tipos'; // PASO 6
+import { agregar, borrar, editar, ErrorDeMovida, marcar, mover, posicionDe, type Nueva } from './tablero'; // PASO 6
+import { COLUMNAS, type ColumnaId, type Etiqueta, type PersonaId, type Tarea } from './tipos'; // PASO 6
 import { guardarTablero, leerTableros } from './almacen'; // PASO 7
 import { activarArrastre } from './arrastre'; // PASO 8
 import { activarTeclado } from './arrastre'; // PASO 9
@@ -99,6 +99,8 @@ $('panel').addEventListener('click', (e) => { // PASO 5
   const orden = COLUMNAS.map((c) => c.id); // PASO 6
   const columna = tablero().tareas.find((t) => t.id === id)?.columna; // PASO 6
   if (boton.dataset.accion === 'avanzar' && columna) moverTarea(id, orden[orden.indexOf(columna) + 1], Infinity); // PASO 6
+  if (boton.dataset.accion === 'editar') abrirFormulario(tablero().tareas.find((t) => t.id === id)); // PASO 6
+  if (boton.dataset.accion === 'borrar') borrarTarea(id, boton); // PASO 6
 }); // PASO 5
 
 // Un aviso que aparece abajo unos segundos (y el lector de pantalla lo lee: role="status") // PASO 6
@@ -143,17 +145,60 @@ $('panel').addEventListener('change', (e) => { // PASO 6
   if (control.dataset.accion === 'mover') moverTarea(seleccion, control.value as ColumnaId, Infinity); // PASO 6
 }); // PASO 6
 
+// Borrar pregunta en el mismo botón: el primer clic lo pone en rojo («Sí, borrarla»), el segundo borra // PASO 6
+function borrarTarea(id: string, boton: HTMLElement): void { // PASO 6
+  if (!boton.classList.contains('seguro')) { // PASO 6
+    boton.classList.add('seguro'); // PASO 6
+    boton.textContent = 'Sí, borrarla'; // PASO 6
+    return; // PASO 6
+  } // PASO 6
+  // La tarjeta de al lado se queda con el foco, para seguir con el teclado donde estabas // PASO 6
+  const tarjeta = filas.querySelector<HTMLElement>(`chamba-tarea[data-id="${CSS.escape(id)}"]`); // PASO 6
+  const vecina = (tarjeta?.nextElementSibling ?? tarjeta?.previousElementSibling) as HTMLElement | null; // PASO 6
+  const titulo = tablero().tareas.find((t) => t.id === id)?.titulo; // PASO 6
+  seleccion = null; // PASO 6
+  cambiar(borrar(tablero(), id)); // PASO 6
+  avisar(`Borraste «${titulo}»`); // PASO 6
+  const foco = vecina?.dataset.id && filas.querySelector<HTMLElement>(`[data-id="${CSS.escape(vecina.dataset.id)}"]`); // PASO 6
+  (foco || buscar).focus(); // PASO 6
+} // PASO 6
+
+// El mismo diálogo sirve para crear una tarea y para editarla: editando dice cuál // PASO 6
 const dialogo = $<HTMLDialogElement>('dialogo-nueva'); // PASO 6
-$('nueva').addEventListener('click', () => dialogo.showModal()); // PASO 6
+const form = $<HTMLFormElement>('form-nueva'); // PASO 6
+let editando: string | null = null; // PASO 6
+function abrirFormulario(tarea?: Tarea): void { // PASO 6
+  editando = tarea?.id ?? null; // PASO 6
+  form.reset(); // PASO 6
+  $('dn-t').textContent = tarea ? `Editar ${tarea.id}` : 'Nueva tarea'; // PASO 6
+  $('enviar-nueva').textContent = tarea ? 'Guardar cambios' : 'Agregar a Ideas'; // PASO 6
+  if (tarea) { // PASO 6
+    const campo = (nombre: string) => form.elements.namedItem(nombre) as HTMLInputElement | HTMLSelectElement; // PASO 6
+    campo('titulo').value = tarea.titulo; // PASO 6
+    campo('etiqueta').value = tarea.etiqueta; // PASO 6
+    campo('persona').value = tarea.persona ?? ''; // PASO 6
+    campo('vence').value = tarea.vence ?? ''; // PASO 6
+  } // PASO 6
+  dialogo.showModal(); // PASO 6
+} // PASO 6
+$('nueva').addEventListener('click', () => abrirFormulario()); // PASO 6
 $('cancelar-nueva').addEventListener('click', () => dialogo.close()); // PASO 6
-$<HTMLFormElement>('form-nueva').addEventListener('submit', (e) => { // PASO 6
-  const form = e.target as HTMLFormElement; // PASO 6
+// Al cerrar, el foco vuelve al botón que abrió el diálogo; si era «Editar», pintar() lo reemplazó // PASO 6
+dialogo.addEventListener('close', () => { // PASO 6
+  if (editando) $('panel').querySelector<HTMLElement>('[data-accion="editar"]')?.focus(); // PASO 6
+}); // PASO 6
+form.addEventListener('submit', (e) => { // PASO 6
   const datos = new FormData(form); // PASO 6
   const titulo = String(datos.get('titulo')).trim(); // PASO 6
   if (!titulo) return e.preventDefault(); // PASO 6
-  const persona = (datos.get('persona') || null) as PersonaId | null; // PASO 6
-  cambiar(agregar(tablero(), { titulo, etiqueta: datos.get('etiqueta') as Etiqueta, persona }, Date.now())); // PASO 6
-  form.reset(); // PASO 6
+  const nueva: Nueva = { // PASO 6
+    titulo, // PASO 6
+    etiqueta: datos.get('etiqueta') as Etiqueta, // PASO 6
+    persona: (datos.get('persona') || null) as PersonaId | null, // PASO 6
+    vence: String(datos.get('vence')) || null, // PASO 6
+  }; // PASO 6
+  if (editando) cambiar(editar(tablero(), editando, nueva)); // PASO 6
+  else cambiar(agregar(tablero(), nueva, Date.now())); // PASO 6
 }); // PASO 6
 
 async function guardar(t: Tablero): Promise<void> { // PASO 7

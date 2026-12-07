@@ -190,6 +190,10 @@ chamba-tarea.chip .ok { color: var(--verde); font-weight: 700; }
 .mover select { flex: 1; }
 .acc .s { flex: 0 0 auto; padding: 11px 18px; }
 .mover select { background: var(--borde); border: 0; border-radius: 8px; padding: 10px 10px; color: var(--texto); }
+.acc.otras { margin-top: 0; }
+.acc.otras .s { flex: 1; }
+.acc .borrar { color: #ff9a9a; }
+.acc .borrar.seguro { background: var(--rojo); color: #1f0505; }
 .vacio h2 { margin-top: 6px; }
 .vacio .cuando { color: var(--ambar); font: 600 14px var(--mono); }
 .vacio .ayuda { color: var(--suave); font-size: 14px; line-height: 1.5; border-top: 1px solid var(--linea); padding-top: 14px; }
@@ -220,6 +224,8 @@ chamba-tarea.chip .ok { color: var(--verde); font-weight: 700; }
 .dialogo h2 { font: 700 26px var(--cond); }
 .dialogo label { display: flex; flex-direction: column; gap: 6px; color: var(--suave); font-size: 14px; }
 .dialogo input, .dialogo select { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; color: var(--texto); }
+.dialogo small { color: var(--tenue); }
+.dialogo .acc .p { flex: 2 1 auto; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 /* ── Pantallas chicas: el detalle se vuelve una hoja que sube ─── */

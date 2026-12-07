@@ -8,6 +8,7 @@ import type { ColumnaId, Tablero, Tarea } from './tipos';
 // solo las tareas de esa columna). structuredClone copia el tablero entero, así el de antes queda
 // intacto. Si la tarea cambia de columna, movidaEn vuelve a ahora: sus días en Haciendo empiezan de cero.
 // La fila Haciendo tiene un límite: si ya está llena, mover lanza un error con el motivo.
+// editar y borrar siguen la misma regla: copian, cambian la copia y la devuelven.
 
 // Tu código va aquí
 
