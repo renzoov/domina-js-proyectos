@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explorador de ciudades</title>
+    <meta name="description" content="Un mapa donde «barselona» encuentra Barcelona, y tus ciudades favoritas quedan guardadas." />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-BjoqydLr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cr9rSPjV.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="mapa" role="region" aria-label="Mapa"></div>
+
+      <header class="marca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        <h1>Explorador de ciudades</h1>
+      </header>
+
+      <div class="arriba">
+        <form class="buscador" role="search">
+          <label class="oculto" for="buscar">Buscar una ciudad</label>
+          <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input id="buscar" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados"
+            autocomplete="off" spellcheck="false" placeholder="Escribe una ciudad, aunque sea con errores" />
+        </form>
+        <ul id="resultados" role="listbox" aria-label="Ciudades que se parecen" hidden></ul>
+
+        <article id="ficha" hidden aria-labelledby="ficha-nombre">
+          <div>
+            <h2 id="ficha-nombre"></h2>
+            <p id="ficha-datos"></p>
+          </div>
+          <button id="guardar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z" /></svg> Guardar</button>
+        </article>
+        <p id="nota" aria-live="polite"></p>
+      </div>
+
+      <section class="guardadas" aria-labelledby="t-guardadas">
+        <h2 id="t-guardadas"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5" /><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" /></svg>Guardadas</h2>
+        <ul id="favoritas"></ul>
+        <p id="sin-favoritas" hidden>Todavía no hay ninguna: elige una ciudad y toca «Guardar».</p>
+      </section>
+
+      <section class="capo" aria-labelledby="t-capo">
+        <h2 id="t-capo">Bajo el capó</h2>
+        <dl>
+          <div>
+            <dt>Fuse.js</dt>
+            <dd><code id="capo-fuse-codigo">fuse.search(…)</code><span id="capo-fuse-dato">Escribe algo arriba.</span></dd>
+          </div>
+          <div>
+            <dt>idb</dt>
+            <dd><code id="capo-idb-codigo">db.getAllFromIndex(…)</code><span id="capo-idb-dato">Todavía nada.</span></dd>
+          </div>
+        </dl>
+        <fieldset id="tolerancia">
+          <legend>Tolerancia</legend>
+          <label><input type="radio" name="tolerancia" id="tol-estricta" value="estricta" /> Poco <small>0,1</small></label>
+          <label><input type="radio" name="tolerancia" id="tol-normal" value="normal" checked /> Algo <small>0,4</small></label>
+          <label><input type="radio" name="tolerancia" id="tol-generosa" value="generosa" /> Mucho <small>0,6</small></label>
+        </fieldset>
+      </section>
+    </div>
+  </body>
+</html>
