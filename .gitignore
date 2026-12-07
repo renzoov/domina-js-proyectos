@@ -10,6 +10,10 @@ Thumbs.db
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
+
+# El cliente que arma `prisma generate` (Librerías 8): cada uno lo genera en su computadora
+generado/
 
 # Lo que arma el comando del blog (29) al correr
 sitio/

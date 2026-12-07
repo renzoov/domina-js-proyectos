@@ -1,0 +1,29 @@
+{
+  "name": "biblioteca-de-prestamos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "La Biblioteca del Barrio: libros, socios y préstamos en SQLite con Prisma y sus migraciones, contraseñas con bcrypt y sesiones",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch servidor.js",
+    "start": "node servidor.js",
+    "studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcrypt": "6.0.0",
+    "better-sqlite3": "12.11.1",
+    "express": "5.3.0",
+    "prisma": "7.10.1"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "bcrypt@6.0.0": true
+  }
+}

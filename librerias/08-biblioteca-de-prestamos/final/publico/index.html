@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El esquema vivo · Biblioteca del Barrio</title>
+  <meta name="description" content="La Biblioteca del Barrio con Prisma: el esquema, las tablas de la base, las migraciones y la app de préstamos, a la vez.">
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="cabeza">
+    <h1>El esquema <span>vivo</span></h1>
+    <p><code>schema.prisma</code> describe las tablas; cada migración cambia la base sin perder lo que había, y la app de la derecha usa lo que existe en cada momento.</p>
+    <p class="caido" id="caido" role="alert" hidden>El servidor no contesta. ¿Está corriendo <code>npm run dev</code>?</p>
+  </header>
+
+  <main class="mesa">
+    <section class="panel esquema" aria-labelledby="esquema-t">
+      <h2 id="esquema-t">prisma/schema.prisma</h2>
+      <pre class="cod" id="esquema">…</pre>
+      <p class="leyenda" id="leyenda-esquema" hidden><span class="marca"></span> en el esquema, pero todavía no en la base: falta migrar</p>
+    </section>
+
+    <div class="centro">
+      <section class="er" aria-labelledby="er-t">
+        <h2 id="er-t">biblioteca.db · las tablas de verdad</h2>
+        <div class="lienzo" id="lienzo">
+          <svg class="lineas" id="lineas" aria-hidden="true"></svg>
+          <p class="vacio" id="sin-tablas">La base todavía no tiene tablas.</p>
+        </div>
+      </section>
+
+      <section class="panel corrio" aria-labelledby="corrio-t">
+        <h2 id="corrio-t">Lo que corrió · Prisma → SQL</h2>
+        <p class="que" id="corrio-que">Usa la app: aquí aparece cada consulta que Prisma le mandó a SQLite.</p>
+        <ol class="consultas" id="consultas"></ol>
+      </section>
+    </div>
+
+    <section class="app" aria-labelledby="app-t">
+      <header>
+        <div>
+          <h2 id="app-t">Préstamos</h2>
+          <small>Biblioteca del Barrio · Barranco</small>
+        </div>
+        <span class="sin-cuentas" id="sin-cuentas">(sin cuentas todavía)</span>
+      </header>
+      <div class="app-cuerpo">
+        <div class="cuenta" id="cuenta"></div>
+        <p class="aviso" id="aviso" role="status"></p>
+        <div id="mios-caja" hidden>
+          <h3>Mis préstamos <small id="mios-n"></small></h3>
+          <ul class="filas" id="mios"></ul>
+        </div>
+        <h3>Catálogo <small id="catalogo-n"></small></h3>
+        <ul class="filas" id="catalogo"></ul>
+      </div>
+    </section>
+
+    <section class="panel mig" aria-labelledby="mig-t">
+      <h2 id="mig-t">prisma/migrations · <code>npx prisma migrate dev</code></h2>
+      <ol class="pista" id="migraciones"></ol>
+      <pre class="cod sql" id="sql" hidden></pre>
+    </section>
+  </main>
+</body>
+</html>

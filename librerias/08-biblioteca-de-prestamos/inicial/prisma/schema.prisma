@@ -1,0 +1,43 @@
+// schema.prisma: las tablas de la biblioteca, escritas como modelos. Prisma lee este archivo para dos cosas:
+//   - `npx prisma migrate dev --name algo` compara el esquema con la base y escribe una migración (el SQL
+//     que la pone al día) en prisma/migrations/, y la aplica;
+//   - `npx prisma generate` arma el cliente en generado/: prisma.libro.findMany() y compañía.
+// El generator y el datasource ya están: el cliente va en generado/ y la base es SQLite (la dirección
+// del archivo está en prisma.config.js).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generado"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// PASO 2: Las tablas: socios, libros y préstamos
+// Cada model es una tabla y cada línea, una columna: nombre, tipo y atributos.
+//   - @id es la clave; @default(autoincrement()) la numera sola; @unique no deja repetir (un correo, un socio).
+//   - String? con «?»: puede quedar vacío (null). devuelto es null mientras el libro está afuera.
+//   - Una relación son dos cosas: la columna (socioId, un número) y el campo para navegar (socio), con
+//     @relation diciendo qué columna apunta a qué. Del otro lado, prestamos Prestamo[]: los de ese socio.
+// Las columnas clave, sesiones, vence y renovaciones no van todavía: llegan con las migraciones de los
+// pasos 5, 8 y 9.
+// Al terminar, en la terminal: npx prisma migrate dev --name init (crea la migración y la aplica) y
+// npx prisma generate (arma el cliente con estos modelos).
+
+// Tu código va aquí
+
+// FIN PASO 2
+
+
+// PASO 5: La migración de las sesiones
+// Una sesión es una fila: un id al azar (el que va en la cookie), de quién es y hasta cuándo vale.
+// onDelete: Cascade: si se borra el socio, se borran sus sesiones. Además del modelo, agrega en Socio
+// dos líneas: clave (el hash de bcrypt, nunca la contraseña) y sus sesiones.
+// clave es String?: los socios que ya están no tienen una todavía, y una columna obligatoria no se
+// puede agregar a una tabla con filas sin decir qué poner en ellas. La semilla se las pone (paso 6).
+// Después: npx prisma migrate dev --name sesiones y npx prisma generate.
+
+// Tu código va aquí
+
+// FIN PASO 5
