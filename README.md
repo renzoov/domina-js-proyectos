@@ -51,6 +51,7 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 | 2 | [Notas en Markdown seguras](librerias/02-notas-markdown/) | marked, DOMPurify | [Guía](https://domina-js.pages.dev/librerias/notas-markdown) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/02-notas-markdown/final/) |
 | 3 | [Planificador del día animado](librerias/03-planificador-animado/) | SortableJS, GSAP | [Guía](https://domina-js.pages.dev/librerias/planificador-animado) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/03-planificador-animado/final/) |
 | 4 | [Explorador de ciudades](librerias/04-explorador-de-ciudades/) | Leaflet, Fuse.js, idb | [Guía](https://domina-js.pages.dev/librerias/explorador-de-ciudades) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/04-explorador-de-ciudades/final/) |
+| 5 | [Panel del clima](librerias/05-panel-del-clima/) | axios, Chart.js | [Guía](https://domina-js.pages.dev/librerias/panel-del-clima) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/05-panel-del-clima/final/) |
 
 ## Qué hay en cada carpeta
 

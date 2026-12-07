@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>¿Llevo paraguas? · Panel del clima</title>
+    <meta name="description" content="El pronóstico de lluvia de la semana en gráficos de Chart.js, pedido a Open-Meteo con axios o con fetch." />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#04151a" />
+    <script type="module" crossorigin src="./assets/index-DyhfuwHl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BcPFDB2F.css">
+  </head>
+  <body>
+    <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+
+    <main class="panel" id="panel">
+      <section class="izq" aria-labelledby="pregunta">
+        <p class="sup">
+          <label for="ciudad" class="oculto">Ciudad</label>
+          <select id="ciudad"></select>
+          <span>· esta semana</span>
+        </p>
+        <h1 id="pregunta">¿Llevo <em>paraguas</em>?</h1>
+        <p class="respuesta" id="respuesta" aria-live="polite"></p>
+        <ol class="dias" id="dias" aria-label="Probabilidad de lluvia de cada día"></ol>
+
+        <section class="peticion" aria-labelledby="t-peticion">
+          <div class="pet-cab">
+            <h2 id="t-peticion">Cómo se pidió</h2>
+            <fieldset class="via" id="via">
+              <legend class="oculto">Pedir con</legend>
+              <input type="radio" name="via" id="via-fetch" value="fetch" /><label for="via-fetch">fetch</label>
+              <input type="radio" name="via" id="via-axios" value="axios" checked /><label for="via-axios">axios</label>
+            </fieldset>
+          </div>
+          <code id="pet-codigo"></code>
+          <p class="pet-linea"><span id="pet-dato"></span> <a id="pet-url" target="_blank" rel="noopener"></a></p>
+          <label class="ensayo">
+            <span>Ensayar un error</span>
+            <select id="ensayo">
+              <option value="ninguno">Ninguno: todo bien</option>
+              <option value="dias">Pedir 30 días (el máximo es 16)</option>
+              <option value="tiempo">Esperar solo 1 milisegundo</option>
+            </select>
+          </label>
+        </section>
+      </section>
+
+      <section class="der" aria-label="Gráficos">
+        <article class="tarjeta">
+          <h2><span id="t-principal">Cusco</span> <span class="sub">probabilidad y milímetros de lluvia</span></h2>
+          <div class="lienzo"><canvas id="g-principal" role="img" aria-label="Cargando el pronóstico…"></canvas></div>
+          <div class="aviso" id="aviso-principal" role="alert" hidden>
+            <p></p>
+            <button type="button" class="reintentar">Reintentar</button>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <h2><label for="comparar">Comparar con</label> <select id="comparar"></select></h2>
+          <div class="lienzo"><canvas id="g-comparar" role="img" aria-label="Cargando el pronóstico…"></canvas></div>
+          <div class="aviso" id="aviso-comparar" role="alert" hidden>
+            <p></p>
+            <button type="button" class="reintentar">Reintentar</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="creditos">Datos: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</footer>
+
+  </body>
+</html>
