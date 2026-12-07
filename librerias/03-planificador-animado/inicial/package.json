@@ -1,0 +1,30 @@
+{
+  "name": "planificador",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Un planificador del día: las tareas se arrastran entre mañana, tarde y noche con SortableJS, y un reloj de 24 horas se mueve con GSAP",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "tipos": "tsc --noEmit",
+    "revisar": "npm run tipos && npm run lint && npm test"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "sortablejs": "1.15.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/sortablejs": "1.15.9",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
