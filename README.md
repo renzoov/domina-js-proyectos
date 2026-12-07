@@ -41,6 +41,14 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 
 Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
+## Librerías
+
+Después de los 30, 10 proyectos con las librerías más usadas para hacer aplicaciones. Están en la carpeta [`librerias/`](librerias/), y se instalan con `npm install`. La lista completa está en [domina-js.pages.dev/librerias](https://domina-js.pages.dev/librerias).
+
+| N.º | Proyecto | Librerías | Guía | Demo |
+| --- | --- | --- | --- | --- |
+| 1 | [Importador de contactos](librerias/01-importador-de-contactos/) | Papa Parse, Zod, uuid | [Guía](https://domina-js.pages.dev/librerias/importador-de-contactos) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/01-importador-de-contactos/final/) |
+
 ## Qué hay en cada carpeta
 
 ```text
