@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El doble · Pruebas sin internet</title>
+    <meta name="description" content="El panel del clima, con MSW contestando en lugar de Open-Meteo: respuesta normal, errores, lentitud y datos vacíos." />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <script type="module" crossorigin src="./assets/index-DFY8xSLC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ctqy4u1m.css">
+  </head>
+  <body>
+    <header class="cabeza">
+      <h1>El doble</h1>
+      <p>El panel no sabe que Open-Meteo no le contesta: le contesta MSW, con el escenario que elijas.</p>
+    </header>
+
+    <main class="escena">
+      <section class="panel" id="panel" aria-label="Panel del clima"></section>
+
+      <div class="camino" aria-hidden="true">
+        <div class="destino real">
+          <small>la de verdad</small>
+          <b>api.open-meteo.com</b>
+          <em id="a-internet">0 pedidos</em>
+        </div>
+        <i class="tope"></i>
+        <i class="paquete" id="paquete"></i>
+        <div class="destino msw">
+          <small>contesta en su lugar</small>
+          <b>MSW · tu handler</b>
+        </div>
+      </div>
+
+      <aside class="lado">
+        <h2 id="t-escenarios">Escenarios</h2>
+        <ul class="escenarios" id="escenarios" aria-labelledby="t-escenarios"></ul>
+
+        <figure class="codigo">
+          <figcaption>src/mocks/handlers.ts</figcaption>
+          <pre id="codigo"><code></code></pre>
+        </figure>
+
+        <section class="registro" aria-labelledby="t-registro">
+          <h2 id="t-registro">Lo que vio MSW</h2>
+          <p class="cuenta" id="cuenta">Pedidos a Open-Meteo que salieron a internet: 0</p>
+          <ol id="registro"></ol>
+        </section>
+      </aside>
+    </main>
+
+  </body>
+</html>

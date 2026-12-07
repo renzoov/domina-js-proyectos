@@ -1,0 +1,39 @@
+{
+  "latitude": -13.532513,
+  "longitude": -71.95053,
+  "timezone": "America/Lima",
+  "daily_units": {
+    "time": "iso8601",
+    "precipitation_probability_max": "%",
+    "precipitation_sum": "mm"
+  },
+  "daily": {
+    "time": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "precipitation_probability_max": [
+      100,
+      100,
+      51,
+      69,
+      69,
+      63,
+      51
+    ],
+    "precipitation_sum": [
+      11.1,
+      5.8,
+      2.3,
+      3.0,
+      5.7,
+      1.5,
+      4.0
+    ]
+  }
+}
