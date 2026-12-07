@@ -1,0 +1,30 @@
+{
+  "name": "notas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Una libreta de notas en Markdown que se ven como página en la compu y en el teléfono, convertidas con marked y limpiadas con DOMPurify",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "tipos": "tsc --noEmit",
+    "revisar": "npm run tipos && npm run lint && npm test"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "marked": "18.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

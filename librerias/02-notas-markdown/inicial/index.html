@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas · Markdown seguro</title>
+  <meta name="description" content="Una libreta de notas en Markdown: cada nota se ve como página en la compu y en el teléfono, convertida con marked y limpiada con DOMPurify.">
+  <meta name="theme-color" content="#0e1420">
+  <link rel="icon" href="./icono.svg" type="image/svg+xml">
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="escribir" aria-label="Escribir">
+      <header class="cab">
+        <p class="marca"><i aria-hidden="true">#</i>Notas</p>
+        <button class="nueva" id="nueva" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Nueva nota
+        </button>
+      </header>
+
+      <nav aria-label="Tus notas">
+        <ul class="notas" id="notas"></ul>
+      </nav>
+
+      <div class="editor">
+        <div class="rotulo">
+          <label for="texto">Markdown</label>
+          <button class="borrar" id="borrar" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            Borrar nota
+          </button>
+        </div>
+        <div class="campo">
+          <pre class="resaltado" id="resaltado" aria-hidden="true"></pre>
+          <textarea id="texto" spellcheck="false" autocomplete="off" placeholder="# Escribe aquí tu nota"></textarea>
+        </div>
+      </div>
+
+      <div class="informe" id="informe" aria-live="polite"></div>
+    </section>
+
+    <main class="ver" aria-label="Así se ve la nota">
+      <div class="modos" id="modos" role="group" aria-label="Cómo se arma la página">
+        <button type="button" data-modo="seguro" aria-pressed="true"><i class="pto seguro" aria-hidden="true"></i>marked + DOMPurify</button>
+        <button type="button" data-modo="marked" aria-pressed="false"><i class="pto marked" aria-hidden="true"></i>Solo marked</button>
+        <button type="button" data-modo="propio" aria-pressed="false"><i class="pto propio" aria-hidden="true"></i>Tu parser del 18</button>
+      </div>
+
+      <div class="mesa">
+        <figure class="compu">
+          <figcaption>en la compu</figcaption>
+          <div class="laptop">
+            <div class="barra">
+              <span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="direccion"><span class="sr-only">Dirección: </span>notas.local/<b id="direccion"></b></span>
+              <button class="ver-codigo" id="ver-codigo" type="button" aria-pressed="false">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+                Ver el código
+              </button>
+            </div>
+            <div class="pantalla">
+              <article class="pagina" id="pagina-compu" aria-label="La nota, en la compu"></article>
+              <pre class="codigo" id="codigo" hidden tabindex="0" aria-label="El HTML que llegó a la página"></pre>
+            </div>
+          </div>
+          <div class="base" aria-hidden="true"></div>
+        </figure>
+
+        <figure class="tele">
+          <figcaption>en el teléfono</figcaption>
+          <div class="telefono">
+            <div class="pantalla">
+              <article class="pagina" id="pagina-tele" aria-label="La nota, en el teléfono"></article>
+            </div>
+          </div>
+        </figure>
+
+        <div class="robo" id="robo" role="alert" hidden>
+          <p class="robo-t">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></svg>
+            Corrió código que venía escondido en la nota
+          </p>
+          <p>Leyó tu cookie, <code id="robo-cookie"></code>. Un atacante la mandaría a su servidor y entraría a tu cuenta, sin tu clave.</p>
+          <p class="robo-veces" id="robo-veces"></p>
+          <div class="robo-botones">
+            <button class="proteger" id="proteger" type="button">Volver a marked + DOMPurify</button>
+            <button class="cerrar-robo" id="cerrar-robo" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="aviso-flot" id="aviso" role="status">
+    <span id="aviso-texto"></span>
+    <button id="deshacer" type="button" hidden>Deshacer</button>
+  </div>
+</body>
+</html>

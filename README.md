@@ -48,6 +48,7 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 | N.º | Proyecto | Librerías | Guía | Demo |
 | --- | --- | --- | --- | --- |
 | 1 | [Importador de contactos](librerias/01-importador-de-contactos/) | Papa Parse, Zod, uuid | [Guía](https://domina-js.pages.dev/librerias/importador-de-contactos) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/01-importador-de-contactos/final/) |
+| 2 | [Notas en Markdown seguras](librerias/02-notas-markdown/) | marked, DOMPurify | [Guía](https://domina-js.pages.dev/librerias/notas-markdown) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/02-notas-markdown/final/) |
 
 ## Qué hay en cada carpeta
 
