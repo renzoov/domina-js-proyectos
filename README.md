@@ -53,6 +53,7 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 | 4 | [Explorador de ciudades](librerias/04-explorador-de-ciudades/) | Leaflet, Fuse.js, idb | [Guía](https://domina-js.pages.dev/librerias/explorador-de-ciudades) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/04-explorador-de-ciudades/final/) |
 | 5 | [Panel del clima](librerias/05-panel-del-clima/) | axios, Chart.js | [Guía](https://domina-js.pages.dev/librerias/panel-del-clima) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/05-panel-del-clima/final/) |
 | 6 | [Pruebas sin internet](librerias/06-pruebas-sin-internet/) | MSW | [Guía](https://domina-js.pages.dev/librerias/pruebas-sin-internet) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/06-pruebas-sin-internet/final/) |
+| 7 | [Chat con salas](librerias/07-chat-con-salas/) | ws, Socket.IO, Zod, pino, Express | [Guía](https://domina-js.pages.dev/librerias/chat-con-salas) | Corre en tu computadora (Node) |
 
 ## Qué hay en cada carpeta
 

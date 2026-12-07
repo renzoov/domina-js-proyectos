@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entre dos · chat con salas</title>
+  <meta name="description" content="Un chat en tiempo real con salas: lo que Ana escribe viaja al servidor, Zod lo revisa y el servidor lo reparte a la sala.">
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="cabeza">
+    <h1>Entre dos</h1>
+    <p>lo que Ana escribe viaja al servidor, Zod lo revisa y el servidor lo reparte a la sala</p>
+    <div class="transporte" role="radiogroup" aria-label="Cómo se conectan las pestañas">
+      <button type="button" role="radio" data-con="ws" aria-checked="true">ws <small>a mano</small></button>
+      <button type="button" role="radio" data-con="io" aria-checked="false">Socket.IO</button>
+    </div>
+    <p class="aviso-io" id="aviso-io" hidden></p>
+  </header>
+
+  <main class="mesa">
+    <section class="panel" id="ana" data-nombre="Ana" aria-label="La pestaña de Ana"></section>
+
+    <div class="centro">
+      <section class="srv" aria-labelledby="srv-titulo">
+        <h2 id="srv-titulo">El servidor</h2>
+        <p class="srv-que">recibe cada mensaje, lo revisa con Zod y lo manda a todos los que están en la misma sala</p>
+        <div class="srv-caja" id="srv-caja">
+          <b>servidor.js</b>
+          <code id="srv-codigo">new WebSocketServer({ noServer: true })</code>
+          <ul class="srv-salas" id="srv-salas" aria-label="Quién está en cada sala"></ul>
+          <div class="ultimo">
+            <small>último paquete</small>
+            <code id="ultimo">todavía nada</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="zod" aria-labelledby="zod-titulo">
+        <h2 id="zod-titulo">Zod · Mensaje.safeParse()</h2>
+<pre class="codigo"><span class="k">const</span> <span class="v">Mensaje</span> = z.<span class="f">object</span>({
+  sala: z.<span class="f">enum</span>(<span class="v">SALAS</span>),
+  texto: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>).<span class="f">max</span>(<span class="n">500</span>),
+});</pre>
+        <ul class="problemas" id="problemas" aria-live="polite"><li class="nada">Todo lo que llegó pasó el control.</li></ul>
+        <div class="probar">
+          <small>Mandar algo mal, desde la pestaña de Ana:</small>
+          <div>
+            <button type="button" data-mal="sala">una sala que no existe</button>
+            <button type="button" data-mal="vacio">un texto vacío</button>
+            <button type="button" data-mal="largo">501 caracteres</button>
+            <button type="button" data-mal="numero">un número</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="beto" data-nombre="Beto" aria-label="La pestaña de Beto"></section>
+  </main>
+
+  <template id="tpl-panel">
+    <div class="ch">
+      <div class="ch-cab">
+        <h3 class="ch-sala-actual"># general</h3>
+        <small class="ch-cuantos"></small>
+        <span class="ch-estado" role="status">conectando</span>
+        <button type="button" class="cortar" title="Cortar la conexión, como si se cayera el wifi">Cortar</button>
+      </div>
+      <nav class="ch-salas" aria-label="Salas"></nav>
+      <div class="ch-velo" hidden><b>Se cortó la conexión</b><span class="ch-velo-que"></span></div>
+      <ol class="mensajes" aria-live="polite"></ol>
+      <form class="escribir">
+        <input class="texto" autocomplete="off" maxlength="600">
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+    <p class="pie"></p>
+  </template>
+
+  <footer class="creditos">
+    Abre esta misma dirección en otra pestaña: entran otra Ana y otro Beto, y se ven todos.
+    El registro de pino está en la terminal donde corre el servidor.
+  </footer>
+</body>
+</html>
