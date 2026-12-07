@@ -58,10 +58,10 @@ h2 code { text-transform: none; letter-spacing: 0; color: var(--suave); }
 .esquema { grid-area: esquema; align-self: start; position: sticky; top: 16px; background: var(--hondo); max-height: calc(100vh - 32px); overflow: auto; }
 .esquema .cod { font-size: 12px; line-height: 1.55; white-space: pre; overflow-wrap: normal; overflow-x: auto; padding-bottom: 6px; }
 .esquema .renglon { display: block; width: max-content; min-width: 100%; padding: 0 6px; border-radius: 4px; }
-.esquema .renglon.pendiente { background: #fbbf241f; box-shadow: inset 3px 0 var(--falta); }
+.esquema .renglon.pendiente { background: #fbbf2426; outline: 1px dashed #fbbf2499; outline-offset: -1px; }
 .esquema .renglon.nuevo { animation: brilla 1.6s ease-out; }
 .leyenda { margin-top: 12px; font-size: 12px; color: var(--suave); display: flex; gap: 8px; align-items: center; }
-.leyenda .marca { width: 14px; height: 14px; border-radius: 3px; background: #fbbf2433; box-shadow: inset 3px 0 var(--falta); }
+.leyenda .marca { width: 14px; height: 14px; border-radius: 3px; background: #fbbf2426; outline: 1px dashed #fbbf2499; outline-offset: -1px; }
 
 /* Las tablas */
 .centro { grid-area: centro; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -98,8 +98,8 @@ h2 code { text-transform: none; letter-spacing: 0; color: var(--suave); }
 .corrio .que { font-size: 13px; color: var(--suave); margin-bottom: 8px; }
 .corrio .que b { color: var(--texto); font-weight: 600; }
 .consultas { list-style: none; display: grid; align-content: start; gap: 6px; max-height: 360px; overflow: auto; }
-.consultas li { padding: 8px 10px; border-radius: 8px; background: var(--hondo); border-left: 3px solid var(--borde-tabla); animation: entra .4s both; }
-.consultas li.nueva { border-left-color: var(--acento); }
+.consultas li { padding: 8px 10px; border-radius: 8px; background: var(--hondo); border: 1px solid var(--borde); animation: entra .4s both; }
+.consultas li.nueva { border-color: #2f8f7c; }
 .consultas li small { display: block; margin-top: 2px; color: var(--tenue); font: 11px var(--mono); }
 
 /* Las migraciones */
