@@ -1,0 +1,31 @@
+{
+  "name": "socios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Importa los socios de un club desde un CSV: lo lee por partes, revisa cada fila y les da un id",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "tipos": "tsc --noEmit",
+    "revisar": "npm run tipos && npm run lint && npm test"
+  },
+  "dependencies": {
+    "papaparse": "5.7.1",
+    "uuid": "14.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/papaparse": "5.5.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

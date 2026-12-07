@@ -4,7 +4,7 @@ Thumbs.db
 *.zip
 
 # Material de trabajo del diseño (capturas de revisión y contratos de dirección)
-/.impeccable/
+.impeccable/
 
 # Lo que deja el servidor del chat (26) al correr
 *.db

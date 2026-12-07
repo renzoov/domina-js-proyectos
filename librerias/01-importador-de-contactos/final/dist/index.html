@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Socios · importador de contactos</title>
+  <meta name="description" content="Importa los socios de un club desde un CSV: lo lee por partes, revisa cada fila y les da un id.">
+  <meta name="theme-color" content="#17131f">
+  <link rel="icon" href="./icono.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-Dc1eGjSk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DTuCqNAE.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <nav class="lado" aria-label="Importar y filtrar">
+      <p class="marca"><i aria-hidden="true"></i>Socios</p>
+
+      <label class="importar">
+        <input id="elegir" type="file" accept=".csv,text/csv">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        Importar CSV
+      </label>
+
+      <div class="filtros" id="filtros">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todos <span id="n-todas">0</span></button>
+        <button type="button" data-filtro="listas" aria-pressed="false"><i class="pto ok" aria-hidden="true"></i>Listos <span id="n-listas">0</span></button>
+        <button type="button" data-filtro="errores" aria-pressed="false"><i class="pto mal" aria-hidden="true"></i>Con errores <span id="n-errores">0</span></button>
+        <p class="sec" id="por-campo">Por campo</p>
+        <div role="group" aria-labelledby="por-campo">
+          <button type="button" data-filtro="nombre" aria-pressed="false">Nombre <span id="n-nombre">0</span></button>
+          <button type="button" data-filtro="correo" aria-pressed="false">Correo <span id="n-correo">0</span></button>
+          <button type="button" data-filtro="telefono" aria-pressed="false">Teléfono <span id="n-telefono">0</span></button>
+          <button type="button" data-filtro="fecha" aria-pressed="false">Nacimiento <span id="n-fecha">0</span></button>
+        </div>
+      </div>
+
+      <button class="exportar" id="exportar" type="button" disabled>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        Bajar el CSV limpio
+      </button>
+
+      <div class="anillo" id="anillo">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="va" cx="22" cy="22" r="18" pathLength="1"/></svg>
+        <p><b id="partes">0 / 0</b> partes leídas sin trabar la página</p>
+      </div>
+    </nav>
+
+    <main class="medio" aria-labelledby="club">
+      <header class="cab-lista">
+        <h1 id="club">Club Ciclista Rímac</h1>
+        <p class="archivo" id="archivo-nombre">socios.csv</p>
+      </header>
+      <label class="bus">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr-only">Buscar socios</span>
+        <input id="buscar" type="search" placeholder="Buscar por nombre o correo" autocomplete="off">
+      </label>
+      <p class="cuantos" id="cuantos" aria-live="polite"></p>
+      <ul class="lista" id="lista" aria-label="Socios"></ul>
+    </main>
+
+    <section class="ficha" id="ficha" aria-label="Ficha del socio"></section>
+  </div>
+
+  <div class="aviso-flot" id="aviso" role="status">
+    <span id="aviso-texto"></span>
+    <button id="deshacer" type="button" hidden>Deshacer</button>
+  </div>
+</body>
+</html>
