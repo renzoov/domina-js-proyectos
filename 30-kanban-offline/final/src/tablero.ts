@@ -3,7 +3,7 @@
 
 import type { ColumnaId, Tablero, Tarea } from './tipos';
 
-// PASO 6: mover tareas sin tocar el tablero
+// PASO 6: mover, editar y borrar sin tocar el tablero
 // mover saca la tarea de su lugar y la pone en la columna destino, en la posición pedida (contando
 // solo las tareas de esa columna). structuredClone copia el tablero entero, así el de antes queda
 // intacto. Si la tarea cambia de columna, movidaEn vuelve a ahora: sus días en Haciendo empiezan de cero.
