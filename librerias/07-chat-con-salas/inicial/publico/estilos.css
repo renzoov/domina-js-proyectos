@@ -60,11 +60,10 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
   margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   font: 600 11.5px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 99px; background: #4ade8022; color: var(--ok); transition: .3s;
 }
-.ch-estado::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: late 2s infinite; }
+.ch-estado::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .ch-estado[data-estado='desconectado'] { background: #ff8a9a22; color: var(--mal); }
-.ch-estado[data-estado='desconectado']::before { animation: none; }
 .ch-estado[data-estado='reconectando'], .ch-estado[data-estado='conectando'] { background: #fbbf2422; color: var(--ambar); }
-.ch-estado[data-estado='reconectando']::before { animation-duration: .6s; }
+.ch-estado[data-estado='reconectando']::before { animation: late .6s infinite; }
 @keyframes late { 50% { opacity: .25; } }
 .cortar { border: 1px solid var(--linea); background: none; border-radius: 8px; padding: 3px 9px; font-size: 12px; color: var(--suave); }
 .cortar:hover { color: var(--mal); border-color: #ff8a9a66; }
@@ -120,7 +119,7 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .srv-que { color: var(--suave); font-size: 14px; margin: 4px 0 16px; }
 .srv-caja {
   text-align: left; padding: 18px 18px 16px; border-radius: 18px; background: #0a2a2e; border: 1px solid #2dd4bf66;
-  box-shadow: 0 0 0 6px #2dd4bf0d, 0 30px 60px -30px #000c; position: relative;
+  box-shadow: 0 30px 60px -30px #000c; position: relative;
 }
 .srv-caja > b { display: block; text-align: center; font-size: 17px; }
 .srv-caja > code { display: block; text-align: center; font-size: 12px; color: var(--suave); margin: 2px 0 14px; }
@@ -141,7 +140,7 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 /* ── Zod ───────────────────────────────────── */
 .zod { padding: 16px 18px; border-radius: 18px; background: #0a2227; border: 1px solid var(--linea); }
 .zod.alerta { animation: alerta 1.2s ease-out; }
-@keyframes alerta { 0%, 25% { border-color: var(--mal); box-shadow: 0 0 0 4px #ff8a9a22; } }
+@keyframes alerta { 0%, 25% { border-color: var(--mal); background: #2a1219; } }
 .zod h2 { font: 600 11.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin-bottom: 10px; }
 .codigo { font-size: 12px; line-height: 1.6; color: #d4e7e4; white-space: pre-wrap; }
 .codigo .k { color: #ffcf5c; }
@@ -149,9 +148,9 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .codigo .f { color: #7cd5ff; }
 .codigo .n { color: #ffb86b; }
 .problemas { list-style: none; margin: 12px 0; display: grid; gap: 6px; }
-.problemas li { padding: 6px 10px; border-radius: 8px; background: #ff8a9a14; border-left: 3px solid var(--mal); font: 12px/1.45 'JetBrains Mono', monospace; color: #ffd5dc; }
+.problemas li { padding: 6px 10px; border-radius: 8px; background: #ff8a9a14; border: 1px solid #ff8a9a55; font: 12px/1.45 'JetBrains Mono', monospace; color: #ffd5dc; }
 .problemas li b { color: var(--mal); margin-right: 4px; }
-.problemas li.nada { background: #4ade8012; border-color: var(--ok); color: #bff5cf; }
+.problemas li.nada { background: #4ade8012; border-color: #4ade8055; color: #bff5cf; }
 .probar small { display: block; color: var(--suave); font-size: 12.5px; margin-bottom: 6px; }
 .probar div { display: flex; flex-wrap: wrap; gap: 6px; }
 .probar button { border: 1px solid #ff8a9a55; background: #ff8a9a10; border-radius: 8px; padding: 4px 9px; font-size: 12.5px; color: #ffd5dc; }
@@ -161,9 +160,9 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .paquete {
   position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; white-space: nowrap;
   padding: 5px 11px; border-radius: 9px; background: #0a2a2e; border: 1px solid var(--acento); color: #c9fff6;
-  font: 11.5px 'JetBrains Mono', monospace; box-shadow: 0 0 22px #2dd4bf55;
+  font: 11.5px 'JetBrains Mono', monospace; box-shadow: 0 8px 18px -6px #000c;
 }
-.paquete.mal { border-color: var(--mal); color: #ffd5dc; background: #2a0f16; box-shadow: 0 0 22px #ff8a9a55; }
+.paquete.mal { border-color: var(--mal); color: #ffd5dc; background: #2a0f16; }
 
 .creditos { margin-top: 26px; text-align: center; color: var(--suave); font-size: 13px; }
 
