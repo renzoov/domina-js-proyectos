@@ -116,6 +116,7 @@ body {
   margin: 0 -10px;
 }
 .fila.vuelo .est { justify-self: start; background: var(--acento); padding: 0 6px; }
+.fila.vuelo .tipo { background: var(--fondo); color: var(--acento); }
 .fila .barra { grid-column: 3 / -1; height: 6px; background: rgba(11, 23, 48, .2); }
 .fila .barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .2s linear; }
 
@@ -139,7 +140,9 @@ body {
   border-bottom: 2px solid var(--texto);
   text-transform: uppercase;
 }
-.antes { opacity: .6; }
+.antes { color: var(--tenue); }
+.antes .mini img { opacity: .6; }
+.antes .fila .est.ok { color: var(--tenue); }
 .vacio { padding: 26px 0; color: var(--tenue); border-bottom: 1px solid var(--linea); }
 
 .pie { margin-top: auto; text-transform: uppercase; color: var(--tenue); }
