@@ -54,6 +54,8 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 | 5 | [Panel del clima](librerias/05-panel-del-clima/) | axios, Chart.js | [Guía](https://domina-js.pages.dev/librerias/panel-del-clima) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/05-panel-del-clima/final/) |
 | 6 | [Pruebas sin internet](librerias/06-pruebas-sin-internet/) | MSW | [Guía](https://domina-js.pages.dev/librerias/pruebas-sin-internet) | [Pruébalo](https://domina-js-proyectos.pages.dev/librerias/06-pruebas-sin-internet/final/) |
 | 7 | [Chat con salas](librerias/07-chat-con-salas/) | ws, Socket.IO, Zod, pino, Express | [Guía](https://domina-js.pages.dev/librerias/chat-con-salas) | Corre en tu computadora (Node) |
+| 8 | [Biblioteca de préstamos](librerias/08-biblioteca-de-prestamos/) | Prisma, bcrypt, Express | [Guía](https://domina-js.pages.dev/librerias/biblioteca-de-prestamos) | Corre en tu computadora (Node) |
+| 9 | [API de pedidos para la tienda](librerias/09-api-de-pedidos/) | Drizzle, argon2, jose, Zod, Express | [Guía](https://domina-js.pages.dev/librerias/api-de-pedidos) | Corre en tu computadora (Node) |
 
 ## Qué hay en cada carpeta
 

@@ -1,0 +1,27 @@
+{
+  "name": "api-de-pedidos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "La API de pedidos de la Ferretería Don Lucho: Drizzle con SQLite, contraseñas con argon2, tokens JWT con jose y Zod revisando cada petición; con node:http y con Express",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch servidor.js",
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "argon2": "0.45.2",
+    "better-sqlite3": "13.2.0",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "express": "5.3.0",
+    "jose": "6.3.0",
+    "zod": "4.6.7"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true,
+    "argon2@0.45.2": true
+  }
+}
