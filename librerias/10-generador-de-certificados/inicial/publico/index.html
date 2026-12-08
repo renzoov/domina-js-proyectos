@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La pila · Generador de certificados</title>
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <h1>La pila</h1>
+    <p>Sube el logo, pega la lista de nombres y arma los certificados: el servidor los dibuja uno por uno con pdf-lib y te los manda en un ZIP.</p>
+  </header>
+
+  <main class="mesa">
+    <section class="izq" aria-label="Lo que mandas">
+      <form id="formulario" class="tarjeta">
+        <h2>Lo que mandas</h2>
+        <div class="logo">
+          <figure>
+            <div class="marco"><img id="logo-antes" src="ejemplo/logo-taller.jpg" alt="El logo tal como lo subiste"></div>
+            <figcaption id="dato-antes">…</figcaption>
+          </figure>
+          <span class="flecha">sharp →</span>
+          <figure>
+            <div class="marco cuadros"><img id="logo-despues" src="icono.svg" alt="El logo que va en el PDF" hidden></div>
+            <figcaption id="dato-despues">…</figcaption>
+          </figure>
+        </div>
+        <label class="subir">Cambiar el logo<input type="file" id="subir" accept="image/*"></label>
+
+        <label class="campo">Los nombres, uno por línea
+          <textarea id="nombres" name="nombres" rows="6" spellcheck="false"></textarea>
+        </label>
+        <p class="cuantos" id="cuantos"></p>
+
+        <div class="datos">
+          <label class="ancho">Curso<input name="curso" value="Taller de carpintería básica" maxlength="120"></label>
+          <label>Horas<input name="horas" type="number" min="1" max="999" value="12"></label>
+          <label>Fecha<input name="fecha" type="date" value="2026-12-07"></label>
+          <label class="ancho">Instructor<input name="instructor" value="Luis Paredes, «Don Lucho»" maxlength="60"></label>
+        </div>
+
+        <fieldset class="modo">
+          <legend>Cómo llega el ZIP</legend>
+          <label><input type="radio" name="modo" value="junto" checked><span>Todo junto <small>zipSync</small></span></label>
+          <label><input type="radio" name="modo" value="partes"><span>Por partes <small>Zip</small></span></label>
+        </fieldset>
+
+        <div class="botones">
+          <button type="submit" class="armar" id="armar">Armar los certificados</button>
+          <button type="button" class="uno" id="uno">Ver uno</button>
+        </div>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+    </section>
+
+    <section class="centro" aria-label="La pila de certificados">
+      <div class="pila" id="pila">
+        <p class="vacia" id="vacia">Aquí caen los certificados, a medida que llegan al navegador.</p>
+      </div>
+      <p class="cuenta" aria-live="polite"><b id="cuenta">0</b><span id="cuenta-texto">certificados</span></p>
+      <p class="pista" id="pista"></p>
+    </section>
+
+    <section class="der" aria-label="El ZIP y el servidor">
+      <div class="tarjeta zip" id="zip">
+        <svg class="carpeta" viewBox="0 0 200 240" aria-hidden="true">
+          <clipPath id="borde"><path d="M20 30h110l50 50v140a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10z"/></clipPath>
+          <path d="M20 30h110l50 50v140a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10z" fill="#2a1d14" stroke="#7a5a3c" stroke-width="2"/>
+          <rect id="nivel" x="20" y="230" width="160" height="0" fill="#fbbf2455" clip-path="url(#borde)"/>
+          <path d="M130 30v50h50" fill="none" stroke="#7a5a3c" stroke-width="2"/>
+          <g fill="#7a5a3c"><rect x="92" y="40" width="16" height="10"/><rect x="92" y="58" width="16" height="10"/><rect x="92" y="76" width="16" height="10"/><rect x="92" y="94" width="16" height="10"/></g>
+          <rect x="88" y="112" width="24" height="34" rx="4" fill="#fbbf24"/>
+        </svg>
+        <div class="zip-datos">
+          <b id="zip-peso">certificados.zip</b>
+          <span id="zip-detalle">Todavía no llega nada.</span>
+          <span id="zip-primero"></span>
+          <a id="bajar" class="bajar" hidden download="certificados.zip">Bajar certificados.zip</a>
+        </div>
+      </div>
+
+      <div class="tarjeta servidor">
+        <h2>El servidor</h2>
+        <ol class="log" id="log"></ol>
+        <div class="memoria">
+          <small id="memoria-texto">La memoria del proceso, mientras arma</small>
+          <svg viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path id="memoria"/></svg>
+        </div>
+      </div>
+
+      <div class="tarjeta codigo">
+        <h2 id="codigo-titulo">La ruta</h2>
+        <pre id="codigo"></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

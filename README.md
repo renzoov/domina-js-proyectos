@@ -56,6 +56,7 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 | 7 | [Chat con salas](librerias/07-chat-con-salas/) | ws, Socket.IO, Zod, pino, Express | [Guía](https://domina-js.pages.dev/librerias/chat-con-salas) | Corre en tu computadora (Node) |
 | 8 | [Biblioteca de préstamos](librerias/08-biblioteca-de-prestamos/) | Prisma, bcrypt, Express | [Guía](https://domina-js.pages.dev/librerias/biblioteca-de-prestamos) | Corre en tu computadora (Node) |
 | 9 | [API de pedidos para la tienda](librerias/09-api-de-pedidos/) | Drizzle, argon2, jose, Zod, Express | [Guía](https://domina-js.pages.dev/librerias/api-de-pedidos) | Corre en tu computadora (Node) |
+| 10 | [Generador de certificados](librerias/10-generador-de-certificados/) | sharp, pdf-lib, fflate, Express | [Guía](https://domina-js.pages.dev/librerias/generador-de-certificados) | Corre en tu computadora (Node) |
 
 ## Qué hay en cada carpeta
 
