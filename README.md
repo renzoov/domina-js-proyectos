@@ -1,8 +1,11 @@
 # Proyectos de domina-js
 
-30 aplicaciones completas para construir **solo con JavaScript**, de la más fácil al proyecto final. Son la sección «Proyectos» de [domina-js](https://domina-js.pages.dev), el curso gratuito de JavaScript en español.
+El código de las secciones «Proyectos» y «Librerías» de [domina-js](https://domina-js.pages.dev), el curso gratuito de JavaScript en español:
 
-El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript paso a paso, siguiendo la guía de cada uno en el sitio, con pistas y la solución.
+- **30 aplicaciones completas** para construir **solo con JavaScript**, de la más fácil al proyecto final.
+- **10 proyectos con librerías**, las más usadas para hacer aplicaciones, que se instalan con npm.
+
+La página de cada proyecto ya viene hecha. Tú escribes el código paso a paso, siguiendo su guía en el sitio, con pistas y la solución.
 
 ## Los proyectos
 
@@ -39,11 +42,11 @@ El HTML y el CSS de cada proyecto ya vienen hechos. Tú escribes el JavaScript p
 | 29 | [Blog estático por terminal](29-blog-por-terminal/) | Avanzado | [Guía](https://domina-js.pages.dev/proyectos/blog-por-terminal) | Corre en tu computadora (Node) |
 | 30 | [Kanban offline](30-kanban-offline/) | Proyecto final | [Guía](https://domina-js.pages.dev/proyectos/kanban-offline) | [Pruébalo](https://domina-js-proyectos.pages.dev/30-kanban-offline/final/) |
 
-Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los demás proyectos se publican de a uno. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
+Cada demo está en `domina-js-proyectos.pages.dev/<carpeta>/final/`. Los proyectos 28 y 29 tienen un servidor de Node, así que corren en tu computadora. La lista completa está en [domina-js.pages.dev/proyectos](https://domina-js.pages.dev/proyectos).
 
 ## Librerías
 
-Después de los 30, 10 proyectos con las librerías más usadas para hacer aplicaciones. Están en la carpeta [`librerias/`](librerias/), y se instalan con `npm install`. La lista completa está en [domina-js.pages.dev/librerias](https://domina-js.pages.dev/librerias).
+Después de los 30, 10 proyectos con las librerías más usadas para hacer aplicaciones. Están en la carpeta [`librerias/`](librerias/), con las versiones fijas en su `package.json`, y se instalan con `npm install`. Los proyectos 1 a 6 usan Vite y tienen demo; los 7 a 10 son servidores de Node con Express y corren en tu computadora. La lista completa está en [domina-js.pages.dev/librerias](https://domina-js.pages.dev/librerias).
 
 | N.º | Proyecto | Librerías | Guía | Demo |
 | --- | --- | --- | --- | --- |
@@ -63,9 +66,13 @@ Después de los 30, 10 proyectos con las librerías más usadas para hacer aplic
 ```text
 01-generador-de-paletas/
 ├── README.md     de qué se trata, la demo y la guía
+├── captura.png   cómo se ve terminado
 ├── inicial/      el punto de partida: HTML y CSS completos, y un app.js con un comentario por paso
-└── final/        el proyecto terminado, para comparar o para ver cómo queda
+├── final/        el proyecto terminado, para comparar o para ver cómo queda
+└── pruebas.mjs   una prueba por paso, para comprobar la guía
 ```
+
+En `librerias/`, `inicial/` y `final/` traen además su `package.json` y su `package-lock.json`. Los que usan Vite traen sus pruebas de Vitest, y `final/dist/` es la demo ya compilada.
 
 ## Bajar un solo proyecto
 
@@ -73,11 +80,14 @@ Desde la guía de cada proyecto puedes descargar sus zips. También puedes bajar
 
 ```sh
 npx degit renzoov/domina-js-proyectos/01-generador-de-paletas/inicial mi-paleta
+npx degit renzoov/domina-js-proyectos/librerias/10-generador-de-certificados/inicial mis-certificados
 ```
+
+En los de `librerias/`, corre `npm install` dentro de la carpeta antes de empezar.
 
 ## Licencia
 
 - El código es [MIT](LICENSE).
-- Las fuentes de cada proyecto tienen su propia licencia, en su carpeta `fuentes/`.
+- Las fuentes de cada proyecto tienen su propia licencia, junto a ellas en su carpeta `fuentes/` (según el proyecto, en `final/`, `final/src/` o `final/publico/`).
 
 Hecho por [@renzoov](https://github.com/renzoov) para [domina-js](https://domina-js.pages.dev).
